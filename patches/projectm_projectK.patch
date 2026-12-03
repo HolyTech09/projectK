@@ -1,0 +1,165 @@
+diff --git a/src/libprojectM/Audio/AudioConstants.hpp b/src/libprojectM/Audio/AudioConstants.hpp
+index 6a9ff74..63024d0 100644
+--- a/src/libprojectM/Audio/AudioConstants.hpp
++++ b/src/libprojectM/Audio/AudioConstants.hpp
+@@ -5,7 +5,9 @@
+ namespace libprojectM {
+ namespace Audio {
+ 
+-static constexpr int AudioBufferSamples = 576; //!< Number of waveform data samples stored in the buffer for analysis.
++// projectK: 512 (antes 576) para que una captura de AIMP de 512 muestras llene el anillo completo y
++// la ventana de análisis sea audio continuo, sin uniones entre capturas distintas.
++static constexpr int AudioBufferSamples = 512; //!< Number of waveform data samples stored in the buffer for analysis.
+ static constexpr int WaveformSamples = 480;    //!< Number of waveform data samples available for rendering a frame.
+ static constexpr int SpectrumSamples = 512;    //!< Number of spectrum analyzer samples.
+ 
+diff --git a/src/libprojectM/Audio/PCM.cpp b/src/libprojectM/Audio/PCM.cpp
+index 56a7cc6..f382596 100755
+--- a/src/libprojectM/Audio/PCM.cpp
++++ b/src/libprojectM/Audio/PCM.cpp
+@@ -61,9 +61,15 @@ void PCM::UpdateFrameAudioData(double secondsSinceLastFrame, uint32_t frame)
+     m_alignR.Align(m_waveformR);
+ 
+     // 4. Update beat detection values
+-    m_bass.Update(m_spectrumL, secondsSinceLastFrame, frame);
+-    m_middles.Update(m_spectrumL, secondsSinceLastFrame, frame);
+-    m_treble.Update(m_spectrumL, secondsSinceLastFrame, frame);
++    // projectK: bass/mid/treb a partir de ambos canales (antes solo el izquierdo).
++    SpectrumBuffer spectrumMono;
++    for (size_t i = 0; i < SpectrumSamples; i++)
++    {
++        spectrumMono[i] = 0.5f * (m_spectrumL[i] + m_spectrumR[i]);
++    }
++    m_bass.Update(spectrumMono, secondsSinceLastFrame, frame);
++    m_middles.Update(spectrumMono, secondsSinceLastFrame, frame);
++    m_treble.Update(spectrumMono, secondsSinceLastFrame, frame);
+ 
+ }
+ 
+diff --git a/src/libprojectM/ProjectM.cpp b/src/libprojectM/ProjectM.cpp
+index 88fa014..1778030 100644
+--- a/src/libprojectM/ProjectM.cpp
++++ b/src/libprojectM/ProjectM.cpp
+@@ -90,6 +90,9 @@ void ProjectM::ResetTextures()
+     m_textureManager = std::make_unique<Renderer::TextureManager>(m_textureSearchPaths);
+ }
+ 
++// VisualizadorAIMP: framebuffer destino elegido por el host (0 = ventana).
++extern "C" thread_local unsigned int projectm_target_fbo = 0;   // por hilo: cada hilo de render tiene su contexto
++
+ void ProjectM::RenderFrame()
+ {
+     // Don't render if window area is zero.
+@@ -105,6 +108,27 @@ void ProjectM::RenderFrame()
+     m_audioStorage.UpdateFrameAudioData(m_timeKeeper->SecondsSinceLastFrame(), m_frameCount);
+     auto audioData = m_audioStorage.GetFrameAudioData();
+ 
++    // projectK: beat_sensitivity ahora sí actúa. Escala la reacción alrededor de 1.0 (el nivel
++    // "normal" de los valores relativos) y limita los picos, por ejemplo al volver de un silencio.
++    {
++        auto escalar = [this](float x) {
++            float y = 1.0f + (x - 1.0f) * m_beatSensitivity;
++            return std::min(std::max(y, 0.0f), 4.0f);
++        };
++        audioData.bass = escalar(audioData.bass);
++        audioData.mid = escalar(audioData.mid);
++        audioData.treb = escalar(audioData.treb);
++        audioData.bassAtt = escalar(audioData.bassAtt);
++        audioData.midAtt = escalar(audioData.midAtt);
++        audioData.trebAtt = escalar(audioData.trebAtt);
++        audioData.vol = (audioData.bass + audioData.mid + audioData.treb) * 0.333f;
++        audioData.volAtt = (audioData.bassAtt + audioData.midAtt + audioData.trebAtt) * 0.333f;
++        m_lastLevels[0] = audioData.bass;
++        m_lastLevels[1] = audioData.mid;
++        m_lastLevels[2] = audioData.treb;
++        m_lastLevels[3] = audioData.vol;
++    }
++
+     // Check if the preset isn't locked, and we've not already notified the user
+     if (!m_presetChangeNotified)
+     {
+@@ -167,7 +191,7 @@ void ProjectM::RenderFrame()
+     m_activePreset->RenderFrame(audioData, renderContext);
+ 
+     // ToDo: Allow external apps to provide a custom target framebuffer.
+-    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
++    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, projectm_target_fbo);
+     glViewport(0, 0, renderContext.viewportSizeX, renderContext.viewportSizeY);
+ 
+ #ifdef USE_GLES
+@@ -293,7 +317,7 @@ auto ProjectM::PresetLocked() const -> bool
+ 
+ void ProjectM::SetBeatSensitivity(float sensitivity)
+ {
+-    m_beatSensitivity = std::min(std::max(0.0f, sensitivity), 2.0f);
++    m_beatSensitivity = std::min(std::max(0.0f, sensitivity), 4.0f); // projectK: rango 0..4
+ }
+ 
+ auto ProjectM::GetBeatSensitivity() const -> float
+diff --git a/src/libprojectM/ProjectM.hpp b/src/libprojectM/ProjectM.hpp
+index b84e293..94df0a0 100644
+--- a/src/libprojectM/ProjectM.hpp
++++ b/src/libprojectM/ProjectM.hpp
+@@ -107,6 +107,12 @@ public:
+ 
+     auto GetBeatSensitivity() const -> float;
+ 
++    //! projectK: niveles del último cuadro (bass, mid, treb, vol), ya con la sensibilidad aplicada.
++    void GetLastLevels(float* levels4) const
++    {
++        for (int i = 0; i < 4; i++) levels4[i] = m_lastLevels[i];
++    }
++
+     auto SoftCutDuration() const -> double;
+ 
+     void SetSoftCutDuration(double seconds);
+@@ -194,6 +200,7 @@ private:
+     double m_hardCutDuration{20.0};  //!< Time after which a hard cut can happen at the earliest.
+     bool m_hardCutEnabled{false};    //!< If true, hard cuts based on beat detection are enabled.
+     float m_hardCutSensitivity{2.0}; //!< Loudness sensitivity value for hard cuts.
++    float m_lastLevels[4]{};         //!< projectK: bass, mid, treb, vol del último cuadro.
+     float m_beatSensitivity{1.0};    //!< General beat sensitivity modifier for presets.
+     bool m_aspectCorrection{true};   //!< If true, corrects aspect ratio for non-rectangular windows.
+     float m_easterEgg{1.0};          //!< Random preset duration modifier. See TimeKeeper class.
+diff --git a/src/libprojectM/ProjectMCWrapper.cpp b/src/libprojectM/ProjectMCWrapper.cpp
+index d58f123..1cafed7 100644
+--- a/src/libprojectM/ProjectMCWrapper.cpp
++++ b/src/libprojectM/ProjectMCWrapper.cpp
+@@ -374,4 +374,10 @@ auto projectm_pcm_add_uint8(projectm_handle instance, const uint8_t* samples, un
+ auto projectm_write_debug_image_on_next_frame(projectm_handle, const char*) -> void
+ {
+     // UNIMPLEMENTED
+-}
+\ No newline at end of file
++}
++// projectK: niveles del último cuadro (bass, mid, treb, vol) para medir la sincronía.
++extern "C" void projectm_projectk_get_levels(projectm_handle instance, float* levels4)
++{
++    auto projectMInstance = handle_to_instance(instance);
++    projectMInstance->GetLastLevels(levels4);
++}
+diff --git a/src/libprojectM/TimeKeeper.cpp b/src/libprojectM/TimeKeeper.cpp
+index 612b0ab..a9ce71a 100644
+--- a/src/libprojectM/TimeKeeper.cpp
++++ b/src/libprojectM/TimeKeeper.cpp
+@@ -3,6 +3,9 @@
+ #include <algorithm>
+ #include <random>
+ 
++// Parche projectK: reloj fijo para pruebas (probador de presets). Negativo = reloj real.
++extern "C" thread_local double projectm_projectk_reloj = -1.0;
++
+ namespace libprojectM {
+ 
+ TimeKeeper::TimeKeeper(double presetDuration, double smoothDuration, double hardcutDuration, double easterEgg)
+@@ -18,7 +21,9 @@ void TimeKeeper::UpdateTimers()
+ {
+     auto currentTime = std::chrono::high_resolution_clock::now();
+ 
+-    double currentFrameTime = std::chrono::duration<double>(currentTime - m_startTime).count();
++    double currentFrameTime = projectm_projectk_reloj >= 0.0
++                                  ? projectm_projectk_reloj
++                                  : std::chrono::duration<double>(currentTime - m_startTime).count();
+     m_secondsSinceLastFrame = currentFrameTime - m_currentTime;
+     m_currentTime = currentFrameTime;
+     m_presetFrameA++;

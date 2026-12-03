@@ -1,0 +1,10 @@
+# GLEW lo compila el CMakeLists principal (target GLEW::glew_s). Aquí solo se confirma.
+if(TARGET GLEW::glew_s)
+    set(GLEW_FOUND TRUE)
+    set(GLEW_VERSION 2.2.0)
+else()
+    set(GLEW_FOUND FALSE)
+    if(GLEW_FIND_REQUIRED)
+        message(FATAL_ERROR "GLEW::glew_s no está definido")
+    endif()
+endif()

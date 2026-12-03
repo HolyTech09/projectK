@@ -1,0 +1,4 @@
+condicion,rep,draw_intervalo_p5_ms,draw_intervalo_p50_ms,draw_intervalo_p95_ms,cobertura_pct,render_fps,render_ms_p50,render_ms_p95,render_ms_max,cargas_preset,carga_ms_max,capturas_solapadas,solape_medio_muestras,capturas_sin_solape,lineas_lista_negra,max_omitidos_por_lista,preset_culpado
+congelar,1,1.4,16.2,31.9,71,,,,,,,451,339,449,1,2,Rovastar & Geiss - Octotrip.milk
+crash,1,3.3,15.8,30.4,73,58.5,2.0,3.3,7.7,4,12,196,186,704,1,3,Unchained - Beat Demo 1-0.milk
+normal,1,3.6,15.9,30.3,73,60.7,2.5,4.7,12.0,3,4,207,186,693,0,0,

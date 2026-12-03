@@ -1,0 +1,30 @@
+{
+ "presets_nuevos": 96,
+ "comunes_con_r1": 96,
+ "pasan_criterios": 96,
+ "fallas": [],
+ "identicos_con_r1": 85,
+ "max_dif_ritmo": {
+  "reaccion": 0.015,
+  "movimiento": 0.0023,
+  "brillo": 0.028,
+  "colorido": 0.025,
+  "con_imagen": 0.1,
+  "quemado": 0.001,
+  "ms": 0.66
+ },
+ "reaccion_minima": [
+  0.389,
+  "projectK - Hip-Hop - Golpe Seco.milk"
+ ],
+ "media_ritmo": {
+  "reaccion": 0.6583,
+  "movimiento": 0.0446,
+  "brillo": 0.1923,
+  "colorido": 0.206,
+  "con_imagen": 0.6456,
+  "quemado": 0.0052,
+  "ms": 1.4058
+ },
+ "ms_max": 2.72
+}

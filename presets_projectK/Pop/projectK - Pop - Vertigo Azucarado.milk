@@ -1,0 +1,126 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=0
+PSVERSION_COMP=2
+[preset00]
+fRating=3.000000
+fGammaAdj=1.000000
+fDecay=0.000000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=1
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=1
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.600000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.750000
+fModWaveAlphaEnd=0.950000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=1.000000
+wave_g=1.000000
+wave_b=1.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=12.000000
+nMotionVectorsY=9.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.900000
+mv_r=1.000000
+mv_g=1.000000
+mv_b=1.000000
+mv_a=0.000000
+b1n=0.000000
+b2n=0.000000
+b3n=0.000000
+b1x=1.000000
+b2x=1.000000
+b3x=1.000000
+b1ed=0.250000
+wavecode_0_enabled=0
+wavecode_1_enabled=0
+wavecode_2_enabled=0
+wavecode_3_enabled=0
+shapecode_0_enabled=0
+shapecode_1_enabled=0
+shapecode_2_enabled=0
+shapecode_3_enabled=0
+per_frame_1=dt = min(1/max(fps, 10), 0.1);
+per_frame_2=eg = max(eg*0.76, min(max(bass - 1.0, 0)*1.6, 1.2));
+per_frame_3=ea = max(ea*0.7, min(max(treb - 1.0, 0)*1.8, 1.2));
+per_frame_4=em = max(em*0.85, min(max(mid - 1.0, 0)*1.5, 1.2));
+per_frame_5=q1 = eg; q2 = ea; q3 = em;
+per_frame_6=golpe = above(eg, 0.35)*below(eg_prev, 0.35); eg_prev = eg;
+per_frame_7=cuenta = (cuenta + golpe) % 64; q4 = cuenta;
+per_frame_8=tg = if(golpe, 0, min(tg + dt, 10));
+per_frame_9=q30 = aspecty/aspectx; q31 = 1/aspectx; q32 = 1/aspecty;
+per_frame_10=fa = fa + (0.6 + 3.5*q1)*dt; fa = fa - int(fa/50)*50; q5 = fa;
+per_frame_11=fb = fb + (0.35 + 0.5*q3)*dt; fb = fb - int(fb/62.832)*62.832; q6 = fb;
+per_frame_12=q8 = 2.6 + 1.2*sin(time*0.27) + 2.2*q3*sin(time*1.3);
+per_frame_13=fd = fd + (0.12 + 0.8*q3)*dt; fd = fd - int(fd/2.0)*2.0; q9 = fd;
+per_frame_14=fc = fc + (0.04)*dt; fc = fc - int(fc/1.0)*1.0; q7 = fc;
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float3 rosa = float3(1.00, 0.36, 0.72);
+comp_4=`    float3 turq = float3(0.25, 0.95, 0.88);
+comp_5=`    float3 lila = float3(0.70, 0.50, 1.00);
+comp_6=`    float3 amar = float3(1.00, 0.88, 0.35);
+comp_7=`    float asp = texsize.x*texsize.w;
+comp_8=`    float2 cc = float2(0.5 + 0.10*sin(q6), 0.5 + 0.07*cos(q6*1.5));
+comp_9=`    float2 d = (uv - cc)*float2(asp, 1.0);
+comp_10=`    float r = length(d) + 0.001;
+comp_11=`    float a = atan2(d.y, d.x);
+comp_12=`    float u = 0.22/r - 2.2*log(r) + q5;
+comp_13=`    float w = a/6.2832*8.0 + log(r)*q8 + q9;
+comp_14=`    float anillo = pow(1.0 - abs(sin(u*3.1416)), 7.0);
+comp_15=`    float gajo = pow(1.0 - abs(sin(w*3.1416)), 8.0);
+comp_16=`    float celda = 0.5 + 0.5*sin(u*3.1416)*sin(w*3.1416);
+comp_17=`    float niebla = saturate(r*2.2);
+comp_18=`    float pch = frac(u*0.12 + q7);
+comp_19=`    float3 pc = lerp(rosa, turq, smoothstep(0.0, 0.25, pch));
+comp_20=`    pc = lerp(pc, lila, smoothstep(0.25, 0.5, pch));
+comp_21=`    pc = lerp(pc, amar, smoothstep(0.5, 0.75, pch));
+comp_22=`    pc = lerp(pc, rosa, smoothstep(0.75, 1.0, pch));
+comp_23=`    float pdh = frac(u*0.12 + q7 + 0.4);
+comp_24=`    float3 pd = lerp(rosa, turq, smoothstep(0.0, 0.25, pdh));
+comp_25=`    pd = lerp(pd, lila, smoothstep(0.25, 0.5, pdh));
+comp_26=`    pd = lerp(pd, amar, smoothstep(0.5, 0.75, pdh));
+comp_27=`    pd = lerp(pd, rosa, smoothstep(0.75, 1.0, pdh));
+comp_28=`    float3 col = pc*anillo*(0.75 + 0.5*q1) + pd*gajo*(0.6 + 0.6*q3) + lila*celda*0.07;
+comp_29=`    ret = col*niebla;
+comp_30=`}

@@ -1,0 +1,13 @@
+genero,funcion,k_graves,k_medios,k_agudos,t12_graves_s,t12_medios_s,t12_agudos_s,normaliza_fps,bpm_declarado_min,bpm_declarado_max,llamadas,llamadas_que_cambian_caida,k_graves_efectivo_min,k_graves_efectivo_max
+ambient,envolventes,0.9,0.94,0.88,0.11,0.187,0.09,0,,,8,2,0.89,0.9
+clasica,envolventes,0.88,0.92,0.86,0.09,0.139,0.077,0,,,8,8,0.86,0.88
+cumbia,ritmo,0.86,0.88,0.8,0.077,0.09,0.052,1,,,8,0,0.86,0.86
+electronica,ritmo,0.8,0.86,0.7,0.052,0.077,0.032,0,120,175,8,0,0.8,0.8
+hiphop,ritmo,0.88,0.84,0.7,0.09,0.066,0.032,0,70,100,8,0,0.88,0.88
+jazz,envolventes,0.86,0.91,0.82,0.077,0.122,0.058,0,,,8,0,0.86,0.86
+metal,envolventes,0.7,0.75,0.62,0.032,0.04,0.024,1,,,8,1,0.62,0.7
+pop,envolventes,0.76,0.85,0.7,0.042,0.071,0.032,0,100,130,8,0,0.76,0.76
+reggaeton,sincronia,0.86,0.9,0.8,0.077,0.11,0.052,0,,,8,0,0.86,0.86
+regional,sincronia,0.82,0.86,0.78,0.058,0.077,0.046,0,,,8,0,0.82,0.82
+rock,envolventes,0.8,0.84,0.7,0.052,0.066,0.032,1,,,8,0,0.8,0.8
+salsa,ritmo,0.8,0.85,0.74,0.052,0.071,0.038,1,,,8,0,0.8,0.8

@@ -1,0 +1,62 @@
+{
+ "A_vs_B": {
+  "ninguna": {
+   "n": 79,
+   "difieren": 0
+  },
+  "sin_comp_shader": {
+   "n": 40,
+   "difieren": 40
+  },
+  "textura_ruido": {
+   "n": 7,
+   "difieren": 7
+  },
+  "rand_en_ecuaciones": {
+   "n": 6,
+   "difieren": 0
+  },
+  "sin_comp_shader+rand_en_ecuaciones": {
+   "n": 5,
+   "difieren": 5
+  },
+  "textura_ruido+rand_frame_o_preset": {
+   "n": 2,
+   "difieren": 2
+  },
+  "rand_frame_o_preset": {
+   "n": 1,
+   "difieren": 1
+  }
+ },
+ "A_vs_C": {
+  "ninguna": {
+   "n": 79,
+   "difieren": 0
+  },
+  "sin_comp_shader": {
+   "n": 40,
+   "difieren": 40
+  },
+  "textura_ruido": {
+   "n": 7,
+   "difieren": 7
+  },
+  "rand_en_ecuaciones": {
+   "n": 6,
+   "difieren": 6
+  },
+  "sin_comp_shader+rand_en_ecuaciones": {
+   "n": 5,
+   "difieren": 5
+  },
+  "textura_ruido+rand_frame_o_preset": {
+   "n": 2,
+   "difieren": 2
+  },
+  "rand_frame_o_preset": {
+   "n": 1,
+   "difieren": 1
+  }
+ }
+}

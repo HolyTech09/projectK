@@ -1,0 +1,10 @@
+condicion,rep,codigo_salida,resultado,segundos_pared,crash_atrapados,congelados_detectados,hilos_abandonados,hilos_iniciados,draw_por_s_primer_reporte,espera_draw_p50_ms,espera_draw_p95_ms,ronda1_imagen_pct,ronda1_cambio,ronda2_imagen_pct,ronda2_cambio
+normal,1,0,OK,22.2,0,0,0,2,60.0,2.1,3.1,94.4,0.263,90.5,0.523
+crash,1,1,revisar,22.2,1,0,0,2,60.0,2.2,3.2,0.0,0.337,16.8,0.275
+congelar,1,0,OK,22.2,0,1,1,3,60.0,2.4,31.6,100.0,0.805,99.7,0.279
+normal,2,0,OK,22.2,0,0,0,2,60.0,2.2,3.0,57.7,0.220,97.5,0.088
+crash,2,0,OK,22.2,1,0,0,2,60.0,1.9,2.7,93.2,0.301,85.8,0.189
+congelar,2,0,OK,22.2,0,1,1,3,60.1,2.6,31.6,100.0,0.389,38.7,0.104
+normal,3,0,OK,22.2,0,0,0,2,60.0,2.2,3.4,100.0,0.335,99.9,0.090
+crash,3,0,OK,22.2,1,0,0,2,60.0,2.4,3.6,96.7,0.406,39.0,0.250
+congelar,3,0,OK,22.2,0,1,1,3,60.0,2.6,31.7,92.7,0.387,66.2,0.293

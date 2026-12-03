@@ -1,0 +1,49 @@
+{
+ "A_vs_B": {
+  "propios": {
+   "n": 96,
+   "ok": 96,
+   "identicos": 85,
+   "difieren": 11,
+   "max_dif": 0.14100000000000001,
+   "mediana_dif_si_difiere": 0.01200000000000001
+  },
+  "clasicos": {
+   "n": 44,
+   "ok": 44,
+   "identicos": 0,
+   "difieren": 44,
+   "max_dif": 0.39399999999999996,
+   "mediana_dif_si_difiere": 0.030999999999999972
+  }
+ },
+ "A_vs_C": {
+  "propios": {
+   "n": 96,
+   "ok": 96,
+   "identicos": 79,
+   "difieren": 17,
+   "max_dif": 0.135,
+   "mediana_dif_si_difiere": 0.015000000000000013
+  },
+  "clasicos": {
+   "n": 44,
+   "ok": 44,
+   "identicos": 0,
+   "difieren": 44,
+   "max_dif": 0.37,
+   "mediana_dif_si_difiere": 0.033
+  }
+ },
+ "tiempos_s": {
+  "A": NaN,
+  "B": 207.5,
+  "C": 187.4
+ },
+ "presets": {
+  "propios": 96,
+  "clasicos": 191,
+  "paso_clasicos": 10,
+  "prefijo_B_C": 140
+ }
+}

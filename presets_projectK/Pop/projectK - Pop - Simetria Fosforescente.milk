@@ -1,0 +1,197 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=0
+PSVERSION_COMP=2
+[preset00]
+fRating=3.000000
+fGammaAdj=1.000000
+fDecay=0.860000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=1
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=1
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.600000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.750000
+fModWaveAlphaEnd=0.950000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=1.000000
+wave_g=1.000000
+wave_b=1.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=12.000000
+nMotionVectorsY=9.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.900000
+mv_r=1.000000
+mv_g=1.000000
+mv_b=1.000000
+mv_a=0.000000
+b1n=0.000000
+b2n=0.000000
+b3n=0.000000
+b1x=1.000000
+b2x=1.000000
+b3x=1.000000
+b1ed=0.250000
+wavecode_0_enabled=1
+wavecode_0_samples=512
+wavecode_0_sep=0
+wavecode_0_bSpectrum=0
+wavecode_0_bUseDots=0
+wavecode_0_bDrawThick=1
+wavecode_0_bAdditive=1
+wavecode_0_scaling=1.000000
+wavecode_0_smoothing=0.700000
+wavecode_0_r=1.000000
+wavecode_0_g=1.000000
+wavecode_0_b=1.000000
+wavecode_0_a=1.000000
+wave_0_per_point1=t = sample*3.1416;
+wave_0_per_point2=rc = exp(cos(t)) - q7*cos(q8*t + 0.0 + 0.6*sin(q5)) + 0.5*value1;
+wave_0_per_point3=rr = rc*0.105;
+wave_0_per_point4=tw = q6*rr*3.5;
+wave_0_per_point5=px = sin(t)*rr; py = cos(t)*rr;
+wave_0_per_point6=xx = px*cos(tw) - py*sin(tw); yy = px*sin(tw) + py*cos(tw);
+wave_0_per_point7=x = (0.5 + ((0.5 + 1*xx/q30) - 0.5)*q31);
+wave_0_per_point8=y = (0.5 + ((0.47 + yy*0.95) - 0.5)*q32);
+wave_0_per_point9=r = 1; g = 0.18 + 0.4*q2; b = 0.80; a = 0.32 + 0.3*min(q1, 1);
+wavecode_1_enabled=1
+wavecode_1_samples=512
+wavecode_1_sep=0
+wavecode_1_bSpectrum=0
+wavecode_1_bUseDots=0
+wavecode_1_bDrawThick=1
+wavecode_1_bAdditive=1
+wavecode_1_scaling=1.000000
+wavecode_1_smoothing=0.700000
+wavecode_1_r=1.000000
+wavecode_1_g=1.000000
+wavecode_1_b=1.000000
+wavecode_1_a=1.000000
+wave_1_per_point1=t = sample*3.1416;
+wave_1_per_point2=rc = exp(cos(t)) - q7*cos(q8*t + 0.0 + 0.6*sin(q5)) + 0.5*value1;
+wave_1_per_point3=rr = rc*0.105;
+wave_1_per_point4=tw = q6*rr*3.5;
+wave_1_per_point5=px = sin(t)*rr; py = cos(t)*rr;
+wave_1_per_point6=xx = px*cos(tw) - py*sin(tw); yy = px*sin(tw) + py*cos(tw);
+wave_1_per_point7=x = (0.5 + ((0.5 + -1*xx/q30) - 0.5)*q31);
+wave_1_per_point8=y = (0.5 + ((0.47 + yy*0.95) - 0.5)*q32);
+wave_1_per_point9=r = 1; g = 0.18 + 0.4*q2; b = 0.80; a = 0.32 + 0.3*min(q1, 1);
+wavecode_2_enabled=1
+wavecode_2_samples=512
+wavecode_2_sep=0
+wavecode_2_bSpectrum=0
+wavecode_2_bUseDots=0
+wavecode_2_bDrawThick=1
+wavecode_2_bAdditive=1
+wavecode_2_scaling=1.000000
+wavecode_2_smoothing=0.700000
+wavecode_2_r=1.000000
+wavecode_2_g=1.000000
+wavecode_2_b=1.000000
+wavecode_2_a=1.000000
+wave_2_per_point1=t = sample*3.1416;
+wave_2_per_point2=rc = exp(cos(t)) - q7*cos((q8 - 1)*t + 1.3 + 0.6*sin(q5)) + 0.5*value1;
+wave_2_per_point3=rr = rc*0.075;
+wave_2_per_point4=tw = q6*rr*3.5;
+wave_2_per_point5=px = sin(t)*rr; py = cos(t)*rr;
+wave_2_per_point6=xx = px*cos(tw) - py*sin(tw); yy = px*sin(tw) + py*cos(tw);
+wave_2_per_point7=x = (0.5 + ((0.5 + 1*xx/q30) - 0.5)*q31);
+wave_2_per_point8=y = (0.5 + ((0.47 + yy*0.95) - 0.5)*q32);
+wave_2_per_point9=r = 0.15 + 0.45*q9; g = 0.85 - 0.45*q9; b = 1; a = 0.30 + 0.4*min(q1, 1);
+wavecode_3_enabled=1
+wavecode_3_samples=512
+wavecode_3_sep=0
+wavecode_3_bSpectrum=0
+wavecode_3_bUseDots=0
+wavecode_3_bDrawThick=1
+wavecode_3_bAdditive=1
+wavecode_3_scaling=1.000000
+wavecode_3_smoothing=0.700000
+wavecode_3_r=1.000000
+wavecode_3_g=1.000000
+wavecode_3_b=1.000000
+wavecode_3_a=1.000000
+wave_3_per_point1=t = sample*3.1416;
+wave_3_per_point2=rc = exp(cos(t)) - q7*cos((q8 - 1)*t + 1.3 + 0.6*sin(q5)) + 0.5*value1;
+wave_3_per_point3=rr = rc*0.075;
+wave_3_per_point4=tw = q6*rr*3.5;
+wave_3_per_point5=px = sin(t)*rr; py = cos(t)*rr;
+wave_3_per_point6=xx = px*cos(tw) - py*sin(tw); yy = px*sin(tw) + py*cos(tw);
+wave_3_per_point7=x = (0.5 + ((0.5 + -1*xx/q30) - 0.5)*q31);
+wave_3_per_point8=y = (0.5 + ((0.47 + yy*0.95) - 0.5)*q32);
+wave_3_per_point9=r = 0.15 + 0.45*q9; g = 0.85 - 0.45*q9; b = 1; a = 0.30 + 0.4*min(q1, 1);
+shapecode_0_enabled=0
+shapecode_1_enabled=0
+shapecode_2_enabled=0
+shapecode_3_enabled=0
+per_frame_1=dt = min(1/max(fps, 10), 0.1);
+per_frame_2=eg = max(eg*0.76, min(max(bass - 1.0, 0)*1.6, 1.2));
+per_frame_3=ea = max(ea*0.7, min(max(treb - 1.0, 0)*1.8, 1.2));
+per_frame_4=em = max(em*0.85, min(max(mid - 1.0, 0)*1.5, 1.2));
+per_frame_5=q1 = eg; q2 = ea; q3 = em;
+per_frame_6=golpe = above(eg, 0.35)*below(eg_prev, 0.35); eg_prev = eg;
+per_frame_7=cuenta = (cuenta + golpe) % 64; q4 = cuenta;
+per_frame_8=tg = if(golpe, 0, min(tg + dt, 10));
+per_frame_9=q30 = aspecty/aspectx; q31 = 1/aspectx; q32 = 1/aspecty;
+per_frame_10=fa = fa + (0.5 + 1.6*q3)*dt; fa = fa - int(fa/62.832)*62.832; q5 = fa;
+per_frame_11=q6 = 0.7*sin(time*0.41) + 0.5*sin(time*0.23) + 1.4*q3;
+per_frame_12=q7 = 1.6 + 0.9*min(q1, 1.1) + 0.45*sin(time*0.17);
+per_frame_13=objetivo = 4 + (int(q4/8) + 1) % 3;
+per_frame_14=kk = if(below(kk, 1), objetivo, kk*0.97 + objetivo*0.03); q8 = kk;
+per_frame_15=q9 = 0.5 + 0.5*sin(time*0.21);
+per_frame_16=zoom = 1.012 + 0.035*q1;
+per_pixel_1=zoom = zoom + 0.012*sin(ang)*rad + 0.01*cos(2*ang); dy = -0.002 - 0.004*q1*rad;
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float3 rosa = float3(1.00, 0.36, 0.72);
+comp_4=`    float3 turq = float3(0.25, 0.95, 0.88);
+comp_5=`    float3 lila = float3(0.70, 0.50, 1.00);
+comp_6=`    float3 amar = float3(1.00, 0.88, 0.35);
+comp_7=`    float asp = texsize.x*texsize.w;
+comp_8=`    float2 d = (uv - 0.5)*float2(asp, 1.0);
+comp_9=`    float3 c = tex2D(sampler_main, uv).xyz;
+comp_10=`    float3 g = GetBlur1(uv)*0.55 + GetBlur2(uv)*0.4;
+comp_11=`    float v = exp(-dot(d, d)*4.0);
+comp_12=`    float3 fondo = lerp(float3(0.13, 0.02, 0.15), float3(0.03, 0.09, 0.15), 0.5 + 0.5*sin(time*0.3))*v*(0.7 + 0.5*q1);
+comp_13=`    ret = c + g*float3(0.95, 0.55, 0.95) + fondo;
+comp_14=`}

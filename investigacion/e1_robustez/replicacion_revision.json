@@ -1,0 +1,66 @@
+{
+ "congelar_fin_r1": {
+  "finalize_ms": 5009.32,
+  "arranque_ms": 348.9,
+  "draw_estable_p50": 1.7011,
+  "draw_estable_p99": 30.0789,
+  "draw_estable_max": 31.1726,
+  "atasco_final_ms": 3017.7,
+  "draw_atasco_final_max": 31.1726,
+  "cambios_por_s_estable": 46.7,
+  "eventos": [
+   "2026-12-03 14:06:31  Presets cargados: 2006 (omitidos por lista negra: 0)",
+   "2026-12-03 14:06:49  Hilo de render abandonado (no respondió en 5000 ms)"
+  ]
+ },
+ "congelar_r1": {
+  "finalize_ms": 13.46,
+  "arranque_ms": 384.2,
+  "draw_estable_p50": 2.009,
+  "draw_estable_p99": 3.2665,
+  "draw_estable_max": 23.5045,
+  "atasco_ms": 10257.6,
+  "cuadros_perdidos": 326,
+  "draw_atasco_p50": 29.5206,
+  "draw_atasco_max": 40.2442,
+  "draws_por_s_en_atasco": 31.8,
+  "draw_max_en_borde": 40.2442,
+  "cambios_por_s_estable": 53.0,
+  "eventos": [
+   "2026-12-03 14:05:46  Presets cargados: 2006 (omitidos por lista negra: 0)",
+   "2026-12-03 14:06:10  CONGELADO: el render no respondió en 10015 ms. Preset: <TRABAJO>\\Plugins\\aimp_projectK\\presets\\milkdrop\\idiot - Shadows of Annon.milk",
+   "2026-12-03 14:06:10  Hilo de render abandonado (no respondió en 0 ms)",
+   "2026-12-03 14:06:11  Presets cargados: 2005 (omitidos por lista negra: 1)"
+  ]
+ },
+ "crash_r1": {
+  "finalize_ms": 18.72,
+  "arranque_ms": 381.0,
+  "draw_estable_p50": 1.673,
+  "draw_estable_p99": 4.2746,
+  "draw_estable_max": 33.7174,
+  "atasco_ms": 235.6,
+  "cuadros_perdidos": 7,
+  "draw_atasco_p50": 29.813,
+  "draw_atasco_max": 30.327,
+  "draws_por_s_en_atasco": 29.7,
+  "draw_max_en_borde": 33.7174,
+  "cambios_por_s_estable": 60.1,
+  "eventos": [
+   "2026-12-03 14:05:05  Presets cargados: 2006 (omitidos por lista negra: 0)",
+   "2026-12-03 14:05:20  CRASH atrapado (0xC0000005) al dibujar (prueba) en aimp_projectK.dll+0x6270 <lambda_17da22878ddd49c689a5b3429481619e>::<lambda_invoker_cdecl> (motor.cpp:526). Preset: <TRABAJO>\\Plugins\\aimp_projectK\\presets\\milkdrop_104\\Geiss - Greenland.milk",
+   "2026-12-03 14:05:20  Presets cargados: 2004 (omitidos por lista negra: 2)"
+  ]
+ },
+ "normal_r1": {
+  "finalize_ms": 16.81,
+  "arranque_ms": 346.1,
+  "draw_estable_p50": 2.4263,
+  "draw_estable_p99": 4.4305,
+  "draw_estable_max": 20.4396,
+  "cambios_por_s_estable": 60.3,
+  "eventos": [
+   "2026-12-03 14:04:25  Presets cargados: 2006 (omitidos por lista negra: 0)"
+  ]
+ }
+}

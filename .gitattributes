@@ -1,0 +1,3 @@
+*.patch -text
+*.milk -text
+*.png binary

@@ -1,0 +1,26 @@
+{
+ "presets_probados": 382,
+ "estados": {
+  "ok": 381,
+  "no_carga": 1
+ },
+ "motivos_no_ok_top": [
+  [
+   "Unknown exception",
+   1
+  ]
+ ],
+ "ms_render_lectura_640x360_por_preset": {
+  "n": 381,
+  "p50": 1.57,
+  "p90": 3.56,
+  "p99": 9.79,
+  "max": 34.57,
+  "frac_gt_16_7": 0.0052,
+  "frac_gt_25": 0.0026
+ },
+ "milk_clasicos": 1910,
+ "nombres_repetidos": 493,
+ "archivos_con_nombre_repetido": 1120,
+ "max_copias_mismo_nombre": 4
+}

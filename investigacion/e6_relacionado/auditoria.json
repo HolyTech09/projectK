@@ -1,0 +1,76 @@
+{
+  "procedencia": {
+    "dll_build_sha256": "628a2549ef53f7c411eba77aecb5382c42ab2763608783924d4910b3c959cf90",
+    "dll_build_mtime": "2026-12-02T23:04:02",
+    "dll_bytes": 1604096,
+    "dll_instalado_sha256": "628a2549ef53f7c411eba77aecb5382c42ab2763608783924d4910b3c959cf90",
+    "dll_instalado_igual_a_build": true,
+    "fuente_mas_nueva": "src/ajustes.cpp",
+    "fuente_mas_nueva_mtime": "2026-12-02T23:03:48",
+    "fuentes_mas_nuevas_que_dll": [],
+    "build_log_mtime": "2026-12-02T00:30:49",
+    "build_log_mas_viejo_que_dll": true,
+    "build_log_advertencia": "ajustes.cpp(129) _wfopen",
+    "build_log_advertencia_vigente": false,
+    "cadenas_en_dll": {
+      "[audio AIMP]": true,
+      "[render]": true,
+      "Hilo de render abandonado": true,
+      "PROJECTK_PRUEBA_CONGELAR": true,
+      "audio_delay_ms": true,
+      "presets_propios": true,
+      "presets_projectK": true,
+      "CONGELADO": true
+    },
+    "simbolos_parche_en_pdb": {
+      "projectm_projectk_get_levels": true,
+      "projectm_projectk_reloj": true,
+      "projectm_target_fbo": true,
+      "GetLastLevels": true
+    },
+    "parche_igual_a_arbol_deps": true,
+    "parche_lineas_mas": 58,
+    "parche_lineas_menos": 8,
+    "projectm_tag": "v4.1.8"
+  },
+  "defectos_resueltos": {
+    "D1_D2_una_captura_y_anillo_512": true,
+    "D3_limitador_fps_con_QPC_no_GetTickCount": true,
+    "D4_beat_sensitivity_usado": true,
+    "D5_fps_reales_a_projectM": true,
+    "D6_eventos_del_reproductor": false,
+    "D7_bandas_estereo": true,
+    "D8_dll_fijado_antes_de_detach": true,
+    "D9_preset_duration_modifier_leido": false,
+    "D10_anterior_real_no_aleatorio": false,
+    "fase3_detector_de_ritmo_propio": false,
+    "hook_mensajes_AIMP": false
+  },
+  "mecanismos_robustez": {
+    "SEH___try_en_motor": 2,
+    "llamadas_protegido": 9,
+    "limite_congelado_ms": 10000,
+    "espera_max_draw_ms": 25,
+    "capturas_guardadas": 64,
+    "stack_overflow_no_se_atrapa": true
+  },
+  "corpus": {
+    "propios": 96,
+    "clasicos": 1910,
+    "clasicos_nombres_unicos": 1283,
+    "generos_propios": [
+      "Ambient",
+      "Clasica",
+      "Cumbia",
+      "Electronica",
+      "Hip-Hop",
+      "Jazz",
+      "Metal",
+      "Pop",
+      "Reggaeton",
+      "Regional Mexicano",
+      "Rock",
+      "Salsa"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+ "pasan_sin_C6": 1288,
+ "reaccion_abs_menor_0.1": 365,
+ "movimiento_cero": 11,
+ "con_imagen_cero": 12,
+ "sensibilidad_C6": {
+  "0.2": 1303,
+  "0.25": 1204,
+  "0.3": 1123,
+  "0.35": 1038,
+  "0.4": 959,
+  "0.45": 886,
+  "0.5": 765
+ },
+ "propios_reaccion_ge_0.5": 84,
+ "propios_min": {
+  "ritmo_reaccion": 0.389,
+  "ritmo_con_imagen": 0.321,
+  "calma_con_imagen": 0.191,
+  "calma_reaccion": 0.4
+ },
+ "aprobados_con_calma_reaccion_lt_0.15": 71,
+ "unica_falla": {
+  "ritmo.reaccion": 564,
+  "calma.con_imagen": 67,
+  "ritmo.brillo": 18,
+  "ritmo.ms": 14,
+  "ritmo.movimiento": 13,
+  "ritmo.quemado": 21,
+  "ritmo.con_imagen": 3
+ },
+ "unica_falla_brillo_bajo_alto": [
+  8,
+  10
+ ],
+ "copias": {
+  "grupos": 245,
+  "grupos_ok": 243,
+  "rango_mediana": 0.006,
+  "rango_p90": 0.0342,
+  "rango_max": 0.214,
+  "identicos": 15,
+  "veredicto_distinto": 10
+ }
+}

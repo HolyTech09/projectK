@@ -1,0 +1,4102 @@
+{
+ "bpm120": {
+  "n": 3,
+  "bpm": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "fps_draw": {
+   "media": 60.0,
+   "min": 60.0,
+   "max": 60.0
+  },
+  "audio_delay_ms": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "fps_max": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "volumen": {
+   "media": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "duracion_s": {
+   "media": 24.979,
+   "min": 24.976,
+   "max": 24.983
+  },
+  "cuadros": {
+   "media": 1499.667,
+   "min": 1499.0,
+   "max": 1500.0
+  },
+  "render_por_s": {
+   "media": 59.998,
+   "min": 59.977,
+   "max": 60.015
+  },
+  "dt_p5": {
+   "media": 2.562,
+   "min": 2.5,
+   "max": 2.6
+  },
+  "dt_p50": {
+   "media": 15.7,
+   "min": 15.7,
+   "max": 15.7
+  },
+  "dt_p95": {
+   "media": 30.667,
+   "min": 30.6,
+   "max": 30.8
+  },
+  "dt_max": {
+   "media": 34.033,
+   "min": 32.1,
+   "max": 37.8
+  },
+  "fresco_pct": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "fps_1_sobre_media_dt": {
+   "media": 59.998,
+   "min": 59.977,
+   "max": 60.015
+  },
+  "fps_media_1_sobre_dt": {
+   "media": 87.695,
+   "min": 86.972,
+   "max": 88.54
+  },
+  "fps_1_sobre_media_dt_sesion": {
+   "media": 60.262,
+   "min": 60.25,
+   "max": 60.271
+  },
+  "fps_media_1_sobre_dt_sesion": {
+   "media": 88.469,
+   "min": 88.073,
+   "max": 88.976
+  },
+  "cv_dt": {
+   "media": 0.388,
+   "min": 0.384,
+   "max": 0.392
+  },
+  "fase_ms": {
+   "media": 3.324,
+   "min": 2.735,
+   "max": 4.053
+  },
+  "bass_media": {
+   "media": 0.927,
+   "min": 0.91,
+   "max": 0.944
+  },
+  "bass_cv": {
+   "media": 1.14,
+   "min": 1.126,
+   "max": 1.149
+  },
+  "mid_media": {
+   "media": 0.836,
+   "min": 0.82,
+   "max": 0.848
+  },
+  "mid_cv": {
+   "media": 1.531,
+   "min": 1.52,
+   "max": 1.539
+  },
+  "treb_media": {
+   "media": 0.839,
+   "min": 0.824,
+   "max": 0.85
+  },
+  "treb_cv": {
+   "media": 1.53,
+   "min": 1.518,
+   "max": 1.536
+  },
+  "bpm_detectado": {
+   "media": 119.976,
+   "min": 119.916,
+   "max": 120.008
+  },
+  "autocorr_pico": {
+   "media": 0.911,
+   "min": 0.901,
+   "max": 0.921
+  },
+  "bpm_esperado_reloj": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "error_bpm_pct": {
+   "media": -0.02,
+   "min": -0.07,
+   "max": 0.007
+  },
+  "aimp_draw_s": {
+   "media": 60.033,
+   "min": 60.0,
+   "max": 60.1
+  },
+  "aimp_solapadas": {
+   "media": 173.333,
+   "min": 165.0,
+   "max": 185.0
+  },
+  "aimp_solape_medio": {
+   "media": 173.667,
+   "min": 162.0,
+   "max": 187.0
+  },
+  "aimp_repetidas": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "aimp_sin_solape": {
+   "media": 726.667,
+   "min": 715.0,
+   "max": 735.0
+  },
+  "aimp_cobertura": {
+   "media": 73.333,
+   "min": 73.0,
+   "max": 74.0
+  },
+  "aimp_espera_p50": {
+   "media": 1.867,
+   "min": 1.7,
+   "max": 2.0
+  },
+  "aimp_espera_p95": {
+   "media": 2.833,
+   "min": 2.5,
+   "max": 3.1
+  },
+  "bit_fps": {
+   "media": 59.767,
+   "min": 58.8,
+   "max": 61.1
+  },
+  "bit_render_p50": {
+   "media": 1.4,
+   "min": 1.3,
+   "max": 1.5
+  },
+  "bit_render_p95": {
+   "media": 2.1,
+   "min": 1.9,
+   "max": 2.2
+  },
+  "bit_render_max": {
+   "media": 4.833,
+   "min": 4.2,
+   "max": 5.2
+  },
+  "bit_cargas": {
+   "media": 2.0,
+   "min": 2.0,
+   "max": 2.0
+  },
+  "bit_fresco": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "golpes": {
+   "media": 49.0,
+   "min": 49.0,
+   "max": 49.0
+  },
+  "retraso_pico_p5": {
+   "media": -6.493,
+   "min": -6.86,
+   "max": -5.96
+  },
+  "retraso_pico_p50": {
+   "media": 1.333,
+   "min": -0.4,
+   "max": 3.7
+  },
+  "retraso_pico_p95": {
+   "media": 184.447,
+   "min": 150.28,
+   "max": 248.6
+  },
+  "retraso_pico_media": {
+   "media": 22.801,
+   "min": 14.718,
+   "max": 37.067
+  },
+  "altura_pico_bass_media": {
+   "media": 3.942,
+   "min": 3.908,
+   "max": 3.961
+  },
+  "altura_pico_bass_cv": {
+   "media": 0.044,
+   "min": 0.03,
+   "max": 0.062
+  },
+  "altura_pico_treb_media": {
+   "media": 3.977,
+   "min": 3.966,
+   "max": 3.996
+  },
+  "altura_pico_treb_cv": {
+   "media": 0.022,
+   "min": 0.007,
+   "max": 0.033
+  },
+  "retraso_pico_treb_p50": {
+   "media": 2.167,
+   "min": 0.3,
+   "max": 4.4
+  },
+  "retraso_umbral_p5": {
+   "media": -8.407,
+   "min": -8.88,
+   "max": -8.02
+  },
+  "retraso_umbral_p50": {
+   "media": -1.0,
+   "min": -3.5,
+   "max": 1.4
+  },
+  "retraso_umbral_p95": {
+   "media": 12.34,
+   "min": 10.82,
+   "max": 13.2
+  },
+  "retraso_perfil_ms": {
+   "media": 0.0,
+   "min": -2.0,
+   "max": 1.0
+  },
+  "corr_perfil": {
+   "media": 0.999,
+   "min": 0.998,
+   "max": 1.0
+  }
+ },
+ "bpm120_continuo": {
+  "n": 3,
+  "bpm": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "fps_draw": {
+   "media": 60.0,
+   "min": 60.0,
+   "max": 60.0
+  },
+  "audio_delay_ms": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "fps_max": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "volumen": {
+   "media": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "duracion_s": {
+   "media": 24.978,
+   "min": 24.974,
+   "max": 24.986
+  },
+  "cuadros": {
+   "media": 1500.0,
+   "min": 1500.0,
+   "max": 1500.0
+  },
+  "render_por_s": {
+   "media": 60.012,
+   "min": 59.992,
+   "max": 60.023
+  },
+  "dt_p5": {
+   "media": 2.7,
+   "min": 2.6,
+   "max": 2.8
+  },
+  "dt_p50": {
+   "media": 15.7,
+   "min": 15.7,
+   "max": 15.7
+  },
+  "dt_p95": {
+   "media": 30.7,
+   "min": 30.7,
+   "max": 30.7
+  },
+  "dt_max": {
+   "media": 37.4,
+   "min": 32.3,
+   "max": 46.7
+  },
+  "fresco_pct": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "fps_1_sobre_media_dt": {
+   "media": 60.012,
+   "min": 59.992,
+   "max": 60.023
+  },
+  "fps_media_1_sobre_dt": {
+   "media": 87.37,
+   "min": 85.795,
+   "max": 88.624
+  },
+  "fps_1_sobre_media_dt_sesion": {
+   "media": 60.267,
+   "min": 60.25,
+   "max": 60.286
+  },
+  "fps_media_1_sobre_dt_sesion": {
+   "media": 88.099,
+   "min": 85.706,
+   "max": 90.161
+  },
+  "cv_dt": {
+   "media": 0.392,
+   "min": 0.385,
+   "max": 0.403
+  },
+  "fase_ms": {
+   "media": 3.364,
+   "min": 2.929,
+   "max": 3.879
+  },
+  "bass_media": {
+   "media": 0.943,
+   "min": 0.937,
+   "max": 0.949
+  },
+  "bass_cv": {
+   "media": 1.154,
+   "min": 1.151,
+   "max": 1.157
+  },
+  "mid_media": {
+   "media": 0.855,
+   "min": 0.847,
+   "max": 0.862
+  },
+  "mid_cv": {
+   "media": 1.522,
+   "min": 1.517,
+   "max": 1.527
+  },
+  "treb_media": {
+   "media": 0.852,
+   "min": 0.843,
+   "max": 0.859
+  },
+  "treb_cv": {
+   "media": 1.517,
+   "min": 1.512,
+   "max": 1.524
+  },
+  "bpm_detectado": {
+   "media": 83.601,
+   "min": 83.581,
+   "max": 83.64
+  },
+  "autocorr_pico": {
+   "media": 0.937,
+   "min": 0.931,
+   "max": 0.94
+  },
+  "bpm_esperado_reloj": {
+   "media": 83.592,
+   "min": 83.592,
+   "max": 83.592
+  },
+  "error_bpm_pct": {
+   "media": 0.011,
+   "min": -0.013,
+   "max": 0.057
+  },
+  "aimp_draw_s": {
+   "media": 60.033,
+   "min": 60.0,
+   "max": 60.1
+  },
+  "aimp_solapadas": {
+   "media": 271.0,
+   "min": 271.0,
+   "max": 271.0
+  },
+  "aimp_solape_medio": {
+   "media": 34.0,
+   "min": 34.0,
+   "max": 34.0
+  },
+  "aimp_repetidas": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "aimp_sin_solape": {
+   "media": 629.0,
+   "min": 629.0,
+   "max": 629.0
+  },
+  "aimp_cobertura": {
+   "media": 73.0,
+   "min": 73.0,
+   "max": 73.0
+  },
+  "aimp_espera_p50": {
+   "media": 1.833,
+   "min": 1.5,
+   "max": 2.1
+  },
+  "aimp_espera_p95": {
+   "media": 3.1,
+   "min": 2.8,
+   "max": 3.5
+  },
+  "bit_fps": {
+   "media": 60.267,
+   "min": 58.9,
+   "max": 61.1
+  },
+  "bit_render_p50": {
+   "media": 1.433,
+   "min": 1.2,
+   "max": 1.7
+  },
+  "bit_render_p95": {
+   "media": 2.4,
+   "min": 2.1,
+   "max": 2.8
+  },
+  "bit_render_max": {
+   "media": 4.833,
+   "min": 4.2,
+   "max": 5.9
+  },
+  "bit_cargas": {
+   "media": 2.0,
+   "min": 2.0,
+   "max": 2.0
+  },
+  "bit_fresco": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  }
+ },
+ "bpm120_delay100": {
+  "n": 3,
+  "bpm": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "fps_draw": {
+   "media": 60.0,
+   "min": 60.0,
+   "max": 60.0
+  },
+  "audio_delay_ms": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "fps_max": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "volumen": {
+   "media": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "duracion_s": {
+   "media": 24.983,
+   "min": 24.979,
+   "max": 24.988
+  },
+  "cuadros": {
+   "media": 1500.0,
+   "min": 1500.0,
+   "max": 1500.0
+  },
+  "render_por_s": {
+   "media": 60.0,
+   "min": 59.99,
+   "max": 60.011
+  },
+  "dt_p5": {
+   "media": 3.0,
+   "min": 2.5,
+   "max": 3.6
+  },
+  "dt_p50": {
+   "media": 15.7,
+   "min": 15.7,
+   "max": 15.7
+  },
+  "dt_p95": {
+   "media": 30.67,
+   "min": 30.61,
+   "max": 30.7
+  },
+  "dt_max": {
+   "media": 32.467,
+   "min": 32.3,
+   "max": 32.6
+  },
+  "fresco_pct": {
+   "media": 77.467,
+   "min": 76.6,
+   "max": 78.467
+  },
+  "fps_1_sobre_media_dt": {
+   "media": 60.0,
+   "min": 59.99,
+   "max": 60.011
+  },
+  "fps_media_1_sobre_dt": {
+   "media": 85.681,
+   "min": 82.372,
+   "max": 87.64
+  },
+  "fps_1_sobre_media_dt_sesion": {
+   "media": 60.262,
+   "min": 60.244,
+   "max": 60.272
+  },
+  "fps_media_1_sobre_dt_sesion": {
+   "media": 87.157,
+   "min": 83.32,
+   "max": 89.217
+  },
+  "cv_dt": {
+   "media": 0.386,
+   "min": 0.384,
+   "max": 0.389
+  },
+  "fase_ms": {
+   "media": 3.374,
+   "min": 3.141,
+   "max": 3.519
+  },
+  "bass_media": {
+   "media": 0.939,
+   "min": 0.909,
+   "max": 0.965
+  },
+  "bass_cv": {
+   "media": 1.14,
+   "min": 1.125,
+   "max": 1.151
+  },
+  "mid_media": {
+   "media": 0.835,
+   "min": 0.799,
+   "max": 0.87
+  },
+  "mid_cv": {
+   "media": 1.535,
+   "min": 1.516,
+   "max": 1.55
+  },
+  "treb_media": {
+   "media": 0.832,
+   "min": 0.796,
+   "max": 0.867
+  },
+  "treb_cv": {
+   "media": 1.537,
+   "min": 1.517,
+   "max": 1.551
+  },
+  "bpm_detectado": {
+   "media": 119.962,
+   "min": 119.893,
+   "max": 119.998
+  },
+  "autocorr_pico": {
+   "media": 0.847,
+   "min": 0.839,
+   "max": 0.861
+  },
+  "bpm_esperado_reloj": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "error_bpm_pct": {
+   "media": -0.032,
+   "min": -0.089,
+   "max": -0.002
+  },
+  "aimp_draw_s": {
+   "media": 60.0,
+   "min": 60.0,
+   "max": 60.0
+  },
+  "aimp_solapadas": {
+   "media": 192.0,
+   "min": 176.0,
+   "max": 206.0
+  },
+  "aimp_solape_medio": {
+   "media": 155.0,
+   "min": 141.0,
+   "max": 165.0
+  },
+  "aimp_repetidas": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "aimp_sin_solape": {
+   "media": 708.0,
+   "min": 694.0,
+   "max": 724.0
+  },
+  "aimp_cobertura": {
+   "media": 73.333,
+   "min": 73.0,
+   "max": 74.0
+  },
+  "aimp_espera_p50": {
+   "media": 1.867,
+   "min": 1.8,
+   "max": 2.0
+  },
+  "aimp_espera_p95": {
+   "media": 3.767,
+   "min": 2.5,
+   "max": 5.1
+  },
+  "bit_fps": {
+   "media": 59.933,
+   "min": 58.3,
+   "max": 60.8
+  },
+  "bit_render_p50": {
+   "media": 1.433,
+   "min": 1.3,
+   "max": 1.6
+  },
+  "bit_render_p95": {
+   "media": 3.0,
+   "min": 2.0,
+   "max": 4.2
+  },
+  "bit_render_max": {
+   "media": 8.433,
+   "min": 3.8,
+   "max": 15.0
+  },
+  "bit_cargas": {
+   "media": 2.0,
+   "min": 2.0,
+   "max": 2.0
+  },
+  "bit_fresco": {
+   "media": 78.0,
+   "min": 77.0,
+   "max": 79.0
+  },
+  "golpes": {
+   "media": 49.0,
+   "min": 49.0,
+   "max": 49.0
+  },
+  "retraso_pico_p5": {
+   "media": 102.047,
+   "min": 101.02,
+   "max": 103.66
+  },
+  "retraso_pico_p50": {
+   "media": 112.333,
+   "min": 107.3,
+   "max": 115.7
+  },
+  "retraso_pico_p95": {
+   "media": 128.62,
+   "min": 126.34,
+   "max": 130.2
+  },
+  "retraso_pico_media": {
+   "media": 108.115,
+   "min": 101.427,
+   "max": 114.629
+  },
+  "altura_pico_bass_media": {
+   "media": 3.741,
+   "min": 3.617,
+   "max": 3.848
+  },
+  "altura_pico_bass_cv": {
+   "media": 0.109,
+   "min": 0.079,
+   "max": 0.135
+  },
+  "altura_pico_treb_media": {
+   "media": 3.381,
+   "min": 2.779,
+   "max": 3.798
+  },
+  "altura_pico_treb_cv": {
+   "media": 0.36,
+   "min": 0.194,
+   "max": 0.58
+  },
+  "retraso_pico_treb_p50": {
+   "media": 108.233,
+   "min": 106.6,
+   "max": 110.2
+  },
+  "retraso_umbral_p5": {
+   "media": -123.513,
+   "min": -124.42,
+   "max": -122.52
+  },
+  "retraso_umbral_p50": {
+   "media": -40.1,
+   "min": -115.4,
+   "max": 105.1
+  },
+  "retraso_umbral_p95": {
+   "media": 127.113,
+   "min": 123.72,
+   "max": 130.04
+  },
+  "retraso_perfil_ms": {
+   "media": 112.333,
+   "min": 111.0,
+   "max": 113.0
+  },
+  "corr_perfil": {
+   "media": 0.997,
+   "min": 0.996,
+   "max": 0.997
+  }
+ },
+ "bpm120_delay250": {
+  "n": 3,
+  "bpm": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "fps_draw": {
+   "media": 60.0,
+   "min": 60.0,
+   "max": 60.0
+  },
+  "audio_delay_ms": {
+   "media": 250.0,
+   "min": 250.0,
+   "max": 250.0
+  },
+  "fps_max": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "volumen": {
+   "media": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "duracion_s": {
+   "media": 24.984,
+   "min": 24.981,
+   "max": 24.987
+  },
+  "cuadros": {
+   "media": 1500.0,
+   "min": 1500.0,
+   "max": 1500.0
+  },
+  "render_por_s": {
+   "media": 59.999,
+   "min": 59.99,
+   "max": 60.006
+  },
+  "dt_p5": {
+   "media": 2.733,
+   "min": 2.7,
+   "max": 2.8
+  },
+  "dt_p50": {
+   "media": 15.7,
+   "min": 15.7,
+   "max": 15.7
+  },
+  "dt_p95": {
+   "media": 30.667,
+   "min": 30.6,
+   "max": 30.8
+  },
+  "dt_max": {
+   "media": 32.467,
+   "min": 32.4,
+   "max": 32.5
+  },
+  "fresco_pct": {
+   "media": 83.733,
+   "min": 83.0,
+   "max": 84.2
+  },
+  "fps_1_sobre_media_dt": {
+   "media": 59.999,
+   "min": 59.99,
+   "max": 60.006
+  },
+  "fps_media_1_sobre_dt": {
+   "media": 85.985,
+   "min": 84.658,
+   "max": 86.798
+  },
+  "fps_1_sobre_media_dt_sesion": {
+   "media": 60.268,
+   "min": 60.255,
+   "max": 60.282
+  },
+  "fps_media_1_sobre_dt_sesion": {
+   "media": 87.312,
+   "min": 85.66,
+   "max": 88.376
+  },
+  "cv_dt": {
+   "media": 0.386,
+   "min": 0.375,
+   "max": 0.4
+  },
+  "fase_ms": {
+   "media": 3.698,
+   "min": 3.454,
+   "max": 3.845
+  },
+  "bass_media": {
+   "media": 0.951,
+   "min": 0.945,
+   "max": 0.963
+  },
+  "bass_cv": {
+   "media": 1.132,
+   "min": 1.118,
+   "max": 1.159
+  },
+  "mid_media": {
+   "media": 0.855,
+   "min": 0.847,
+   "max": 0.872
+  },
+  "mid_cv": {
+   "media": 1.512,
+   "min": 1.496,
+   "max": 1.543
+  },
+  "treb_media": {
+   "media": 0.858,
+   "min": 0.844,
+   "max": 0.877
+  },
+  "treb_cv": {
+   "media": 1.513,
+   "min": 1.494,
+   "max": 1.547
+  },
+  "bpm_detectado": {
+   "media": 120.0,
+   "min": 119.979,
+   "max": 120.037
+  },
+  "autocorr_pico": {
+   "media": 0.809,
+   "min": 0.78,
+   "max": 0.841
+  },
+  "bpm_esperado_reloj": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "error_bpm_pct": {
+   "media": 0.0,
+   "min": -0.017,
+   "max": 0.031
+  },
+  "aimp_draw_s": {
+   "media": 60.0,
+   "min": 60.0,
+   "max": 60.0
+  },
+  "aimp_solapadas": {
+   "media": 190.333,
+   "min": 173.0,
+   "max": 211.0
+  },
+  "aimp_solape_medio": {
+   "media": 168.0,
+   "min": 162.0,
+   "max": 171.0
+  },
+  "aimp_repetidas": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "aimp_sin_solape": {
+   "media": 709.667,
+   "min": 689.0,
+   "max": 727.0
+  },
+  "aimp_cobertura": {
+   "media": 73.0,
+   "min": 73.0,
+   "max": 73.0
+  },
+  "aimp_espera_p50": {
+   "media": 2.067,
+   "min": 1.9,
+   "max": 2.3
+  },
+  "aimp_espera_p95": {
+   "media": 3.533,
+   "min": 2.9,
+   "max": 4.7
+  },
+  "bit_fps": {
+   "media": 60.1,
+   "min": 58.5,
+   "max": 61.0
+  },
+  "bit_render_p50": {
+   "media": 1.567,
+   "min": 1.4,
+   "max": 1.8
+  },
+  "bit_render_p95": {
+   "media": 2.733,
+   "min": 2.1,
+   "max": 3.9
+  },
+  "bit_render_max": {
+   "media": 12.367,
+   "min": 6.5,
+   "max": 17.2
+  },
+  "bit_cargas": {
+   "media": 2.0,
+   "min": 2.0,
+   "max": 2.0
+  },
+  "bit_fresco": {
+   "media": 81.333,
+   "min": 80.0,
+   "max": 83.0
+  },
+  "golpes": {
+   "media": 49.0,
+   "min": 49.0,
+   "max": 49.0
+  },
+  "retraso_pico_p5": {
+   "media": 0.48,
+   "min": -1.28,
+   "max": 1.72
+  },
+  "retraso_pico_p50": {
+   "media": 12.667,
+   "min": 10.2,
+   "max": 15.7
+  },
+  "retraso_pico_p95": {
+   "media": 215.42,
+   "min": 158.5,
+   "max": 244.04
+  },
+  "retraso_pico_media": {
+   "media": 31.203,
+   "min": 26.953,
+   "max": 34.947
+  },
+  "altura_pico_bass_media": {
+   "media": 3.591,
+   "min": 3.453,
+   "max": 3.735
+  },
+  "altura_pico_bass_cv": {
+   "media": 0.136,
+   "min": 0.12,
+   "max": 0.158
+  },
+  "altura_pico_treb_media": {
+   "media": 3.937,
+   "min": 3.903,
+   "max": 3.955
+  },
+  "altura_pico_treb_cv": {
+   "media": 0.066,
+   "min": 0.055,
+   "max": 0.088
+  },
+  "retraso_pico_treb_p50": {
+   "media": 9.367,
+   "min": 8.4,
+   "max": 10.7
+  },
+  "retraso_umbral_p5": {
+   "media": -5.737,
+   "min": -6.2,
+   "max": -5.27
+  },
+  "retraso_umbral_p50": {
+   "media": 7.767,
+   "min": 6.3,
+   "max": 8.7
+  },
+  "retraso_umbral_p95": {
+   "media": 27.65,
+   "min": 26.59,
+   "max": 29.38
+  },
+  "retraso_perfil_ms": {
+   "media": 260.0,
+   "min": 260.0,
+   "max": 260.0
+  },
+  "corr_perfil": {
+   "media": 0.997,
+   "min": 0.995,
+   "max": 0.998
+  }
+ },
+ "bpm120_fps240": {
+  "n": 3,
+  "bpm": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "fps_draw": {
+   "media": 240.0,
+   "min": 240.0,
+   "max": 240.0
+  },
+  "audio_delay_ms": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "fps_max": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "volumen": {
+   "media": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "duracion_s": {
+   "media": 24.998,
+   "min": 24.993,
+   "max": 25.003
+  },
+  "cuadros": {
+   "media": 6002.0,
+   "min": 6001.0,
+   "max": 6003.0
+  },
+  "render_por_s": {
+   "media": 240.06,
+   "min": 240.007,
+   "max": 240.15
+  },
+  "dt_p5": {
+   "media": 1.6,
+   "min": 1.5,
+   "max": 1.8
+  },
+  "dt_p50": {
+   "media": 2.4,
+   "min": 2.3,
+   "max": 2.5
+  },
+  "dt_p95": {
+   "media": 14.0,
+   "min": 13.3,
+   "max": 15.3
+  },
+  "dt_max": {
+   "media": 20.867,
+   "min": 20.3,
+   "max": 21.6
+  },
+  "fresco_pct": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "fps_1_sobre_media_dt": {
+   "media": 240.06,
+   "min": 240.007,
+   "max": 240.15
+  },
+  "fps_media_1_sobre_dt": {
+   "media": 384.92,
+   "min": 363.39,
+   "max": 399.776
+  },
+  "fps_1_sobre_media_dt_sesion": {
+   "media": 242.19,
+   "min": 242.1,
+   "max": 242.285
+  },
+  "fps_media_1_sobre_dt_sesion": {
+   "media": 382.872,
+   "min": 365.89,
+   "max": 396.693
+  },
+  "cv_dt": {
+   "media": 0.971,
+   "min": 0.95,
+   "max": 0.988
+  },
+  "fase_ms": {
+   "media": 3.308,
+   "min": 2.928,
+   "max": 3.544
+  },
+  "bass_media": {
+   "media": 0.902,
+   "min": 0.895,
+   "max": 0.91
+  },
+  "bass_cv": {
+   "media": 1.161,
+   "min": 1.155,
+   "max": 1.169
+  },
+  "mid_media": {
+   "media": 0.816,
+   "min": 0.814,
+   "max": 0.82
+  },
+  "mid_cv": {
+   "media": 1.552,
+   "min": 1.545,
+   "max": 1.557
+  },
+  "treb_media": {
+   "media": 0.811,
+   "min": 0.809,
+   "max": 0.814
+  },
+  "treb_cv": {
+   "media": 1.557,
+   "min": 1.554,
+   "max": 1.561
+  },
+  "bpm_detectado": {
+   "media": 120.017,
+   "min": 120.007,
+   "max": 120.024
+  },
+  "autocorr_pico": {
+   "media": 0.954,
+   "min": 0.944,
+   "max": 0.962
+  },
+  "bpm_esperado_reloj": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "error_bpm_pct": {
+   "media": 0.014,
+   "min": 0.006,
+   "max": 0.02
+  },
+  "aimp_draw_s": {
+   "media": 239.9,
+   "min": 239.8,
+   "max": 240.0
+  },
+  "aimp_solapadas": {
+   "media": 3340.667,
+   "min": 3323.0,
+   "max": 3361.0
+  },
+  "aimp_solape_medio": {
+   "media": 366.667,
+   "min": 363.0,
+   "max": 374.0
+  },
+  "aimp_repetidas": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "aimp_sin_solape": {
+   "media": 258.0,
+   "min": 237.0,
+   "max": 276.0
+  },
+  "aimp_cobertura": {
+   "media": 460.0,
+   "min": 440.0,
+   "max": 494.0
+  },
+  "aimp_espera_p50": {
+   "media": 1.767,
+   "min": 1.6,
+   "max": 2.0
+  },
+  "aimp_espera_p95": {
+   "media": 3.167,
+   "min": 2.8,
+   "max": 3.4
+  },
+  "bit_fps": {
+   "media": 244.7,
+   "min": 232.3,
+   "max": 252.1
+  },
+  "bit_render_p50": {
+   "media": 1.367,
+   "min": 1.3,
+   "max": 1.5
+  },
+  "bit_render_p95": {
+   "media": 2.6,
+   "min": 2.4,
+   "max": 2.7
+  },
+  "bit_render_max": {
+   "media": 9.7,
+   "min": 8.9,
+   "max": 10.3
+  },
+  "bit_cargas": {
+   "media": 2.0,
+   "min": 2.0,
+   "max": 2.0
+  },
+  "bit_fresco": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "golpes": {
+   "media": 49.667,
+   "min": 49.0,
+   "max": 50.0
+  },
+  "retraso_pico_p5": {
+   "media": -7.033,
+   "min": -7.3,
+   "max": -6.8
+  },
+  "retraso_pico_p50": {
+   "media": -3.533,
+   "min": -5.05,
+   "max": -1.6
+  },
+  "retraso_pico_p95": {
+   "media": 6.503,
+   "min": 4.435,
+   "max": 7.995
+  },
+  "retraso_pico_media": {
+   "media": 0.96,
+   "min": -3.13,
+   "max": 8.004
+  },
+  "altura_pico_bass_media": {
+   "media": 3.992,
+   "min": 3.988,
+   "max": 3.997
+  },
+  "altura_pico_bass_cv": {
+   "media": 0.012,
+   "min": 0.005,
+   "max": 0.017
+  },
+  "altura_pico_treb_media": {
+   "media": 3.999,
+   "min": 3.998,
+   "max": 4.0
+  },
+  "altura_pico_treb_cv": {
+   "media": 0.002,
+   "min": 0.0,
+   "max": 0.005
+  },
+  "retraso_pico_treb_p50": {
+   "media": -3.767,
+   "min": -4.55,
+   "max": -2.4
+  },
+  "retraso_umbral_p5": {
+   "media": -8.387,
+   "min": -8.86,
+   "max": -8.1
+  },
+  "retraso_umbral_p50": {
+   "media": -4.183,
+   "min": -5.55,
+   "max": -2.5
+  },
+  "retraso_umbral_p95": {
+   "media": 4.403,
+   "min": 2.215,
+   "max": 7.995
+  },
+  "retraso_perfil_ms": {
+   "media": 0.667,
+   "min": 0.0,
+   "max": 1.0
+  },
+  "corr_perfil": {
+   "media": 0.98,
+   "min": 0.977,
+   "max": 0.984
+  }
+ },
+ "bpm120_fps240_delay400": {
+  "n": 3,
+  "bpm": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "fps_draw": {
+   "media": 240.0,
+   "min": 240.0,
+   "max": 240.0
+  },
+  "audio_delay_ms": {
+   "media": 400.0,
+   "min": 400.0,
+   "max": 400.0
+  },
+  "fps_max": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "volumen": {
+   "media": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "duracion_s": {
+   "media": 24.996,
+   "min": 24.989,
+   "max": 25.003
+  },
+  "cuadros": {
+   "media": 5999.667,
+   "min": 5999.0,
+   "max": 6000.0
+  },
+  "render_por_s": {
+   "media": 239.989,
+   "min": 239.927,
+   "max": 240.066
+  },
+  "dt_p5": {
+   "media": 1.4,
+   "min": 1.2,
+   "max": 1.6
+  },
+  "dt_p50": {
+   "media": 2.433,
+   "min": 2.1,
+   "max": 2.7
+  },
+  "dt_p95": {
+   "media": 13.3,
+   "min": 13.1,
+   "max": 13.4
+  },
+  "dt_max": {
+   "media": 20.6,
+   "min": 20.4,
+   "max": 20.9
+  },
+  "fresco_pct": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "fps_1_sobre_media_dt": {
+   "media": 239.989,
+   "min": 239.927,
+   "max": 240.066
+  },
+  "fps_media_1_sobre_dt": {
+   "media": 405.4,
+   "min": 367.816,
+   "max": 454.843
+  },
+  "fps_1_sobre_media_dt_sesion": {
+   "media": 242.567,
+   "min": 242.192,
+   "max": 243.148
+  },
+  "fps_media_1_sobre_dt_sesion": {
+   "media": 400.889,
+   "min": 367.901,
+   "max": 443.985
+  },
+  "cv_dt": {
+   "media": 0.965,
+   "min": 0.913,
+   "max": 1.04
+  },
+  "fase_ms": {
+   "media": 3.21,
+   "min": 3.027,
+   "max": 3.336
+  },
+  "bass_media": {
+   "media": 0.882,
+   "min": 0.873,
+   "max": 0.899
+  },
+  "bass_cv": {
+   "media": 1.171,
+   "min": 1.155,
+   "max": 1.181
+  },
+  "mid_media": {
+   "media": 0.803,
+   "min": 0.796,
+   "max": 0.813
+  },
+  "mid_cv": {
+   "media": 1.556,
+   "min": 1.55,
+   "max": 1.562
+  },
+  "treb_media": {
+   "media": 0.796,
+   "min": 0.79,
+   "max": 0.808
+  },
+  "treb_cv": {
+   "media": 1.562,
+   "min": 1.557,
+   "max": 1.565
+  },
+  "bpm_detectado": {
+   "media": 119.943,
+   "min": 119.871,
+   "max": 119.983
+  },
+  "autocorr_pico": {
+   "media": 0.873,
+   "min": 0.859,
+   "max": 0.894
+  },
+  "bpm_esperado_reloj": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "error_bpm_pct": {
+   "media": -0.047,
+   "min": -0.107,
+   "max": -0.014
+  },
+  "aimp_draw_s": {
+   "media": 239.933,
+   "min": 239.9,
+   "max": 240.0
+  },
+  "aimp_solapadas": {
+   "media": 3293.333,
+   "min": 3227.0,
+   "max": 3340.0
+  },
+  "aimp_solape_medio": {
+   "media": 370.0,
+   "min": 365.0,
+   "max": 378.0
+  },
+  "aimp_repetidas": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "aimp_sin_solape": {
+   "media": 305.333,
+   "min": 259.0,
+   "max": 371.0
+  },
+  "aimp_cobertura": {
+   "media": 563.333,
+   "min": 484.0,
+   "max": 657.0
+  },
+  "aimp_espera_p50": {
+   "media": 1.5,
+   "min": 1.3,
+   "max": 1.8
+  },
+  "aimp_espera_p95": {
+   "media": 2.7,
+   "min": 2.2,
+   "max": 3.7
+  },
+  "bit_fps": {
+   "media": 239.633,
+   "min": 227.7,
+   "max": 253.3
+  },
+  "bit_render_p50": {
+   "media": 1.2,
+   "min": 1.1,
+   "max": 1.4
+  },
+  "bit_render_p95": {
+   "media": 2.067,
+   "min": 1.8,
+   "max": 2.6
+  },
+  "bit_render_max": {
+   "media": 8.733,
+   "min": 4.6,
+   "max": 15.4
+  },
+  "bit_cargas": {
+   "media": 2.0,
+   "min": 2.0,
+   "max": 2.0
+  },
+  "bit_fresco": {
+   "media": 99.0,
+   "min": 99.0,
+   "max": 99.0
+  },
+  "golpes": {
+   "media": 49.667,
+   "min": 49.0,
+   "max": 50.0
+  },
+  "retraso_pico_p5": {
+   "media": 0.692,
+   "min": -0.31,
+   "max": 2.64
+  },
+  "retraso_pico_p50": {
+   "media": 9.85,
+   "min": 7.15,
+   "max": 14.4
+  },
+  "retraso_pico_p95": {
+   "media": 65.063,
+   "min": 20.12,
+   "max": 153.71
+  },
+  "retraso_pico_media": {
+   "media": 16.193,
+   "min": 12.259,
+   "max": 23.68
+  },
+  "altura_pico_bass_media": {
+   "media": 3.814,
+   "min": 3.755,
+   "max": 3.887
+  },
+  "altura_pico_bass_cv": {
+   "media": 0.097,
+   "min": 0.067,
+   "max": 0.117
+  },
+  "altura_pico_treb_media": {
+   "media": 3.997,
+   "min": 3.992,
+   "max": 4.0
+  },
+  "altura_pico_treb_cv": {
+   "media": 0.006,
+   "min": 0.0,
+   "max": 0.019
+  },
+  "retraso_pico_treb_p50": {
+   "media": 6.733,
+   "min": 3.9,
+   "max": 10.7
+  },
+  "retraso_umbral_p5": {
+   "media": -2.037,
+   "min": -4.52,
+   "max": -0.31
+  },
+  "retraso_umbral_p50": {
+   "media": 5.5,
+   "min": 3.7,
+   "max": 8.7
+  },
+  "retraso_umbral_p95": {
+   "media": 15.573,
+   "min": 14.2,
+   "max": 17.26
+  },
+  "retraso_perfil_ms": {
+   "media": 262.0,
+   "min": 261.0,
+   "max": 263.0
+  },
+  "corr_perfil": {
+   "media": 0.987,
+   "min": 0.982,
+   "max": 0.99
+  }
+ },
+ "bpm120_fps240_fpsmax45": {
+  "n": 3,
+  "bpm": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "fps_draw": {
+   "media": 240.0,
+   "min": 240.0,
+   "max": 240.0
+  },
+  "audio_delay_ms": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "fps_max": {
+   "media": 45.0,
+   "min": 45.0,
+   "max": 45.0
+  },
+  "volumen": {
+   "media": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "duracion_s": {
+   "media": 24.982,
+   "min": 24.975,
+   "max": 24.989
+  },
+  "cuadros": {
+   "media": 1125.333,
+   "min": 1125.0,
+   "max": 1126.0
+  },
+  "render_por_s": {
+   "media": 45.006,
+   "min": 44.995,
+   "max": 45.019
+  },
+  "dt_p5": {
+   "media": 15.233,
+   "min": 15.2,
+   "max": 15.3
+  },
+  "dt_p50": {
+   "media": 16.233,
+   "min": 16.1,
+   "max": 16.3
+  },
+  "dt_p95": {
+   "media": 31.855,
+   "min": 31.785,
+   "max": 31.98
+  },
+  "dt_max": {
+   "media": 37.267,
+   "min": 32.9,
+   "max": 45.8
+  },
+  "fresco_pct": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "fps_1_sobre_media_dt": {
+   "media": 45.006,
+   "min": 44.995,
+   "max": 45.019
+  },
+  "fps_media_1_sobre_dt": {
+   "media": 50.357,
+   "min": 50.275,
+   "max": 50.401
+  },
+  "fps_1_sobre_media_dt_sesion": {
+   "media": 44.995,
+   "min": 44.987,
+   "max": 45.0
+  },
+  "fps_media_1_sobre_dt_sesion": {
+   "media": 49.87,
+   "min": 49.797,
+   "max": 49.916
+  },
+  "cv_dt": {
+   "media": 0.343,
+   "min": 0.34,
+   "max": 0.345
+  },
+  "fase_ms": {
+   "media": 0.837,
+   "min": 0.169,
+   "max": 1.523
+  },
+  "bass_media": {
+   "media": 0.945,
+   "min": 0.943,
+   "max": 0.948
+  },
+  "bass_cv": {
+   "media": 1.144,
+   "min": 1.133,
+   "max": 1.152
+  },
+  "mid_media": {
+   "media": 0.849,
+   "min": 0.84,
+   "max": 0.854
+  },
+  "mid_cv": {
+   "media": 1.53,
+   "min": 1.516,
+   "max": 1.546
+  },
+  "treb_media": {
+   "media": 0.848,
+   "min": 0.845,
+   "max": 0.85
+  },
+  "treb_cv": {
+   "media": 1.531,
+   "min": 1.516,
+   "max": 1.544
+  },
+  "bpm_detectado": {
+   "media": 60.002,
+   "min": 59.994,
+   "max": 60.011
+  },
+  "autocorr_pico": {
+   "media": 0.879,
+   "min": 0.853,
+   "max": 0.893
+  },
+  "bpm_esperado_reloj": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "error_bpm_pct": {
+   "media": -49.998,
+   "min": -50.005,
+   "max": -49.991
+  },
+  "aimp_draw_s": {
+   "media": 239.9,
+   "min": 239.9,
+   "max": 239.9
+  },
+  "aimp_solapadas": {
+   "media": 3021.667,
+   "min": 3015.0,
+   "max": 3032.0
+  },
+  "aimp_solape_medio": {
+   "media": 415.0,
+   "min": 412.0,
+   "max": 417.0
+  },
+  "aimp_repetidas": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "aimp_sin_solape": {
+   "media": 577.333,
+   "min": 566.0,
+   "max": 584.0
+  },
+  "aimp_cobertura": {
+   "media": 601.0,
+   "min": 566.0,
+   "max": 667.0
+  },
+  "aimp_espera_p50": {
+   "media": 0.267,
+   "min": 0.2,
+   "max": 0.3
+  },
+  "aimp_espera_p95": {
+   "media": 2.267,
+   "min": 2.1,
+   "max": 2.4
+  },
+  "bit_fps": {
+   "media": 44.633,
+   "min": 44.4,
+   "max": 45.0
+  },
+  "bit_render_p50": {
+   "media": 1.467,
+   "min": 1.3,
+   "max": 1.6
+  },
+  "bit_render_p95": {
+   "media": 2.4,
+   "min": 2.0,
+   "max": 3.0
+  },
+  "bit_render_max": {
+   "media": 4.8,
+   "min": 3.5,
+   "max": 6.1
+  },
+  "bit_cargas": {
+   "media": 2.0,
+   "min": 2.0,
+   "max": 2.0
+  },
+  "bit_fresco": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "golpes": {
+   "media": 49.0,
+   "min": 49.0,
+   "max": 49.0
+  },
+  "retraso_pico_p5": {
+   "media": -6.42,
+   "min": -6.7,
+   "max": -6.16
+  },
+  "retraso_pico_p50": {
+   "media": 2.967,
+   "min": 1.9,
+   "max": 4.1
+  },
+  "retraso_pico_p95": {
+   "media": 171.253,
+   "min": 22.44,
+   "max": 245.76
+  },
+  "retraso_pico_media": {
+   "media": 20.248,
+   "min": 13.959,
+   "max": 24.651
+  },
+  "altura_pico_bass_media": {
+   "media": 3.855,
+   "min": 3.824,
+   "max": 3.914
+  },
+  "altura_pico_bass_cv": {
+   "media": 0.093,
+   "min": 0.068,
+   "max": 0.112
+  },
+  "altura_pico_treb_media": {
+   "media": 3.912,
+   "min": 3.893,
+   "max": 3.928
+  },
+  "altura_pico_treb_cv": {
+   "media": 0.063,
+   "min": 0.059,
+   "max": 0.069
+  },
+  "retraso_pico_treb_p50": {
+   "media": 2.833,
+   "min": 1.5,
+   "max": 4.1
+  },
+  "retraso_umbral_p5": {
+   "media": -6.987,
+   "min": -7.44,
+   "max": -6.7
+  },
+  "retraso_umbral_p50": {
+   "media": 2.633,
+   "min": 1.5,
+   "max": 3.8
+  },
+  "retraso_umbral_p95": {
+   "media": 18.813,
+   "min": 14.06,
+   "max": 21.24
+  },
+  "retraso_perfil_ms": {
+   "media": 1.333,
+   "min": 1.0,
+   "max": 2.0
+  },
+  "corr_perfil": {
+   "media": 0.998,
+   "min": 0.996,
+   "max": 0.999
+  }
+ },
+ "bpm120_fps30": {
+  "n": 3,
+  "bpm": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "fps_draw": {
+   "media": 30.0,
+   "min": 30.0,
+   "max": 30.0
+  },
+  "audio_delay_ms": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "fps_max": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "volumen": {
+   "media": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "duracion_s": {
+   "media": 24.954,
+   "min": 24.945,
+   "max": 24.96
+  },
+  "cuadros": {
+   "media": 749.667,
+   "min": 749.0,
+   "max": 750.0
+  },
+  "render_por_s": {
+   "media": 30.001,
+   "min": 29.985,
+   "max": 30.011
+  },
+  "dt_p5": {
+   "media": 30.467,
+   "min": 30.4,
+   "max": 30.5
+  },
+  "dt_p50": {
+   "media": 31.333,
+   "min": 31.3,
+   "max": 31.4
+  },
+  "dt_p95": {
+   "media": 46.967,
+   "min": 46.9,
+   "max": 47.1
+  },
+  "dt_max": {
+   "media": 48.533,
+   "min": 47.9,
+   "max": 49.5
+  },
+  "fresco_pct": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "fps_1_sobre_media_dt": {
+   "media": 30.001,
+   "min": 29.985,
+   "max": 30.011
+  },
+  "fps_media_1_sobre_dt": {
+   "media": 30.579,
+   "min": 30.57,
+   "max": 30.595
+  },
+  "fps_1_sobre_media_dt_sesion": {
+   "media": 30.047,
+   "min": 30.042,
+   "max": 30.052
+  },
+  "fps_media_1_sobre_dt_sesion": {
+   "media": 30.931,
+   "min": 30.751,
+   "max": 31.147
+  },
+  "cv_dt": {
+   "media": 0.159,
+   "min": 0.157,
+   "max": 0.159
+  },
+  "fase_ms": {
+   "media": 4.862,
+   "min": 1.642,
+   "max": 6.618
+  },
+  "bass_media": {
+   "media": 0.924,
+   "min": 0.901,
+   "max": 0.947
+  },
+  "bass_cv": {
+   "media": 1.146,
+   "min": 1.126,
+   "max": 1.159
+  },
+  "mid_media": {
+   "media": 0.822,
+   "min": 0.795,
+   "max": 0.858
+  },
+  "mid_cv": {
+   "media": 1.549,
+   "min": 1.508,
+   "max": 1.572
+  },
+  "treb_media": {
+   "media": 0.827,
+   "min": 0.804,
+   "max": 0.862
+  },
+  "treb_cv": {
+   "media": 1.547,
+   "min": 1.512,
+   "max": 1.566
+  },
+  "bpm_detectado": {
+   "media": 119.995,
+   "min": 119.965,
+   "max": 120.011
+  },
+  "autocorr_pico": {
+   "media": 0.906,
+   "min": 0.894,
+   "max": 0.92
+  },
+  "bpm_esperado_reloj": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "error_bpm_pct": {
+   "media": -0.004,
+   "min": -0.029,
+   "max": 0.009
+  },
+  "aimp_draw_s": {
+   "media": 30.033,
+   "min": 30.0,
+   "max": 30.1
+  },
+  "aimp_solapadas": {
+   "media": 140.0,
+   "min": 128.0,
+   "max": 157.0
+  },
+  "aimp_solape_medio": {
+   "media": 79.333,
+   "min": 74.0,
+   "max": 85.0
+  },
+  "aimp_repetidas": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "aimp_sin_solape": {
+   "media": 310.0,
+   "min": 293.0,
+   "max": 322.0
+  },
+  "aimp_cobertura": {
+   "media": 37.0,
+   "min": 37.0,
+   "max": 37.0
+  },
+  "aimp_espera_p50": {
+   "media": 2.133,
+   "min": 2.0,
+   "max": 2.2
+  },
+  "aimp_espera_p95": {
+   "media": 4.4,
+   "min": 3.2,
+   "max": 5.6
+  },
+  "bit_fps": {
+   "media": 29.933,
+   "min": 29.6,
+   "max": 30.2
+  },
+  "bit_render_p50": {
+   "media": 1.633,
+   "min": 1.5,
+   "max": 1.8
+  },
+  "bit_render_p95": {
+   "media": 3.2,
+   "min": 2.1,
+   "max": 4.1
+  },
+  "bit_render_max": {
+   "media": 6.267,
+   "min": 4.1,
+   "max": 8.3
+  },
+  "bit_cargas": {
+   "media": 2.0,
+   "min": 2.0,
+   "max": 2.0
+  },
+  "bit_fresco": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "golpes": {
+   "media": 49.0,
+   "min": 49.0,
+   "max": 49.0
+  },
+  "retraso_pico_p5": {
+   "media": -2.147,
+   "min": -5.92,
+   "max": -0.12
+  },
+  "retraso_pico_p50": {
+   "media": 5.133,
+   "min": 0.6,
+   "max": 9.0
+  },
+  "retraso_pico_p95": {
+   "media": 243.747,
+   "min": 241.16,
+   "max": 246.66
+  },
+  "retraso_pico_media": {
+   "media": 46.509,
+   "min": 25.512,
+   "max": 64.406
+  },
+  "altura_pico_bass_media": {
+   "media": 3.872,
+   "min": 3.825,
+   "max": 3.912
+  },
+  "altura_pico_bass_cv": {
+   "media": 0.075,
+   "min": 0.055,
+   "max": 0.111
+  },
+  "altura_pico_treb_media": {
+   "media": 3.688,
+   "min": 3.612,
+   "max": 3.778
+  },
+  "altura_pico_treb_cv": {
+   "media": 0.149,
+   "min": 0.106,
+   "max": 0.179
+  },
+  "retraso_pico_treb_p50": {
+   "media": 8.567,
+   "min": 5.9,
+   "max": 10.1
+  },
+  "retraso_umbral_p5": {
+   "media": -2.15,
+   "min": -5.93,
+   "max": -0.12
+  },
+  "retraso_umbral_p50": {
+   "media": 5.133,
+   "min": 0.6,
+   "max": 9.0
+  },
+  "retraso_umbral_p95": {
+   "media": 12.107,
+   "min": 8.96,
+   "max": 13.9
+  },
+  "retraso_perfil_ms": {
+   "media": 0.0,
+   "min": -4.0,
+   "max": 3.0
+  },
+  "corr_perfil": {
+   "media": 0.972,
+   "min": 0.968,
+   "max": 0.976
+  }
+ },
+ "bpm120_fpsmax30": {
+  "n": 3,
+  "bpm": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "fps_draw": {
+   "media": 60.0,
+   "min": 60.0,
+   "max": 60.0
+  },
+  "audio_delay_ms": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "fps_max": {
+   "media": 30.0,
+   "min": 30.0,
+   "max": 30.0
+  },
+  "volumen": {
+   "media": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "duracion_s": {
+   "media": 24.944,
+   "min": 24.933,
+   "max": 24.962
+  },
+  "cuadros": {
+   "media": 749.0,
+   "min": 749.0,
+   "max": 749.0
+  },
+  "render_por_s": {
+   "media": 29.987,
+   "min": 29.965,
+   "max": 30.0
+  },
+  "dt_p5": {
+   "media": 20.902,
+   "min": 15.8,
+   "max": 30.5
+  },
+  "dt_p50": {
+   "media": 31.367,
+   "min": 31.3,
+   "max": 31.4
+  },
+  "dt_p95": {
+   "media": 51.91,
+   "min": 46.8,
+   "max": 61.63
+  },
+  "dt_max": {
+   "media": 54.967,
+   "min": 48.3,
+   "max": 67.8
+  },
+  "fresco_pct": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "fps_1_sobre_media_dt": {
+   "media": 29.987,
+   "min": 29.965,
+   "max": 30.0
+  },
+  "fps_media_1_sobre_dt": {
+   "media": 31.968,
+   "min": 30.56,
+   "max": 33.649
+  },
+  "fps_1_sobre_media_dt_sesion": {
+   "media": 29.984,
+   "min": 29.965,
+   "max": 29.998
+  },
+  "fps_media_1_sobre_dt_sesion": {
+   "media": 31.864,
+   "min": 30.514,
+   "max": 33.482
+  },
+  "cv_dt": {
+   "media": 0.22,
+   "min": 0.156,
+   "max": 0.285
+  },
+  "fase_ms": {
+   "media": 8.263,
+   "min": 5.418,
+   "max": 11.313
+  },
+  "bass_media": {
+   "media": 0.934,
+   "min": 0.919,
+   "max": 0.949
+  },
+  "bass_cv": {
+   "media": 1.144,
+   "min": 1.132,
+   "max": 1.164
+  },
+  "mid_media": {
+   "media": 0.84,
+   "min": 0.822,
+   "max": 0.849
+  },
+  "mid_cv": {
+   "media": 1.534,
+   "min": 1.508,
+   "max": 1.566
+  },
+  "treb_media": {
+   "media": 0.845,
+   "min": 0.821,
+   "max": 0.862
+  },
+  "treb_cv": {
+   "media": 1.529,
+   "min": 1.502,
+   "max": 1.562
+  },
+  "bpm_detectado": {
+   "media": 120.018,
+   "min": 120.003,
+   "max": 120.047
+  },
+  "autocorr_pico": {
+   "media": 0.879,
+   "min": 0.868,
+   "max": 0.901
+  },
+  "bpm_esperado_reloj": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "error_bpm_pct": {
+   "media": 0.015,
+   "min": 0.002,
+   "max": 0.039
+  },
+  "aimp_draw_s": {
+   "media": 60.0,
+   "min": 60.0,
+   "max": 60.0
+  },
+  "aimp_solapadas": {
+   "media": 180.667,
+   "min": 171.0,
+   "max": 190.0
+  },
+  "aimp_solape_medio": {
+   "media": 161.667,
+   "min": 155.0,
+   "max": 173.0
+  },
+  "aimp_repetidas": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "aimp_sin_solape": {
+   "media": 719.333,
+   "min": 710.0,
+   "max": 729.0
+  },
+  "aimp_cobertura": {
+   "media": 73.333,
+   "min": 73.0,
+   "max": 74.0
+  },
+  "aimp_espera_p50": {
+   "media": 1.233,
+   "min": 1.1,
+   "max": 1.5
+  },
+  "aimp_espera_p95": {
+   "media": 3.233,
+   "min": 2.4,
+   "max": 4.1
+  },
+  "bit_fps": {
+   "media": 29.733,
+   "min": 29.7,
+   "max": 29.8
+  },
+  "bit_render_p50": {
+   "media": 1.533,
+   "min": 1.3,
+   "max": 1.7
+  },
+  "bit_render_p95": {
+   "media": 2.767,
+   "min": 1.8,
+   "max": 4.1
+  },
+  "bit_render_max": {
+   "media": 6.9,
+   "min": 2.8,
+   "max": 14.7
+  },
+  "bit_cargas": {
+   "media": 2.0,
+   "min": 2.0,
+   "max": 2.0
+  },
+  "bit_fresco": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "golpes": {
+   "media": 49.0,
+   "min": 49.0,
+   "max": 49.0
+  },
+  "retraso_pico_p5": {
+   "media": -4.393,
+   "min": -7.76,
+   "max": -0.66
+  },
+  "retraso_pico_p50": {
+   "media": 4.933,
+   "min": 2.0,
+   "max": 7.3
+  },
+  "retraso_pico_p95": {
+   "media": 176.787,
+   "min": 37.54,
+   "max": 247.98
+  },
+  "retraso_pico_media": {
+   "media": 25.054,
+   "min": 14.173,
+   "max": 30.812
+  },
+  "altura_pico_bass_media": {
+   "media": 3.791,
+   "min": 3.642,
+   "max": 3.869
+  },
+  "altura_pico_bass_cv": {
+   "media": 0.122,
+   "min": 0.089,
+   "max": 0.186
+  },
+  "altura_pico_treb_media": {
+   "media": 3.662,
+   "min": 3.627,
+   "max": 3.721
+  },
+  "altura_pico_treb_cv": {
+   "media": 0.157,
+   "min": 0.131,
+   "max": 0.172
+  },
+  "retraso_pico_treb_p50": {
+   "media": 8.2,
+   "min": 7.8,
+   "max": 8.8
+  },
+  "retraso_umbral_p5": {
+   "media": -4.492,
+   "min": -8.0,
+   "max": -0.715
+  },
+  "retraso_umbral_p50": {
+   "media": 4.617,
+   "min": 1.1,
+   "max": 7.25
+  },
+  "retraso_umbral_p95": {
+   "media": 16.58,
+   "min": 11.46,
+   "max": 24.34
+  },
+  "retraso_perfil_ms": {
+   "media": 0.0,
+   "min": -1.0,
+   "max": 1.0
+  },
+  "corr_perfil": {
+   "media": 0.973,
+   "min": 0.971,
+   "max": 0.977
+  }
+ },
+ "bpm120_fpsmax50": {
+  "n": 3,
+  "bpm": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "fps_draw": {
+   "media": 60.0,
+   "min": 60.0,
+   "max": 60.0
+  },
+  "audio_delay_ms": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "fps_max": {
+   "media": 50.0,
+   "min": 50.0,
+   "max": 50.0
+  },
+  "volumen": {
+   "media": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "duracion_s": {
+   "media": 24.969,
+   "min": 24.963,
+   "max": 24.974
+  },
+  "cuadros": {
+   "media": 1140.667,
+   "min": 1130.0,
+   "max": 1148.0
+  },
+  "render_por_s": {
+   "media": 45.643,
+   "min": 45.212,
+   "max": 45.929
+  },
+  "dt_p5": {
+   "media": 15.1,
+   "min": 15.1,
+   "max": 15.1
+  },
+  "dt_p50": {
+   "media": 16.067,
+   "min": 16.0,
+   "max": 16.1
+  },
+  "dt_p95": {
+   "media": 32.0,
+   "min": 31.9,
+   "max": 32.1
+  },
+  "dt_max": {
+   "media": 47.433,
+   "min": 47.3,
+   "max": 47.6
+  },
+  "fresco_pct": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "fps_1_sobre_media_dt": {
+   "media": 45.643,
+   "min": 45.212,
+   "max": 45.929
+  },
+  "fps_media_1_sobre_dt": {
+   "media": 59.184,
+   "min": 57.685,
+   "max": 61.202
+  },
+  "fps_1_sobre_media_dt_sesion": {
+   "media": 45.983,
+   "min": 45.671,
+   "max": 46.166
+  },
+  "fps_media_1_sobre_dt_sesion": {
+   "media": 58.473,
+   "min": 57.206,
+   "max": 60.032
+  },
+  "cv_dt": {
+   "media": 0.397,
+   "min": 0.39,
+   "max": 0.403
+  },
+  "fase_ms": {
+   "media": 4.236,
+   "min": 3.663,
+   "max": 4.737
+  },
+  "bass_media": {
+   "media": 0.931,
+   "min": 0.923,
+   "max": 0.938
+  },
+  "bass_cv": {
+   "media": 1.129,
+   "min": 1.116,
+   "max": 1.138
+  },
+  "mid_media": {
+   "media": 0.849,
+   "min": 0.847,
+   "max": 0.852
+  },
+  "mid_cv": {
+   "media": 1.503,
+   "min": 1.496,
+   "max": 1.51
+  },
+  "treb_media": {
+   "media": 0.855,
+   "min": 0.853,
+   "max": 0.856
+  },
+  "treb_cv": {
+   "media": 1.502,
+   "min": 1.496,
+   "max": 1.512
+  },
+  "bpm_detectado": {
+   "media": 119.985,
+   "min": 119.934,
+   "max": 120.042
+  },
+  "autocorr_pico": {
+   "media": 0.873,
+   "min": 0.867,
+   "max": 0.877
+  },
+  "bpm_esperado_reloj": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "error_bpm_pct": {
+   "media": -0.012,
+   "min": -0.055,
+   "max": 0.035
+  },
+  "aimp_draw_s": {
+   "media": 60.0,
+   "min": 60.0,
+   "max": 60.0
+  },
+  "aimp_solapadas": {
+   "media": 190.0,
+   "min": 184.0,
+   "max": 196.0
+  },
+  "aimp_solape_medio": {
+   "media": 181.0,
+   "min": 173.0,
+   "max": 191.0
+  },
+  "aimp_repetidas": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "aimp_sin_solape": {
+   "media": 710.333,
+   "min": 704.0,
+   "max": 716.0
+  },
+  "aimp_cobertura": {
+   "media": 73.0,
+   "min": 73.0,
+   "max": 73.0
+  },
+  "aimp_espera_p50": {
+   "media": 2.067,
+   "min": 1.7,
+   "max": 2.4
+  },
+  "aimp_espera_p95": {
+   "media": 4.267,
+   "min": 4.1,
+   "max": 4.4
+  },
+  "bit_fps": {
+   "media": 46.2,
+   "min": 44.9,
+   "max": 47.6
+  },
+  "bit_render_p50": {
+   "media": 1.8,
+   "min": 1.6,
+   "max": 2.0
+  },
+  "bit_render_p95": {
+   "media": 3.533,
+   "min": 3.1,
+   "max": 3.8
+  },
+  "bit_render_max": {
+   "media": 12.867,
+   "min": 10.7,
+   "max": 16.2
+  },
+  "bit_cargas": {
+   "media": 2.0,
+   "min": 2.0,
+   "max": 2.0
+  },
+  "bit_fresco": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "golpes": {
+   "media": 49.0,
+   "min": 49.0,
+   "max": 49.0
+  },
+  "retraso_pico_p5": {
+   "media": -6.74,
+   "min": -7.56,
+   "max": -6.3
+  },
+  "retraso_pico_p50": {
+   "media": 4.733,
+   "min": 4.0,
+   "max": 6.1
+  },
+  "retraso_pico_p95": {
+   "media": 65.847,
+   "min": 17.62,
+   "max": 158.16
+  },
+  "retraso_pico_media": {
+   "media": 12.02,
+   "min": 7.845,
+   "max": 19.127
+  },
+  "altura_pico_bass_media": {
+   "media": 3.797,
+   "min": 3.765,
+   "max": 3.84
+  },
+  "altura_pico_bass_cv": {
+   "media": 0.104,
+   "min": 0.099,
+   "max": 0.108
+  },
+  "altura_pico_treb_media": {
+   "media": 3.887,
+   "min": 3.879,
+   "max": 3.893
+  },
+  "altura_pico_treb_cv": {
+   "media": 0.082,
+   "min": 0.072,
+   "max": 0.091
+  },
+  "retraso_pico_treb_p50": {
+   "media": 5.267,
+   "min": 3.8,
+   "max": 7.3
+  },
+  "retraso_umbral_p5": {
+   "media": -7.693,
+   "min": -8.26,
+   "max": -6.88
+  },
+  "retraso_umbral_p50": {
+   "media": 3.067,
+   "min": 2.0,
+   "max": 3.7
+  },
+  "retraso_umbral_p95": {
+   "media": 17.193,
+   "min": 13.16,
+   "max": 19.68
+  },
+  "retraso_perfil_ms": {
+   "media": 0.333,
+   "min": -1.0,
+   "max": 1.0
+  },
+  "corr_perfil": {
+   "media": 0.998,
+   "min": 0.997,
+   "max": 0.999
+  }
+ },
+ "bpm120_vol02": {
+  "n": 3,
+  "bpm": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "fps_draw": {
+   "media": 60.0,
+   "min": 60.0,
+   "max": 60.0
+  },
+  "audio_delay_ms": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "fps_max": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "volumen": {
+   "media": 0.2,
+   "min": 0.2,
+   "max": 0.2
+  },
+  "duracion_s": {
+   "media": 24.982,
+   "min": 24.978,
+   "max": 24.988
+  },
+  "cuadros": {
+   "media": 1500.0,
+   "min": 1500.0,
+   "max": 1500.0
+  },
+  "render_por_s": {
+   "media": 60.003,
+   "min": 59.99,
+   "max": 60.012
+  },
+  "dt_p5": {
+   "media": 2.6,
+   "min": 2.4,
+   "max": 2.9
+  },
+  "dt_p50": {
+   "media": 15.667,
+   "min": 15.6,
+   "max": 15.7
+  },
+  "dt_p95": {
+   "media": 30.667,
+   "min": 30.6,
+   "max": 30.7
+  },
+  "dt_max": {
+   "media": 33.767,
+   "min": 32.3,
+   "max": 36.6
+  },
+  "fresco_pct": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "fps_1_sobre_media_dt": {
+   "media": 60.003,
+   "min": 59.99,
+   "max": 60.012
+  },
+  "fps_media_1_sobre_dt": {
+   "media": 87.339,
+   "min": 86.486,
+   "max": 87.96
+  },
+  "fps_1_sobre_media_dt_sesion": {
+   "media": 60.277,
+   "min": 60.252,
+   "max": 60.293
+  },
+  "fps_media_1_sobre_dt_sesion": {
+   "media": 88.225,
+   "min": 87.288,
+   "max": 88.8
+  },
+  "cv_dt": {
+   "media": 0.382,
+   "min": 0.379,
+   "max": 0.388
+  },
+  "fase_ms": {
+   "media": 3.728,
+   "min": 3.212,
+   "max": 4.037
+  },
+  "bass_media": {
+   "media": 0.943,
+   "min": 0.926,
+   "max": 0.976
+  },
+  "bass_cv": {
+   "media": 1.131,
+   "min": 1.114,
+   "max": 1.145
+  },
+  "mid_media": {
+   "media": 0.852,
+   "min": 0.831,
+   "max": 0.893
+  },
+  "mid_cv": {
+   "media": 1.522,
+   "min": 1.479,
+   "max": 1.552
+  },
+  "treb_media": {
+   "media": 0.853,
+   "min": 0.83,
+   "max": 0.888
+  },
+  "treb_cv": {
+   "media": 1.519,
+   "min": 1.482,
+   "max": 1.545
+  },
+  "bpm_detectado": {
+   "media": 119.997,
+   "min": 119.977,
+   "max": 120.017
+  },
+  "autocorr_pico": {
+   "media": 0.931,
+   "min": 0.919,
+   "max": 0.945
+  },
+  "bpm_esperado_reloj": {
+   "media": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  "error_bpm_pct": {
+   "media": -0.002,
+   "min": -0.019,
+   "max": 0.014
+  },
+  "aimp_draw_s": {
+   "media": 60.0,
+   "min": 60.0,
+   "max": 60.0
+  },
+  "aimp_solapadas": {
+   "media": 178.0,
+   "min": 158.0,
+   "max": 205.0
+  },
+  "aimp_solape_medio": {
+   "media": 163.0,
+   "min": 149.0,
+   "max": 175.0
+  },
+  "aimp_repetidas": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "aimp_sin_solape": {
+   "media": 722.0,
+   "min": 695.0,
+   "max": 742.0
+  },
+  "aimp_cobertura": {
+   "media": 73.333,
+   "min": 73.0,
+   "max": 74.0
+  },
+  "aimp_espera_p50": {
+   "media": 1.7,
+   "min": 1.6,
+   "max": 1.8
+  },
+  "aimp_espera_p95": {
+   "media": 2.8,
+   "min": 2.5,
+   "max": 3.3
+  },
+  "bit_fps": {
+   "media": 60.067,
+   "min": 58.9,
+   "max": 60.7
+  },
+  "bit_render_p50": {
+   "media": 1.3,
+   "min": 1.3,
+   "max": 1.3
+  },
+  "bit_render_p95": {
+   "media": 2.0,
+   "min": 1.8,
+   "max": 2.2
+  },
+  "bit_render_max": {
+   "media": 5.633,
+   "min": 3.5,
+   "max": 9.8
+  },
+  "bit_cargas": {
+   "media": 2.0,
+   "min": 2.0,
+   "max": 2.0
+  },
+  "bit_fresco": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "golpes": {
+   "media": 49.0,
+   "min": 49.0,
+   "max": 49.0
+  },
+  "retraso_pico_p5": {
+   "media": -6.513,
+   "min": -7.26,
+   "max": -5.5
+  },
+  "retraso_pico_p50": {
+   "media": 1.933,
+   "min": 1.3,
+   "max": 3.0
+  },
+  "retraso_pico_p95": {
+   "media": 11.833,
+   "min": 7.54,
+   "max": 14.12
+  },
+  "retraso_pico_media": {
+   "media": 5.32,
+   "min": 0.961,
+   "max": 8.447
+  },
+  "altura_pico_bass_media": {
+   "media": 3.948,
+   "min": 3.933,
+   "max": 3.965
+  },
+  "altura_pico_bass_cv": {
+   "media": 0.045,
+   "min": 0.04,
+   "max": 0.053
+  },
+  "altura_pico_treb_media": {
+   "media": 3.981,
+   "min": 3.976,
+   "max": 3.987
+  },
+  "altura_pico_treb_cv": {
+   "media": 0.025,
+   "min": 0.018,
+   "max": 0.03
+  },
+  "retraso_pico_treb_p50": {
+   "media": 2.9,
+   "min": 2.3,
+   "max": 4.0
+  },
+  "retraso_umbral_p5": {
+   "media": -7.827,
+   "min": -8.08,
+   "max": -7.4
+  },
+  "retraso_umbral_p50": {
+   "media": -0.467,
+   "min": -5.1,
+   "max": 2.9
+  },
+  "retraso_umbral_p95": {
+   "media": 11.473,
+   "min": 7.18,
+   "max": 13.88
+  },
+  "retraso_perfil_ms": {
+   "media": 1.333,
+   "min": 1.0,
+   "max": 2.0
+  },
+  "corr_perfil": {
+   "media": 0.998,
+   "min": 0.998,
+   "max": 0.999
+  }
+ },
+ "bpm170": {
+  "n": 3,
+  "bpm": {
+   "media": 170.0,
+   "min": 170.0,
+   "max": 170.0
+  },
+  "fps_draw": {
+   "media": 60.0,
+   "min": 60.0,
+   "max": 60.0
+  },
+  "audio_delay_ms": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "fps_max": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "volumen": {
+   "media": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "duracion_s": {
+   "media": 24.984,
+   "min": 24.975,
+   "max": 24.992
+  },
+  "cuadros": {
+   "media": 1500.0,
+   "min": 1500.0,
+   "max": 1500.0
+  },
+  "render_por_s": {
+   "media": 59.999,
+   "min": 59.98,
+   "max": 60.02
+  },
+  "dt_p5": {
+   "media": 2.6,
+   "min": 2.5,
+   "max": 2.8
+  },
+  "dt_p50": {
+   "media": 15.7,
+   "min": 15.7,
+   "max": 15.7
+  },
+  "dt_p95": {
+   "media": 30.667,
+   "min": 30.6,
+   "max": 30.7
+  },
+  "dt_max": {
+   "media": 32.0,
+   "min": 31.8,
+   "max": 32.1
+  },
+  "fresco_pct": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "fps_1_sobre_media_dt": {
+   "media": 59.999,
+   "min": 59.98,
+   "max": 60.02
+  },
+  "fps_media_1_sobre_dt": {
+   "media": 86.09,
+   "min": 85.21,
+   "max": 86.974
+  },
+  "fps_1_sobre_media_dt_sesion": {
+   "media": 60.27,
+   "min": 60.257,
+   "max": 60.29
+  },
+  "fps_media_1_sobre_dt_sesion": {
+   "media": 87.265,
+   "min": 86.42,
+   "max": 88.304
+  },
+  "cv_dt": {
+   "media": 0.38,
+   "min": 0.372,
+   "max": 0.393
+  },
+  "fase_ms": {
+   "media": 3.848,
+   "min": 3.591,
+   "max": 4.289
+  },
+  "bass_media": {
+   "media": 0.981,
+   "min": 0.978,
+   "max": 0.984
+  },
+  "bass_cv": {
+   "media": 1.016,
+   "min": 1.011,
+   "max": 1.021
+  },
+  "mid_media": {
+   "media": 0.953,
+   "min": 0.948,
+   "max": 0.958
+  },
+  "mid_cv": {
+   "media": 1.285,
+   "min": 1.28,
+   "max": 1.288
+  },
+  "treb_media": {
+   "media": 0.954,
+   "min": 0.948,
+   "max": 0.958
+  },
+  "treb_cv": {
+   "media": 1.288,
+   "min": 1.285,
+   "max": 1.289
+  },
+  "bpm_detectado": {
+   "media": 85.062,
+   "min": 85.045,
+   "max": 85.084
+  },
+  "autocorr_pico": {
+   "media": 0.875,
+   "min": 0.871,
+   "max": 0.879
+  },
+  "bpm_esperado_reloj": {
+   "media": 170.0,
+   "min": 170.0,
+   "max": 170.0
+  },
+  "error_bpm_pct": {
+   "media": -49.963,
+   "min": -49.974,
+   "max": -49.95
+  },
+  "aimp_draw_s": {
+   "media": 60.033,
+   "min": 60.0,
+   "max": 60.1
+  },
+  "aimp_solapadas": {
+   "media": 142.333,
+   "min": 131.0,
+   "max": 151.0
+  },
+  "aimp_solape_medio": {
+   "media": 208.0,
+   "min": 194.0,
+   "max": 226.0
+  },
+  "aimp_repetidas": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "aimp_sin_solape": {
+   "media": 757.667,
+   "min": 749.0,
+   "max": 769.0
+  },
+  "aimp_cobertura": {
+   "media": 73.0,
+   "min": 73.0,
+   "max": 73.0
+  },
+  "aimp_espera_p50": {
+   "media": 1.9,
+   "min": 1.7,
+   "max": 2.1
+  },
+  "aimp_espera_p95": {
+   "media": 3.5,
+   "min": 2.5,
+   "max": 5.3
+  },
+  "bit_fps": {
+   "media": 60.5,
+   "min": 59.9,
+   "max": 61.1
+  },
+  "bit_render_p50": {
+   "media": 1.433,
+   "min": 1.3,
+   "max": 1.6
+  },
+  "bit_render_p95": {
+   "media": 2.667,
+   "min": 1.9,
+   "max": 4.2
+  },
+  "bit_render_max": {
+   "media": 5.333,
+   "min": 3.7,
+   "max": 8.5
+  },
+  "bit_cargas": {
+   "media": 2.0,
+   "min": 2.0,
+   "max": 2.0
+  },
+  "bit_fresco": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "golpes": {
+   "media": 69.0,
+   "min": 69.0,
+   "max": 69.0
+  },
+  "retraso_pico_p5": {
+   "media": -6.399,
+   "min": -6.416,
+   "max": -6.38
+  },
+  "retraso_pico_p50": {
+   "media": 1.475,
+   "min": 0.635,
+   "max": 2.571
+  },
+  "retraso_pico_p95": {
+   "media": 174.448,
+   "min": 173.465,
+   "max": 175.788
+  },
+  "retraso_pico_media": {
+   "media": 27.367,
+   "min": 20.8,
+   "max": 33.048
+  },
+  "altura_pico_bass_media": {
+   "media": 3.706,
+   "min": 3.697,
+   "max": 3.722
+  },
+  "altura_pico_bass_cv": {
+   "media": 0.106,
+   "min": 0.101,
+   "max": 0.112
+  },
+  "altura_pico_treb_media": {
+   "media": 3.763,
+   "min": 3.739,
+   "max": 3.78
+  },
+  "altura_pico_treb_cv": {
+   "media": 0.113,
+   "min": 0.111,
+   "max": 0.117
+  },
+  "retraso_pico_treb_p50": {
+   "media": 1.286,
+   "min": 0.703,
+   "max": 1.962
+  },
+  "retraso_umbral_p5": {
+   "media": -7.072,
+   "min": -7.315,
+   "max": -6.816
+  },
+  "retraso_umbral_p50": {
+   "media": 0.19,
+   "min": -1.029,
+   "max": 0.9
+  },
+  "retraso_umbral_p95": {
+   "media": 12.329,
+   "min": 11.241,
+   "max": 14.336
+  }
+ },
+ "bpm95": {
+  "n": 3,
+  "bpm": {
+   "media": 95.0,
+   "min": 95.0,
+   "max": 95.0
+  },
+  "fps_draw": {
+   "media": 60.0,
+   "min": 60.0,
+   "max": 60.0
+  },
+  "audio_delay_ms": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "fps_max": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "volumen": {
+   "media": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "duracion_s": {
+   "media": 24.979,
+   "min": 24.974,
+   "max": 24.986
+  },
+  "cuadros": {
+   "media": 1499.667,
+   "min": 1499.0,
+   "max": 1500.0
+  },
+  "render_por_s": {
+   "media": 59.997,
+   "min": 59.974,
+   "max": 60.023
+  },
+  "dt_p5": {
+   "media": 2.567,
+   "min": 2.4,
+   "max": 2.7
+  },
+  "dt_p50": {
+   "media": 15.667,
+   "min": 15.6,
+   "max": 15.7
+  },
+  "dt_p95": {
+   "media": 30.733,
+   "min": 30.6,
+   "max": 30.8
+  },
+  "dt_max": {
+   "media": 33.667,
+   "min": 32.3,
+   "max": 36.0
+  },
+  "fresco_pct": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "fps_1_sobre_media_dt": {
+   "media": 59.997,
+   "min": 59.974,
+   "max": 60.023
+  },
+  "fps_media_1_sobre_dt": {
+   "media": 87.303,
+   "min": 86.511,
+   "max": 88.7
+  },
+  "fps_1_sobre_media_dt_sesion": {
+   "media": 60.27,
+   "min": 60.259,
+   "max": 60.289
+  },
+  "fps_media_1_sobre_dt_sesion": {
+   "media": 88.287,
+   "min": 87.379,
+   "max": 89.534
+  },
+  "cv_dt": {
+   "media": 0.378,
+   "min": 0.369,
+   "max": 0.383
+  },
+  "fase_ms": {
+   "media": 3.86,
+   "min": 3.596,
+   "max": 4.131
+  },
+  "bass_media": {
+   "media": 0.895,
+   "min": 0.889,
+   "max": 0.899
+  },
+  "bass_cv": {
+   "media": 1.2,
+   "min": 1.194,
+   "max": 1.211
+  },
+  "mid_media": {
+   "media": 0.752,
+   "min": 0.749,
+   "max": 0.755
+  },
+  "mid_cv": {
+   "media": 1.714,
+   "min": 1.708,
+   "max": 1.726
+  },
+  "treb_media": {
+   "media": 0.753,
+   "min": 0.751,
+   "max": 0.755
+  },
+  "treb_cv": {
+   "media": 1.71,
+   "min": 1.704,
+   "max": 1.715
+  },
+  "bpm_detectado": {
+   "media": 95.014,
+   "min": 94.997,
+   "max": 95.041
+  },
+  "autocorr_pico": {
+   "media": 0.904,
+   "min": 0.894,
+   "max": 0.919
+  },
+  "bpm_esperado_reloj": {
+   "media": 95.0,
+   "min": 95.0,
+   "max": 95.0
+  },
+  "error_bpm_pct": {
+   "media": 0.015,
+   "min": -0.004,
+   "max": 0.043
+  },
+  "aimp_draw_s": {
+   "media": 60.0,
+   "min": 60.0,
+   "max": 60.0
+  },
+  "aimp_solapadas": {
+   "media": 222.0,
+   "min": 217.0,
+   "max": 230.0
+  },
+  "aimp_solape_medio": {
+   "media": 144.333,
+   "min": 141.0,
+   "max": 147.0
+  },
+  "aimp_repetidas": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "aimp_sin_solape": {
+   "media": 678.0,
+   "min": 670.0,
+   "max": 683.0
+  },
+  "aimp_cobertura": {
+   "media": 73.0,
+   "min": 73.0,
+   "max": 73.0
+  },
+  "aimp_espera_p50": {
+   "media": 1.733,
+   "min": 1.6,
+   "max": 1.9
+  },
+  "aimp_espera_p95": {
+   "media": 2.467,
+   "min": 2.3,
+   "max": 2.7
+  },
+  "bit_fps": {
+   "media": 60.033,
+   "min": 58.5,
+   "max": 60.9
+  },
+  "bit_render_p50": {
+   "media": 1.3,
+   "min": 1.2,
+   "max": 1.4
+  },
+  "bit_render_p95": {
+   "media": 1.833,
+   "min": 1.7,
+   "max": 2.0
+  },
+  "bit_render_max": {
+   "media": 3.833,
+   "min": 3.4,
+   "max": 4.4
+  },
+  "bit_cargas": {
+   "media": 2.0,
+   "min": 2.0,
+   "max": 2.0
+  },
+  "bit_fresco": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "golpes": {
+   "media": 39.0,
+   "min": 39.0,
+   "max": 39.0
+  },
+  "retraso_pico_p5": {
+   "media": -7.579,
+   "min": -8.302,
+   "max": -7.208
+  },
+  "retraso_pico_p50": {
+   "media": -0.619,
+   "min": -2.516,
+   "max": 1.474
+  },
+  "retraso_pico_p95": {
+   "media": 24.317,
+   "min": 11.406,
+   "max": 46.869
+  },
+  "retraso_pico_media": {
+   "media": 10.709,
+   "min": 7.074,
+   "max": 17.622
+  },
+  "altura_pico_bass_media": {
+   "media": 3.991,
+   "min": 3.987,
+   "max": 3.996
+  },
+  "altura_pico_bass_cv": {
+   "media": 0.011,
+   "min": 0.007,
+   "max": 0.015
+  },
+  "altura_pico_treb_media": {
+   "media": 3.99,
+   "min": 3.987,
+   "max": 3.993
+  },
+  "altura_pico_treb_cv": {
+   "media": 0.016,
+   "min": 0.012,
+   "max": 0.019
+  },
+  "retraso_pico_treb_p50": {
+   "media": 0.169,
+   "min": -0.85,
+   "max": 1.047
+  },
+  "retraso_umbral_p5": {
+   "media": -8.125,
+   "min": -8.668,
+   "max": -7.288
+  },
+  "retraso_umbral_p50": {
+   "media": -1.428,
+   "min": -2.532,
+   "max": -0.821
+  },
+  "retraso_umbral_p95": {
+   "media": 13.331,
+   "min": 11.406,
+   "max": 14.676
+  }
+ },
+ "tono": {
+  "n": 3,
+  "fps_draw": {
+   "media": 60.0,
+   "min": 60.0,
+   "max": 60.0
+  },
+  "audio_delay_ms": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "fps_max": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "volumen": {
+   "media": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "duracion_s": {
+   "media": 24.982,
+   "min": 24.975,
+   "max": 24.988
+  },
+  "cuadros": {
+   "media": 1499.667,
+   "min": 1499.0,
+   "max": 1500.0
+  },
+  "render_por_s": {
+   "media": 59.989,
+   "min": 59.98,
+   "max": 59.998
+  },
+  "dt_p5": {
+   "media": 2.562,
+   "min": 2.2,
+   "max": 2.985
+  },
+  "dt_p50": {
+   "media": 15.7,
+   "min": 15.7,
+   "max": 15.7
+  },
+  "dt_p95": {
+   "media": 30.705,
+   "min": 30.6,
+   "max": 30.8
+  },
+  "dt_max": {
+   "media": 33.767,
+   "min": 32.4,
+   "max": 36.4
+  },
+  "fresco_pct": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "fps_1_sobre_media_dt": {
+   "media": 59.989,
+   "min": 59.98,
+   "max": 59.998
+  },
+  "fps_media_1_sobre_dt": {
+   "media": 87.666,
+   "min": 85.991,
+   "max": 89.623
+  },
+  "fps_1_sobre_media_dt_sesion": {
+   "media": 60.267,
+   "min": 60.248,
+   "max": 60.29
+  },
+  "fps_media_1_sobre_dt_sesion": {
+   "media": 88.778,
+   "min": 87.911,
+   "max": 89.732
+  },
+  "cv_dt": {
+   "media": 0.385,
+   "min": 0.373,
+   "max": 0.395
+  },
+  "fase_ms": {
+   "media": 2.989,
+   "min": 1.52,
+   "max": 3.973
+  },
+  "bass_media": {
+   "media": 1.005,
+   "min": 1.005,
+   "max": 1.005
+  },
+  "bass_cv": {
+   "media": 0.007,
+   "min": 0.007,
+   "max": 0.007
+  },
+  "mid_media": {
+   "media": 1.005,
+   "min": 0.999,
+   "max": 1.015
+  },
+  "mid_cv": {
+   "media": 0.357,
+   "min": 0.352,
+   "max": 0.363
+  },
+  "treb_media": {
+   "media": 1.005,
+   "min": 1.001,
+   "max": 1.012
+  },
+  "treb_cv": {
+   "media": 0.249,
+   "min": 0.246,
+   "max": 0.253
+  },
+  "aimp_draw_s": {
+   "media": 60.033,
+   "min": 60.0,
+   "max": 60.1
+  },
+  "aimp_solapadas": {
+   "media": 897.333,
+   "min": 894.0,
+   "max": 899.0
+  },
+  "aimp_solape_medio": {
+   "media": 272.0,
+   "min": 269.0,
+   "max": 274.0
+  },
+  "aimp_repetidas": {
+   "media": 2.667,
+   "min": 1.0,
+   "max": 6.0
+  },
+  "aimp_sin_solape": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "aimp_cobertura": {
+   "media": 73.333,
+   "min": 73.0,
+   "max": 74.0
+  },
+  "aimp_espera_p50": {
+   "media": 1.933,
+   "min": 1.8,
+   "max": 2.0
+  },
+  "aimp_espera_p95": {
+   "media": 3.167,
+   "min": 2.6,
+   "max": 4.1
+  },
+  "bit_fps": {
+   "media": 60.233,
+   "min": 58.8,
+   "max": 61.0
+  },
+  "bit_render_p50": {
+   "media": 1.4,
+   "min": 1.3,
+   "max": 1.5
+  },
+  "bit_render_p95": {
+   "media": 2.2,
+   "min": 1.9,
+   "max": 2.7
+  },
+  "bit_render_max": {
+   "media": 6.733,
+   "min": 3.0,
+   "max": 13.2
+  },
+  "bit_cargas": {
+   "media": 2.0,
+   "min": 2.0,
+   "max": 2.0
+  },
+  "bit_fresco": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  }
+ },
+ "tono_vol02": {
+  "n": 3,
+  "fps_draw": {
+   "media": 60.0,
+   "min": 60.0,
+   "max": 60.0
+  },
+  "audio_delay_ms": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "fps_max": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "volumen": {
+   "media": 0.2,
+   "min": 0.2,
+   "max": 0.2
+  },
+  "duracion_s": {
+   "media": 24.982,
+   "min": 24.973,
+   "max": 24.986
+  },
+  "cuadros": {
+   "media": 1500.0,
+   "min": 1500.0,
+   "max": 1500.0
+  },
+  "render_por_s": {
+   "media": 60.004,
+   "min": 59.993,
+   "max": 60.025
+  },
+  "dt_p5": {
+   "media": 2.83,
+   "min": 2.5,
+   "max": 3.29
+  },
+  "dt_p50": {
+   "media": 15.7,
+   "min": 15.7,
+   "max": 15.7
+  },
+  "dt_p95": {
+   "media": 30.667,
+   "min": 30.6,
+   "max": 30.7
+  },
+  "dt_max": {
+   "media": 32.367,
+   "min": 32.2,
+   "max": 32.7
+  },
+  "fresco_pct": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "fps_1_sobre_media_dt": {
+   "media": 60.004,
+   "min": 59.993,
+   "max": 60.025
+  },
+  "fps_media_1_sobre_dt": {
+   "media": 86.609,
+   "min": 83.878,
+   "max": 88.786
+  },
+  "fps_1_sobre_media_dt_sesion": {
+   "media": 60.261,
+   "min": 60.236,
+   "max": 60.299
+  },
+  "fps_media_1_sobre_dt_sesion": {
+   "media": 87.593,
+   "min": 85.25,
+   "max": 90.001
+  },
+  "cv_dt": {
+   "media": 0.392,
+   "min": 0.377,
+   "max": 0.403
+  },
+  "fase_ms": {
+   "media": 3.576,
+   "min": 3.365,
+   "max": 3.961
+  },
+  "bass_media": {
+   "media": 1.005,
+   "min": 1.005,
+   "max": 1.005
+  },
+  "bass_cv": {
+   "media": 0.007,
+   "min": 0.007,
+   "max": 0.007
+  },
+  "mid_media": {
+   "media": 0.992,
+   "min": 0.984,
+   "max": 0.996
+  },
+  "mid_cv": {
+   "media": 0.358,
+   "min": 0.343,
+   "max": 0.368
+  },
+  "treb_media": {
+   "media": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "treb_cv": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "aimp_draw_s": {
+   "media": 60.0,
+   "min": 60.0,
+   "max": 60.0
+  },
+  "aimp_solapadas": {
+   "media": 897.667,
+   "min": 897.0,
+   "max": 898.0
+  },
+  "aimp_solape_medio": {
+   "media": 273.0,
+   "min": 266.0,
+   "max": 277.0
+  },
+  "aimp_repetidas": {
+   "media": 2.333,
+   "min": 2.0,
+   "max": 3.0
+  },
+  "aimp_sin_solape": {
+   "media": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "aimp_cobertura": {
+   "media": 73.0,
+   "min": 73.0,
+   "max": 73.0
+  },
+  "aimp_espera_p50": {
+   "media": 2.167,
+   "min": 1.9,
+   "max": 2.4
+  },
+  "aimp_espera_p95": {
+   "media": 4.033,
+   "min": 3.1,
+   "max": 5.7
+  },
+  "bit_fps": {
+   "media": 59.867,
+   "min": 59.4,
+   "max": 60.5
+  },
+  "bit_render_p50": {
+   "media": 1.6,
+   "min": 1.4,
+   "max": 1.8
+  },
+  "bit_render_p95": {
+   "media": 3.067,
+   "min": 2.3,
+   "max": 4.4
+  },
+  "bit_render_max": {
+   "media": 10.4,
+   "min": 7.2,
+   "max": 15.0
+  },
+  "bit_cargas": {
+   "media": 2.0,
+   "min": 2.0,
+   "max": 2.0
+  },
+  "bit_fresco": {
+   "media": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  }
+ }
+}

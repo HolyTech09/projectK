@@ -1,0 +1,12 @@
+13:55:04 clasicos/milkdrop: rc=1 963.3s
+13:56:03 clasicos/milkdrop_104: rc=1 58.7s
+14:06:49 clasicos/milkdrop_200: rc=1 646.2s
+14:13:50 clasicos/projectM: rc=1 421.4s
+14:14:55 clasicos/yin: rc=1 64.8s
+14:16:49 propios_1: rc=0 113.6s
+14:18:41 propios_2: rc=0 112.6s
+14:19:59 repe_1: rc=0 78.1s
+14:21:12 repe_2: rc=0 72.5s
+14:24:52 resol: rc=0 220.4s
+14:28:52 dur: rc=0 240.2s
+14:28:52 FIN

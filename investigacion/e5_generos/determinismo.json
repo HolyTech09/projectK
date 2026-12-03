@@ -1,0 +1,38 @@
+{
+ "corridas": [
+  "resultados_v2_r1.jsonl",
+  "resultados_v2_r2.jsonl",
+  "resultados_v2_r3.jsonl"
+ ],
+ "max_dif_reaccion": 0.03200000000000003,
+ "max_dif_movimiento": 0.004699999999999999,
+ "max_dif_brillo": 0.020000000000000004,
+ "max_dif_colorido": 0.023999999999999966,
+ "max_dif_con_imagen": 0.11199999999999999,
+ "max_dif_quemado": 0.0,
+ "max_dif_ms": 1.7200000000000002,
+ "presets_identicos_entre_corridas": 85,
+ "presets_que_varian": [
+  "projectK - Ambient - Deriva de Plasma.milk",
+  "projectK - Ambient - Tunel de Bruma.milk",
+  "projectK - Clasica - Nervaduras de Oro.milk",
+  "projectK - Electronica - Espirografo Doble.milk",
+  "projectK - Hip-Hop - Onda Expansiva.milk",
+  "projectK - Jazz - Tinta que Improvisa.milk",
+  "projectK - Jazz - Venas de Ambar.milk",
+  "projectK - Metal - Grietas Vivas.milk",
+  "projectK - Regional Mexicano - Marea Terracota.milk",
+  "projectK - Rock - Marea de Medios.milk",
+  "projectK - Salsa - Remolino Caliente.milk"
+ ],
+ "ms_media_por_corrida": [
+  1.46,
+  1.612,
+  1.516
+ ],
+ "ms_max_por_corrida": [
+  2.72,
+  4.19,
+  2.82
+ ]
+}

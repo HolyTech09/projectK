@@ -1,0 +1,281 @@
+comparacion,grupo,preset,estado,identico,max_dif_abs
+A_vs_B,propios,projectK - Ambient - Deriva de Plasma.milk,ok,0,0.1410
+A_vs_B,propios,projectK - Ambient - Esporas de Luz.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Ambient - Hilos Cromaticos.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Ambient - Respiracion Polar.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Ambient - Tunel de Bruma.milk,ok,0,0.0040
+A_vs_B,propios,projectK - Ambient - Velo Boreal.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Ambient - Velos Cruzados.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Ambient - Vortice Lento.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Clasica - Arabesco de Marfil.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Clasica - Crescendo Interferente.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Clasica - Espiral Aurea.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Clasica - Filigrana Orbital.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Clasica - Fuga Hexagonal.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Clasica - Nervaduras de Oro.milk,ok,0,0.0630
+A_vs_B,propios,projectK - Clasica - Pliegues de Seda.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Clasica - Vals de Cobalto.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Cumbia - Chispas Saltarinas.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Cumbia - Marea Electrica.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Cumbia - Mecedora Cromatica.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Cumbia - Moire de Guacharaca.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Cumbia - Prisma Bailador.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Cumbia - Rebote Lisergico.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Cumbia - Tunel Sonidero.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Cumbia - Vaiven Neon.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Electronica - Caleido Acido.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Electronica - Curvas de Nivel.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Electronica - Espirografo Doble.milk,ok,0,0.0820
+A_vs_B,propios,projectK - Electronica - Moire Ultravioleta.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Electronica - Recursion Infinita.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Electronica - Respiracion Hipnotica.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Electronica - Tunel de Fase.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Electronica - Vortice de Chispas.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Hip-Hop - Espejo Cortado.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Hip-Hop - Golpe Seco.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Hip-Hop - Nudo Giratorio.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Hip-Hop - Onda Expansiva.milk,ok,0,0.0120
+A_vs_B,propios,projectK - Hip-Hop - Plasma de Jarabe.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Hip-Hop - Rorschach Dorado.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Hip-Hop - Vaiven Sincopado.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Hip-Hop - Venas de Oro.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Jazz - Caminata Cromatica.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Jazz - Corriente Verde Botella.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Jazz - Filamento en Swing.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Jazz - Julia de Medianoche.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Jazz - Reflejo Modal.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Jazz - Tinta que Improvisa.milk,ok,0,0.0120
+A_vs_B,propios,projectK - Jazz - Venas de Ambar.milk,ok,0,0.0030
+A_vs_B,propios,projectK - Jazz - Vortice de Cobre.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Metal - Abismo Recursivo.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Metal - Acero Hirviente.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Metal - Filo Sostenido.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Metal - Fractura Radial.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Metal - Grietas Vivas.milk,ok,0,0.0170
+A_vs_B,propios,projectK - Metal - Lluvia de Esquirlas.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Metal - Onda de Choque.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Metal - Vortice Sangrante.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Pop - Caleido Chispeante.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Pop - Espirografo Coqueto.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Pop - Estallido en Cuatro Tiempos.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Pop - Fiebre Pastel.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Pop - Interferencia Lila.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Pop - Simetria Fosforescente.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Pop - Torbellino Dulce.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Pop - Vertigo Azucarado.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Reggaeton - Caleidoscopio 808.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Reggaeton - Espirografo Nocturno.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Reggaeton - Garganta del Sub.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Reggaeton - Interferencia Morada.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Reggaeton - Mariposa de Neon.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Reggaeton - Pulso Fractal.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Reggaeton - Remolino Dembow.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Reggaeton - Venas de Plasma.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Regional Mexicano - Eco Infinito.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Regional Mexicano - Estallido Tricolor.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Regional Mexicano - Marea Terracota.milk,ok,0,0.1170
+A_vs_B,propios,projectK - Regional Mexicano - Oleaje de Metales.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Regional Mexicano - Pliegue de Dos Tiempos.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Regional Mexicano - Rosa de Dos Tiempos.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Regional Mexicano - Tunel de Laton.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Regional Mexicano - Zapateado Lissajous.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Rock - Alas de Distorsion.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Rock - Caleidoscopio Crudo.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Rock - Desgarro en Espejo.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Rock - Espirografo Ardiente.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Rock - Garganta Infinita.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Rock - Interferencia Saturada.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Rock - Marea de Medios.milk,ok,0,0.0070
+A_vs_B,propios,projectK - Rock - Venas de Corriente.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Salsa - Espiral Sincopada.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Salsa - Espirografo de Fuego.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Salsa - Fiebre de Clave.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Salsa - Fractal Montuno.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Salsa - Plasma de Timbal.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Salsa - Remolino Caliente.milk,ok,0,0.0020
+A_vs_B,propios,projectK - Salsa - Torbellino Triple.milk,ok,1,0.0000
+A_vs_B,propios,projectK - Salsa - Venas de Mambo.milk,ok,1,0.0000
+A_vs_B,clasicos,Aderrasi - Agitator.milk,ok,0,0.0860
+A_vs_B,clasicos,Aderrasi - Antidote (Side Effects Mix).milk,ok,0,0.0100
+A_vs_B,clasicos,Aderrasi - Causeway Of Dreams (Nightmare Mix).milk,ok,0,0.0740
+A_vs_B,clasicos,Aderrasi - Floater Society.milk,ok,0,0.0790
+A_vs_B,clasicos,Bmelgren & Krash - Rainbow Orb Peacock (Lonely Signal Gone .milk,ok,0,0.0230
+A_vs_B,clasicos,DaNOnE - Highway to Heaven (rotating).milk,ok,0,0.0580
+A_vs_B,clasicos,Fvese - A Blur.milk,ok,0,0.0130
+A_vs_B,clasicos,Geiss & Rovastar - Julia Fractal (Vectrip Mix).milk,ok,0,0.0260
+A_vs_B,clasicos,Geiss - Bipolar 1.milk,ok,0,0.0180
+A_vs_B,clasicos,Geiss - Casino.milk,ok,0,0.0940
+A_vs_B,clasicos,Geiss - Cycloid 1.milk,ok,0,0.0150
+A_vs_B,clasicos,Geiss - Downward Spiral.milk,ok,0,0.0430
+A_vs_B,clasicos,Geiss - Festive.milk,ok,0,0.0610
+A_vs_B,clasicos,Geiss - Happy Drops.milk,ok,0,0.0360
+A_vs_B,clasicos,Geiss - Julia Fractal 1.milk,ok,0,0.2290
+A_vs_B,clasicos,Geiss - Music Box.milk,ok,0,0.0180
+A_vs_B,clasicos,Geiss - Pinch.milk,ok,0,0.0330
+A_vs_B,clasicos,Geiss - Serpent.milk,ok,0,0.0350
+A_vs_B,clasicos,Geiss - Space Voyage Bright.milk,ok,0,0.0250
+A_vs_B,clasicos,Geiss - Swirl 2.milk,ok,0,0.0100
+A_vs_B,clasicos,Geiss - Tokamak.milk,ok,0,0.3940
+A_vs_B,clasicos,Geiss - Warp Of Dali 1.milk,ok,0,0.0460
+A_vs_B,clasicos,Idiot - Cortex (Spiritual Visions Mix).milk,ok,0,0.0260
+A_vs_B,clasicos,Idiot24-7 - Just plain cool 3.milk,ok,0,0.0290
+A_vs_B,clasicos,Illusion - Figure Eight.milk,ok,0,0.0100
+A_vs_B,clasicos,Krash & Rovastar - The Devil Is In The Details.milk,ok,0,0.0220
+A_vs_B,clasicos,Krash - Interwoven (Nightmare Weft Mix).milk,ok,0,0.0690
+A_vs_B,clasicos,Krash - interwoven (nightmare weft).milk,ok,0,0.1830
+A_vs_B,clasicos,Mstress & Juppy - Dancers In The Dark.milk,ok,0,0.0100
+A_vs_B,clasicos,Rocke - Answer42.milk,ok,0,0.0310
+A_vs_B,clasicos,Rovastar & Fvese - Deadly Flower.milk,ok,0,0.0020
+A_vs_B,clasicos,Rovastar & Geiss - Dynamic Swirls 3 (Smoke Mix).milk,ok,0,0.0200
+A_vs_B,clasicos,Rovastar & Geiss - Octotrip.milk,ok,0,0.0260
+A_vs_B,clasicos,Rovastar & Rocke - Headspin.milk,ok,0,0.0180
+A_vs_B,clasicos,Rovastar & Unchained - Voodoo Chess Magnet (Everglow Mix).milk,ok,0,0.0060
+A_vs_B,clasicos,Rovastar - A Million Miles from Earth (Pathfinder Mix).milk,ok,0,0.0760
+A_vs_B,clasicos,Rovastar - Altars Of Madness.milk,ok,0,0.0900
+A_vs_B,clasicos,Rovastar - Cosmic Echoes 2.milk,ok,0,0.0130
+A_vs_B,clasicos,Rovastar - Future Speakers.milk,ok,0,0.0090
+A_vs_B,clasicos,Rovastar - Harlequin's Fractal Encounter.milk,ok,0,0.1310
+A_vs_B,clasicos,Rovastar - Inner Thoughts (Frantic Thoughts Mix).milk,ok,0,0.0110
+A_vs_B,clasicos,Rovastar - LabFunk.milk,ok,0,0.0600
+A_vs_B,clasicos,Rovastar - Paradigm Sphere.milk,ok,0,0.0330
+A_vs_B,clasicos,Rovastar - Solarized Space.milk,ok,0,0.0690
+A_vs_C,propios,projectK - Ambient - Deriva de Plasma.milk,ok,0,0.1350
+A_vs_C,propios,projectK - Ambient - Esporas de Luz.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Ambient - Hilos Cromaticos.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Ambient - Respiracion Polar.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Ambient - Tunel de Bruma.milk,ok,0,0.0040
+A_vs_C,propios,projectK - Ambient - Velo Boreal.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Ambient - Velos Cruzados.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Ambient - Vortice Lento.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Clasica - Arabesco de Marfil.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Clasica - Crescendo Interferente.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Clasica - Espiral Aurea.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Clasica - Filigrana Orbital.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Clasica - Fuga Hexagonal.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Clasica - Nervaduras de Oro.milk,ok,0,0.0470
+A_vs_C,propios,projectK - Clasica - Pliegues de Seda.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Clasica - Vals de Cobalto.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Cumbia - Chispas Saltarinas.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Cumbia - Marea Electrica.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Cumbia - Mecedora Cromatica.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Cumbia - Moire de Guacharaca.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Cumbia - Prisma Bailador.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Cumbia - Rebote Lisergico.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Cumbia - Tunel Sonidero.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Cumbia - Vaiven Neon.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Electronica - Caleido Acido.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Electronica - Curvas de Nivel.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Electronica - Espirografo Doble.milk,ok,0,0.0660
+A_vs_C,propios,projectK - Electronica - Moire Ultravioleta.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Electronica - Recursion Infinita.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Electronica - Respiracion Hipnotica.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Electronica - Tunel de Fase.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Electronica - Vortice de Chispas.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Hip-Hop - Espejo Cortado.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Hip-Hop - Golpe Seco.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Hip-Hop - Nudo Giratorio.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Hip-Hop - Onda Expansiva.milk,ok,0,0.0240
+A_vs_C,propios,projectK - Hip-Hop - Plasma de Jarabe.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Hip-Hop - Rorschach Dorado.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Hip-Hop - Vaiven Sincopado.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Hip-Hop - Venas de Oro.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Jazz - Caminata Cromatica.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Jazz - Corriente Verde Botella.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Jazz - Filamento en Swing.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Jazz - Julia de Medianoche.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Jazz - Reflejo Modal.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Jazz - Tinta que Improvisa.milk,ok,0,0.0130
+A_vs_C,propios,projectK - Jazz - Venas de Ambar.milk,ok,0,0.0040
+A_vs_C,propios,projectK - Jazz - Vortice de Cobre.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Metal - Abismo Recursivo.milk,ok,0,0.0150
+A_vs_C,propios,projectK - Metal - Acero Hirviente.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Metal - Filo Sostenido.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Metal - Fractura Radial.milk,ok,0,0.0070
+A_vs_C,propios,projectK - Metal - Grietas Vivas.milk,ok,0,0.0230
+A_vs_C,propios,projectK - Metal - Lluvia de Esquirlas.milk,ok,0,0.0100
+A_vs_C,propios,projectK - Metal - Onda de Choque.milk,ok,0,0.0180
+A_vs_C,propios,projectK - Metal - Vortice Sangrante.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Pop - Caleido Chispeante.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Pop - Espirografo Coqueto.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Pop - Estallido en Cuatro Tiempos.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Pop - Fiebre Pastel.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Pop - Interferencia Lila.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Pop - Simetria Fosforescente.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Pop - Torbellino Dulce.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Pop - Vertigo Azucarado.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Reggaeton - Caleidoscopio 808.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Reggaeton - Espirografo Nocturno.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Reggaeton - Garganta del Sub.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Reggaeton - Interferencia Morada.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Reggaeton - Mariposa de Neon.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Reggaeton - Pulso Fractal.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Reggaeton - Remolino Dembow.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Reggaeton - Venas de Plasma.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Regional Mexicano - Eco Infinito.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Regional Mexicano - Estallido Tricolor.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Regional Mexicano - Marea Terracota.milk,ok,0,0.0880
+A_vs_C,propios,projectK - Regional Mexicano - Oleaje de Metales.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Regional Mexicano - Pliegue de Dos Tiempos.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Regional Mexicano - Rosa de Dos Tiempos.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Regional Mexicano - Tunel de Laton.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Regional Mexicano - Zapateado Lissajous.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Rock - Alas de Distorsion.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Rock - Caleidoscopio Crudo.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Rock - Desgarro en Espejo.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Rock - Espirografo Ardiente.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Rock - Garganta Infinita.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Rock - Interferencia Saturada.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Rock - Marea de Medios.milk,ok,0,0.0050
+A_vs_C,propios,projectK - Rock - Venas de Corriente.milk,ok,0,0.0570
+A_vs_C,propios,projectK - Salsa - Espiral Sincopada.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Salsa - Espirografo de Fuego.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Salsa - Fiebre de Clave.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Salsa - Fractal Montuno.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Salsa - Plasma de Timbal.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Salsa - Remolino Caliente.milk,ok,0,0.0030
+A_vs_C,propios,projectK - Salsa - Torbellino Triple.milk,ok,1,0.0000
+A_vs_C,propios,projectK - Salsa - Venas de Mambo.milk,ok,0,0.0130
+A_vs_C,clasicos,Aderrasi - Agitator.milk,ok,0,0.0100
+A_vs_C,clasicos,Aderrasi - Antidote (Side Effects Mix).milk,ok,0,0.0060
+A_vs_C,clasicos,Aderrasi - Causeway Of Dreams (Nightmare Mix).milk,ok,0,0.3700
+A_vs_C,clasicos,Aderrasi - Floater Society.milk,ok,0,0.0740
+A_vs_C,clasicos,Bmelgren & Krash - Rainbow Orb Peacock (Lonely Signal Gone .milk,ok,0,0.0150
+A_vs_C,clasicos,DaNOnE - Highway to Heaven (rotating).milk,ok,0,0.0730
+A_vs_C,clasicos,Fvese - A Blur.milk,ok,0,0.0030
+A_vs_C,clasicos,Geiss & Rovastar - Julia Fractal (Vectrip Mix).milk,ok,0,0.0200
+A_vs_C,clasicos,Geiss - Bipolar 1.milk,ok,0,0.0070
+A_vs_C,clasicos,Geiss - Casino.milk,ok,0,0.1290
+A_vs_C,clasicos,Geiss - Cycloid 1.milk,ok,0,0.0100
+A_vs_C,clasicos,Geiss - Downward Spiral.milk,ok,0,0.0150
+A_vs_C,clasicos,Geiss - Festive.milk,ok,0,0.0200
+A_vs_C,clasicos,Geiss - Happy Drops.milk,ok,0,0.0600
+A_vs_C,clasicos,Geiss - Julia Fractal 1.milk,ok,0,0.2390
+A_vs_C,clasicos,Geiss - Music Box.milk,ok,0,0.0720
+A_vs_C,clasicos,Geiss - Pinch.milk,ok,0,0.0340
+A_vs_C,clasicos,Geiss - Serpent.milk,ok,0,0.0050
+A_vs_C,clasicos,Geiss - Space Voyage Bright.milk,ok,0,0.0330
+A_vs_C,clasicos,Geiss - Swirl 2.milk,ok,0,0.0200
+A_vs_C,clasicos,Geiss - Tokamak.milk,ok,0,0.3390
+A_vs_C,clasicos,Geiss - Warp Of Dali 1.milk,ok,0,0.0310
+A_vs_C,clasicos,Idiot - Cortex (Spiritual Visions Mix).milk,ok,0,0.0140
+A_vs_C,clasicos,Idiot24-7 - Just plain cool 3.milk,ok,0,0.0190
+A_vs_C,clasicos,Illusion - Figure Eight.milk,ok,0,0.0370
+A_vs_C,clasicos,Krash & Rovastar - The Devil Is In The Details.milk,ok,0,0.0290
+A_vs_C,clasicos,Krash - Interwoven (Nightmare Weft Mix).milk,ok,0,0.1940
+A_vs_C,clasicos,Krash - interwoven (nightmare weft).milk,ok,0,0.0350
+A_vs_C,clasicos,Mstress & Juppy - Dancers In The Dark.milk,ok,0,0.0020
+A_vs_C,clasicos,Rocke - Answer42.milk,ok,0,0.0410
+A_vs_C,clasicos,Rovastar & Fvese - Deadly Flower.milk,ok,0,0.0130
+A_vs_C,clasicos,Rovastar & Geiss - Dynamic Swirls 3 (Smoke Mix).milk,ok,0,0.0420
+A_vs_C,clasicos,Rovastar & Geiss - Octotrip.milk,ok,0,0.0910
+A_vs_C,clasicos,Rovastar & Rocke - Headspin.milk,ok,0,0.0550
+A_vs_C,clasicos,Rovastar & Unchained - Voodoo Chess Magnet (Everglow Mix).milk,ok,0,0.0270
+A_vs_C,clasicos,Rovastar - A Million Miles from Earth (Pathfinder Mix).milk,ok,0,0.0990
+A_vs_C,clasicos,Rovastar - Altars Of Madness.milk,ok,0,0.0740
+A_vs_C,clasicos,Rovastar - Cosmic Echoes 2.milk,ok,0,0.0200
+A_vs_C,clasicos,Rovastar - Future Speakers.milk,ok,0,0.0110
+A_vs_C,clasicos,Rovastar - Harlequin's Fractal Encounter.milk,ok,0,0.0900
+A_vs_C,clasicos,Rovastar - Inner Thoughts (Frantic Thoughts Mix).milk,ok,0,0.0130
+A_vs_C,clasicos,Rovastar - LabFunk.milk,ok,0,0.0550
+A_vs_C,clasicos,Rovastar - Paradigm Sphere.milk,ok,0,0.0380
+A_vs_C,clasicos,Rovastar - Solarized Space.milk,ok,0,0.0030

@@ -1,0 +1,47 @@
+[
+ {
+  "rep": 1,
+  "cuadros": 463,
+  "fresco_pct": 100.0,
+  "k0": 17,
+  "corr_bass": 0.9904,
+  "mae_bass": 0.1312,
+  "media_real_bass": 0.8435,
+  "corr_mid": 0.9926,
+  "mae_mid": 0.0855,
+  "media_real_mid": 0.7601,
+  "corr_treb": 0.9905,
+  "mae_treb": 0.1024,
+  "media_real_treb": 0.7421
+ },
+ {
+  "rep": 2,
+  "cuadros": 463,
+  "fresco_pct": 100.0,
+  "k0": 17,
+  "corr_bass": 0.9903,
+  "mae_bass": 0.1325,
+  "media_real_bass": 0.8453,
+  "corr_mid": 0.9927,
+  "mae_mid": 0.085,
+  "media_real_mid": 0.7667,
+  "corr_treb": 0.9903,
+  "mae_treb": 0.1047,
+  "media_real_treb": 0.7477
+ },
+ {
+  "rep": 3,
+  "cuadros": 472,
+  "fresco_pct": 100.0,
+  "k0": 8,
+  "corr_bass": 0.9975,
+  "mae_bass": 0.0401,
+  "media_real_bass": 0.9896,
+  "corr_mid": 0.998,
+  "mae_mid": 0.0325,
+  "media_real_mid": 0.9008,
+  "corr_treb": 0.9973,
+  "mae_treb": 0.0414,
+  "media_real_treb": 0.9044
+ }
+]

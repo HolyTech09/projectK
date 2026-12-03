@@ -1,0 +1,146 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=3.000000
+fGammaAdj=1.000000
+fDecay=0.990000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=1
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=1
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.600000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.750000
+fModWaveAlphaEnd=0.950000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.250000
+sx=1.000000
+sy=1.000000
+wave_r=1.000000
+wave_g=1.000000
+wave_b=1.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=12.000000
+nMotionVectorsY=9.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.900000
+mv_r=1.000000
+mv_g=1.000000
+mv_b=1.000000
+mv_a=0.000000
+b1n=0.000000
+b2n=0.000000
+b3n=0.000000
+b1x=1.000000
+b2x=1.000000
+b3x=1.000000
+b1ed=0.250000
+wavecode_0_enabled=0
+wavecode_1_enabled=0
+wavecode_2_enabled=0
+wavecode_3_enabled=0
+shapecode_0_enabled=1
+shapecode_0_sides=24
+shapecode_0_num_inst=6
+shapecode_0_additive=0
+shapecode_0_thickOutline=0
+shapecode_0_textured=0
+shapecode_0_x=0.500000
+shapecode_0_y=0.500000
+shapecode_0_rad=0.050000
+shapecode_0_ang=0.000000
+shapecode_0_tex_ang=0.000000
+shapecode_0_tex_zoom=1.000000
+shapecode_0_r=1.000000
+shapecode_0_g=1.000000
+shapecode_0_b=1.000000
+shapecode_0_a=0.800000
+shapecode_0_r2=0.000000
+shapecode_0_g2=0.000000
+shapecode_0_b2=0.000000
+shapecode_0_a2=0.000000
+shapecode_0_border_r=1.000000
+shapecode_0_border_g=1.000000
+shapecode_0_border_b=1.000000
+shapecode_0_border_a=0.000000
+shape_0_per_frame1=an = instance/6*6.2832 + q6;
+shape_0_per_frame2=dist = 0.12 + 0.28*(0.5 + 0.5*sin(q6*1.7 + instance*2));
+shape_0_per_frame3=x = 0.5 + cos(an)*dist/q30;
+shape_0_per_frame4=y = 0.5 + sin(an)*dist;
+shape_0_per_frame5=rad = 0.06 + 0.045*min(q1, 1.2);
+shape_0_per_frame6=ph = (abs(instance/6 + q7) - int(abs(instance/6 + q7)))*4; pi0 = int(ph); pf = ph - pi0; pi1 = (pi0 + 1) % 4;
+shape_0_per_frame7=r = if(equal(pi0,0),1.0,if(equal(pi0,1),0.25,if(equal(pi0,2),0.7,1.0)))*(1 - pf) + if(equal(pi1,0),1.0,if(equal(pi1,1),0.25,if(equal(pi1,2),0.7,1.0)))*pf;
+shape_0_per_frame8=g = if(equal(pi0,0),0.36,if(equal(pi0,1),0.95,if(equal(pi0,2),0.5,0.88)))*(1 - pf) + if(equal(pi1,0),0.36,if(equal(pi1,1),0.95,if(equal(pi1,2),0.5,0.88)))*pf;
+shape_0_per_frame9=b = if(equal(pi0,0),0.72,if(equal(pi0,1),0.88,if(equal(pi0,2),1.0,0.35)))*(1 - pf) + if(equal(pi1,0),0.72,if(equal(pi1,1),0.88,if(equal(pi1,2),1.0,0.35)))*pf;
+shape_0_per_frame10=pm = min(r, min(g, b))*0.6;
+shape_0_per_frame11=r = r - pm; g = g - pm; b = b - pm;
+shape_0_per_frame12=r2 = r; g2 = g; b2 = b;
+shape_0_per_frame13=a = 0.45 + 0.45*min(q1, 1);
+shapecode_1_enabled=0
+shapecode_2_enabled=0
+shapecode_3_enabled=0
+per_frame_1=dt = min(1/max(fps, 10), 0.1);
+per_frame_2=eg = max(eg*0.76, min(max(bass - 1.0, 0)*1.6, 1.2));
+per_frame_3=ea = max(ea*0.7, min(max(treb - 1.0, 0)*1.8, 1.2));
+per_frame_4=em = max(em*0.85, min(max(mid - 1.0, 0)*1.5, 1.2));
+per_frame_5=q1 = eg; q2 = ea; q3 = em;
+per_frame_6=golpe = above(eg, 0.35)*below(eg_prev, 0.35); eg_prev = eg;
+per_frame_7=cuenta = (cuenta + golpe) % 64; q4 = cuenta;
+per_frame_8=tg = if(golpe, 0, min(tg + dt, 10));
+per_frame_9=q30 = aspecty/aspectx; q31 = 1/aspectx; q32 = 1/aspecty;
+per_frame_10=fa = fa + (1.2 + 2.0*q3)*dt; fa = fa - int(fa/62.832)*62.832; q5 = fa;
+per_frame_11=fb = fb + (0.4 + 0.8*q3)*dt; fb = fb - int(fb/62.832)*62.832; q6 = fb;
+per_frame_12=fc = fc + (0.05)*dt; fc = fc - int(fc/1.0)*1.0; q7 = fc;
+per_frame_13=zoom = 0.997 + 0.02*q1;
+per_pixel_1=rot = 0.12*sin(rad*11 - q5)*(0.6 + q3) + 0.015;
+per_pixel_2=zoom = zoom + 0.01*cos(ang*3 + q6)*rad;
+per_pixel_3=dx = 0.004*sin(y*8 + q6) + 0.002*sin(y*17 - q5);
+per_pixel_4=dy = 0.004*cos(x*7 - q6) + 0.002*cos(x*15 + q5);
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    ret = tex2D(sampler_main, uv).xyz*0.99 - 0.0015;
+warp_4=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float3 c = tex2D(sampler_main, uv).xyz;
+comp_4=`    float3 b = GetBlur1(uv);
+comp_5=`    float borde = saturate(length(c - b)*3.0);
+comp_6=`    ret = c*(0.92 + borde*0.6) + GetBlur3(uv)*0.4 + float3(0.02, 0.012, 0.03);
+comp_7=`}

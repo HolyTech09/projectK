@@ -1,0 +1,17 @@
+{
+ "presets_previos": 96,
+ "presets_actuales": 96,
+ "comunes": 96,
+ "max_dif_ritmo.reaccion": 0.02300000000000002,
+ "max_dif_ritmo.movimiento": 0.0079,
+ "max_dif_ritmo.brillo": 0.032,
+ "max_dif_ritmo.colorido": 0.022999999999999965,
+ "max_dif_ritmo.con_imagen": 0.04899999999999993,
+ "max_dif_ritmo.quemado": 0.0,
+ "max_dif_calma.reaccion": 0.05799999999999994,
+ "max_dif_calma.movimiento": 0.0052,
+ "max_dif_calma.brillo": 0.013000000000000012,
+ "max_dif_calma.colorido": 0.014000000000000012,
+ "max_dif_calma.con_imagen": 0.03699999999999992,
+ "max_dif_calma.quemado": 0.0
+}

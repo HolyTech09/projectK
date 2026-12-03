@@ -1,0 +1,29 @@
+{
+ "presets": 96,
+ "varian": 11,
+ "rand_en_ecuaciones": {
+  "usan": 6,
+  "usan_y_varian": 0,
+  "varian_sin_usar": [
+   "projectK - Ambient - Deriva de Plasma.milk",
+   "projectK - Ambient - Tunel de Bruma.milk",
+   "projectK - Clasica - Nervaduras de Oro.milk",
+   "projectK - Electronica - Espirografo Doble.milk",
+   "projectK - Hip-Hop - Onda Expansiva.milk",
+   "projectK - Jazz - Tinta que Improvisa.milk",
+   "projectK - Jazz - Venas de Ambar.milk",
+   "projectK - Metal - Grietas Vivas.milk",
+   "projectK - Regional Mexicano - Marea Terracota.milk",
+   "projectK - Rock - Marea de Medios.milk",
+   "projectK - Salsa - Remolino Caliente.milk"
+  ]
+ },
+ "texturas_de_ruido": {
+  "usan": 9,
+  "usan_y_varian": 9,
+  "varian_sin_usar": [
+   "projectK - Electronica - Espirografo Doble.milk",
+   "projectK - Hip-Hop - Onda Expansiva.milk"
+  ]
+ }
+}

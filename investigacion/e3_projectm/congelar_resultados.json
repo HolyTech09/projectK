@@ -1,0 +1,62 @@
+[
+ {
+  "rep": 1,
+  "congelados_detectados": 1,
+  "hilos_iniciados": 3,
+  "rondas": [
+   {
+    "ronda": 1,
+    "imagen_a_pct": 44.9,
+    "imagen_b_pct": 59.9,
+    "cambio": 0.181
+   },
+   {
+    "ronda": 2,
+    "imagen_a_pct": 53.6,
+    "imagen_b_pct": 70.3,
+    "cambio": 0.226
+   }
+  ],
+  "resultado": "OK"
+ },
+ {
+  "rep": 2,
+  "congelados_detectados": 1,
+  "hilos_iniciados": 3,
+  "rondas": [
+   {
+    "ronda": 1,
+    "imagen_a_pct": 45.3,
+    "imagen_b_pct": 60.8,
+    "cambio": 0.205
+   },
+   {
+    "ronda": 2,
+    "imagen_a_pct": 56.5,
+    "imagen_b_pct": 73.4,
+    "cambio": 0.238
+   }
+  ],
+  "resultado": "OK"
+ },
+ {
+  "rep": 3,
+  "congelados_detectados": 1,
+  "hilos_iniciados": 3,
+  "rondas": [
+   {
+    "ronda": 1,
+    "imagen_a_pct": 45.4,
+    "imagen_b_pct": 55.9,
+    "cambio": 0.16
+   },
+   {
+    "ronda": 2,
+    "imagen_a_pct": 56.5,
+    "imagen_b_pct": 74.4,
+    "cambio": 0.243
+   }
+  ],
+  "resultado": "OK"
+ }
+]

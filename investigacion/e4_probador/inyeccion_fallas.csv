@@ -1,0 +1,15 @@
+variante,estado,motivo,pasa,brillo,con_imagen,quemado,movimiento,reaccion,calma_con_imagen,ms,fallas
+00_control,ok,,1,0.14,0.931,0.0,0.0271,0.736,0.935,0.77,
+01_comp_sintaxis,ok,,0,0.13,0.857,0.0,0.0305,0.721,0.863,0.78,error de shader/ecuación: (86) : Syntax error: expected ';' near '_return_value'
+02_comp_variable_inexistente,ok,,0,0.134,0.895,0.0,0.0245,0.744,0.871,0.84,error de shader/ecuación: (85) : Undeclared identifier 'no_existe'
+03_warp_tipo_incorrecto,ok,,1,0.122,0.589,0.0,0.0141,0.732,0.567,0.97,
+04_ecuacion_sintaxis,no_carga,Unknown exception,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no_carga: Unknown exception
+05_ecuacion_funcion_inexistente,no_carga,Unknown exception,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no_carga: Unknown exception
+06_division_por_cero,ok,,1,0.143,0.921,0.0,0.0248,0.734,0.936,1.11,
+07_archivo_vacio,no_carga,Unknown exception,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no_carga: Unknown exception
+08_basura,no_carga,Unknown exception,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,no_carga: Unknown exception
+09_negro,ok,,0,0.0,0.0,0.0,0.0,0.0,0.0,0.95,ritmo.con_imagen=0.000 (debe ser >= 0.25) | ritmo.brillo=0.000 (debe ser >= 0.06) | ritmo.movimiento=0.000 (debe ser >= 0.004) | ritmo.reaccion=0.000 (debe ser >= 0.35) | calma.con_imagen=0.000 (debe ser >= 0.15)
+10_quemado,ok,,0,1.0,1.0,1.0,0.0,0.0,1.0,0.98,ritmo.brillo=1.000 (debe ser <= 0.75) | ritmo.quemado=1.000 (debe ser <= 0.2) | ritmo.movimiento=0.000 (debe ser >= 0.004) | ritmo.reaccion=0.000 (debe ser >= 0.35)
+11_estatico,ok,,0,0.315,0.994,0.0,0.0,0.0,0.994,0.99,ritmo.movimiento=0.000 (debe ser >= 0.004) | ritmo.reaccion=0.000 (debe ser >= 0.35)
+12_parpadeo_ciego,ok,,0,0.214,0.979,0.0,0.0365,-0.015,0.978,1.23,ritmo.reaccion=-0.015 (debe ser >= 0.35)
+13_pulso_sordo_al_tempo,ok,,0,0.215,0.979,0.0,0.024,0.336,0.977,0.96,ritmo.reaccion=0.336 (debe ser >= 0.35)

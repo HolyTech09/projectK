@@ -1,0 +1,82 @@
+[
+ {
+  "paneo": "centro (R=0.9 L)",
+  "bandas": "solo L (original)",
+  "std_bass": 1.279,
+  "std_treb": 1.726,
+  "max_bass": 6.05,
+  "corr_bass_bombo": 0.446
+ },
+ {
+  "paneo": "centro (R=0.9 L)",
+  "bandas": "L+R (parche)",
+  "std_bass": 1.088,
+  "std_treb": 1.269,
+  "max_bass": 4.0,
+  "corr_bass_bombo": 0.435
+ },
+ {
+  "paneo": "solo derecha",
+  "bandas": "solo L (original)",
+  "std_bass": 0.0,
+  "std_treb": 0.0,
+  "max_bass": 1.0,
+  "corr_bass_bombo": 0.0
+ },
+ {
+  "paneo": "solo derecha",
+  "bandas": "L+R (parche)",
+  "std_bass": 1.088,
+  "std_treb": 1.269,
+  "max_bass": 4.0,
+  "corr_bass_bombo": 0.435
+ },
+ {
+  "paneo": "solo izquierda",
+  "bandas": "solo L (original)",
+  "std_bass": 1.279,
+  "std_treb": 1.726,
+  "max_bass": 6.05,
+  "corr_bass_bombo": 0.446
+ },
+ {
+  "paneo": "solo izquierda",
+  "bandas": "L+R (parche)",
+  "std_bass": 1.088,
+  "std_treb": 1.269,
+  "max_bass": 4.0,
+  "corr_bass_bombo": 0.435
+ },
+ {
+  "paneo": "antifase (R=-L)",
+  "bandas": "solo L (original)",
+  "std_bass": 1.279,
+  "std_treb": 1.726,
+  "max_bass": 6.05,
+  "corr_bass_bombo": 0.446
+ },
+ {
+  "paneo": "antifase (R=-L)",
+  "bandas": "L+R (parche)",
+  "std_bass": 1.088,
+  "std_treb": 1.269,
+  "max_bass": 4.0,
+  "corr_bass_bombo": 0.435
+ },
+ {
+  "paneo": "bombo izq / hihat der",
+  "bandas": "solo L (original)",
+  "std_bass": 0.646,
+  "std_treb": 0.0,
+  "max_bass": 3.4,
+  "corr_bass_bombo": 0.764
+ },
+ {
+  "paneo": "bombo izq / hihat der",
+  "bandas": "L+R (parche)",
+  "std_bass": 0.987,
+  "std_treb": 1.269,
+  "max_bass": 4.0,
+  "corr_bass_bombo": 0.437
+ }
+]

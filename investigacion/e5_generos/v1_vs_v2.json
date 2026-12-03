@@ -1,0 +1,147 @@
+{
+ "v1_pasan": 96,
+ "v2_pasan": 96,
+ "v1_n": 96,
+ "v2_n": 96,
+ "metricas": {
+  "ritmo.reaccion": {
+   "v1_media": 0.6424,
+   "v2_media": 0.6584,
+   "v1_mediana": 0.6325,
+   "v2_mediana": 0.672,
+   "dif": 0.016,
+   "p_perm": 0.3989,
+   "cliff_delta": 0.077
+  },
+  "ritmo.movimiento": {
+   "v1_media": 0.0164,
+   "v2_media": 0.0447,
+   "v1_mediana": 0.0122,
+   "v2_mediana": 0.0436,
+   "dif": 0.0283,
+   "p_perm": 0.0001,
+   "cliff_delta": 0.744
+  },
+  "ritmo.brillo": {
+   "v1_media": 0.1964,
+   "v2_media": 0.1921,
+   "v1_mediana": 0.171,
+   "v2_mediana": 0.1815,
+   "dif": -0.0043,
+   "p_perm": 0.7442,
+   "cliff_delta": 0.011
+  },
+  "ritmo.colorido": {
+   "v1_media": 0.1818,
+   "v2_media": 0.2064,
+   "v1_mediana": 0.1705,
+   "v2_mediana": 0.1825,
+   "dif": 0.0246,
+   "p_perm": 0.0871,
+   "cliff_delta": 0.099
+  },
+  "ritmo.con_imagen": {
+   "v1_media": 0.7035,
+   "v2_media": 0.6456,
+   "v1_mediana": 0.7435,
+   "v2_mediana": 0.6375,
+   "dif": -0.0579,
+   "p_perm": 0.0665,
+   "cliff_delta": -0.168
+  },
+  "ritmo.quemado": {
+   "v1_media": 0.0036,
+   "v2_media": 0.0052,
+   "v1_mediana": 0.0,
+   "v2_mediana": 0.0,
+   "dif": 0.0016,
+   "p_perm": 0.2723,
+   "cliff_delta": 0.0
+  },
+  "ritmo.ms": {
+   "v1_media": 1.3224,
+   "v2_media": 1.4604,
+   "v1_mediana": 1.18,
+   "v2_mediana": 1.45,
+   "dif": 0.138,
+   "p_perm": 0.0386,
+   "cliff_delta": 0.188
+  },
+  "calma.reaccion": {
+   "v1_media": 0.6915,
+   "v2_media": 0.6579,
+   "v1_mediana": 0.711,
+   "v2_mediana": 0.6685,
+   "dif": -0.0336,
+   "p_perm": 0.0528,
+   "cliff_delta": -0.2
+  },
+  "calma.movimiento": {
+   "v1_media": 0.0127,
+   "v2_media": 0.0367,
+   "v1_mediana": 0.0067,
+   "v2_mediana": 0.0328,
+   "dif": 0.024,
+   "p_perm": 0.0001,
+   "cliff_delta": 0.672
+  },
+  "calma.brillo": {
+   "v1_media": 0.18,
+   "v2_media": 0.1763,
+   "v1_mediana": 0.158,
+   "v2_mediana": 0.1735,
+   "dif": -0.0037,
+   "p_perm": 0.7744,
+   "cliff_delta": 0.024
+  },
+  "calma.colorido": {
+   "v1_media": 0.1705,
+   "v2_media": 0.1927,
+   "v1_mediana": 0.1635,
+   "v2_mediana": 0.179,
+   "dif": 0.0222,
+   "p_perm": 0.0985,
+   "cliff_delta": 0.093
+  },
+  "calma.con_imagen": {
+   "v1_media": 0.681,
+   "v2_media": 0.5905,
+   "v1_mediana": 0.739,
+   "v2_mediana": 0.6185,
+   "dif": -0.0906,
+   "p_perm": 0.0065,
+   "cliff_delta": -0.226
+  },
+  "calma.quemado": {
+   "v1_media": 0.0031,
+   "v2_media": 0.0052,
+   "v1_mediana": 0.0,
+   "v2_mediana": 0.0,
+   "dif": 0.0021,
+   "p_perm": 0.1788,
+   "cliff_delta": 0.004
+  },
+  "calma.ms": {
+   "v1_media": 1.3239,
+   "v2_media": 1.443,
+   "v1_mediana": 1.175,
+   "v2_mediana": 1.38,
+   "dif": 0.1192,
+   "p_perm": 0.0732,
+   "cliff_delta": 0.167
+  }
+ },
+ "v1_fallas_por_criterio": {},
+ "generos_donde_v2_supera_a_v1": {
+  "reaccion": 6,
+  "movimiento": 12,
+  "brillo": 6,
+  "colorido": 7
+ },
+ "spearman_t12graves_vs_media_genero_v2": {
+  "reaccion": 0.373,
+  "movimiento": 0.069,
+  "brillo": 0.7,
+  "colorido": -0.266
+ }
+}

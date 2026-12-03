@@ -286,6 +286,8 @@ E6.2 confirma las capas 1–4 con fallas inyectadas en un sitio protegido. Lo qu
 
 Por ahora, la lista es un archivo de texto que el usuario puede editar (README).
 
+> **Actualización.** Tras este artículo se corrigieron L4 y L5. Ahora una red SEH exterior cubre todo el hilo de render, la recuperación está protegida y es idempotente, y la culpa recae en el preset que se cargaba o se dibujaba (con aviso antes de cargar, fase publicada y soft cut). La lista negra usa claves relativas y exige dos fallas, salvo un congelamiento al cargar, y no anota las fallas inyectadas. Detalles y verificación (23/23) en la adenda §1.9 del artículo 1. Una lección adicional de ese trabajo: las dos revisiones independientes encontraron 18 defectos en las correcciones mismas, entre ellos dos que podían cerrar AIMP. **Un arreglo de robustez también se revisa.**
+
 **L6. Un ajuste que no hace nada es un defecto de interfaz.** `beat_sensitivity` aparecía en la configuración y projectM lo guardaba sin usarlo nunca (D4). El parche lo hace efectivo con `x = 1 + (x−1)·s` y un tope de 4, pero con un efecto secundario que la revisión detectó: también cambia `vol` y, con él, el disparo del corte duro.
 
 **L7. Pasar las métricas no es lo mismo que ser aceptado.** La primera versión de los presets propios, figurativa, con escenas y objetos, fue rechazada por el usuario porque "se veía demasiado IA", y se rehízo en clave abstracta. Ninguna métrica automática (brillo, movimiento, reacción) codifica ese juicio. Es un argumento directo a favor del estudio con usuarios (6.7).
@@ -321,7 +323,7 @@ Los presets que usen las variables nuevas dejarían de ser compatibles con MilkD
 
 **F5. Aislamiento por proceso.** El render iría en un proceso hijo que comparte la imagen por memoria compartida, como en [33]. Cubriría el desbordamiento de pila, la corrupción de memoria y los controladores que tumban el proceso (L4). El costo sería una copia más por cuadro y la gestión del proceso.
 
-**F6. Procedencia automática y fallas reales.** Hay que regenerar `build_log.txt` en cada compilación y guardar junto al DLL el hash del parche y del binario (L1). También hay que cerrar D6, D9 y D10, y corregir la atribución de culpas de la lista negra (L5).
+**F6. Procedencia automática y fallas reales.** Hay que regenerar `build_log.txt` en cada compilación y guardar junto al DLL el hash del parche y del binario (L1). También hay que cerrar D6, D9 y D10 (la atribución de culpas de L5 ya se corrigió: §1.9).
 
 ## 6.8 Limitaciones y amenazas a la validez
 

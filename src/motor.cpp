@@ -8,12 +8,17 @@
 #include <cstring>
 #include <chrono>
 #include <dbghelp.h>
+#include <malloc.h>   // _resetstkoflw
 
 // Definido en nuestro parche de projectM (patches/projectm_projectK.patch). Es por hilo:
 // un hilo abandonado no puede pisar el FBO del hilo nuevo.
 extern "C" thread_local unsigned int projectm_target_fbo;
 // Parche projectK: niveles del último cuadro (bass, mid, treb, vol).
 extern "C" void projectm_projectk_get_levels(projectm_handle instance, float* levels4);
+// También del parche (playlist): aviso antes de cargar cada preset, para saber a quién culpar
+// si la carga truena o se congela. Es por hilo.
+extern "C" thread_local void (*projectm_projectk_antes_de_cargar)(const char* archivo, void* datos);
+extern "C" thread_local void* projectm_projectk_antes_de_cargar_datos;
 
 // Si el render lleva más de esto sin terminar un cuadro, se considera congelado.
 static const ULONGLONG LIMITE_CONGELADO_MS = 10000;
@@ -42,6 +47,50 @@ static bool protegido(Funcion f, void* ctx, unsigned long* codigo) {
     } __except (filtro(GetExceptionInformation(), codigo)) {
         return false;
     }
+}
+
+// Red exterior del hilo de render: atrapa TODO, incluso el desbordamiento de pila (después de
+// restaurar la página de guarda con _resetstkoflw). Si no se puede restaurar, g_pila_rota avisa
+// que el hilo ya no es confiable y hay que abandonarlo.
+static thread_local bool g_pila_rota = false;
+
+static int filtro_red(EXCEPTION_POINTERS* ep, unsigned long* salida) {
+    *salida = ep->ExceptionRecord->ExceptionCode;
+    g_dir_crash = ep->ExceptionRecord->ExceptionAddress;
+    return EXCEPTION_EXECUTE_HANDLER;
+}
+
+static bool protegido_red(Funcion f, void* ctx, unsigned long* codigo) {
+    __try {
+        f(ctx);
+        return true;
+    } __except (filtro_red(GetExceptionInformation(), codigo)) {
+        if (*codigo == EXCEPTION_STACK_OVERFLOW && !_resetstkoflw()) g_pila_rota = true;
+        return false;
+    }
+}
+
+template <class F> static bool proteger_red(F& f, unsigned long* codigo) {
+    return protegido_red([](void* p) { (*(F*)p)(); }, &f, codigo);
+}
+
+// Igual que protegido(), para lambdas con captura: el trampolín no captura y recibe el objeto.
+template <class F> static bool proteger(F& f, unsigned long* codigo) {
+    return protegido([](void* p) { (*(F*)p)(); }, &f, codigo);
+}
+
+// Las fallas provocadas a propósito (PROJECTK_PRUEBA_CRASH / _CONGELAR) no deben culpar a ningún preset.
+// PROJECTK_PRUEBA_CULPAR=1 las trata como reales, para probar la lista negra de punta a punta.
+static int variable_prueba(const char* nombre) {
+    char v[16] = {};
+    return GetEnvironmentVariableA(nombre, v, sizeof v) ? atoi(v) : 0;
+}
+static bool hay_fallas_de_prueba() {
+    static const bool s = (variable_prueba("PROJECTK_PRUEBA_CRASH") > 0 || variable_prueba("PROJECTK_PRUEBA_CONGELAR") > 0 ||
+                           variable_prueba("PROJECTK_PRUEBA_CRASH_CARGA") > 0 ||
+                           variable_prueba("PROJECTK_PRUEBA_CONGELAR_CARGA") > 0 ||
+                           variable_prueba("PROJECTK_PRUEBA_CRASH_FUERA") > 0) && variable_prueba("PROJECTK_PRUEBA_CULPAR") == 0;
+    return s;
 }
 
 // "aimp_projectK.dll+0x1234 Funcion (archivo.cpp:123)" o "nvoglv64.dll+0x1234" si no hay símbolos.
@@ -84,6 +133,37 @@ static std::string describir_direccion(void* dir) {
     return out;
 }
 
+// describir_direccion usa dbghelp, que también puede fallar con el proceso dañado.
+static std::string describir_seguro(void* dir) {
+    std::string s = "?";
+    auto f = [&] { s = describir_direccion(dir); };
+    unsigned long c = 0;
+    proteger(f, &c);
+    return s;
+}
+
+static std::string prefijo_carpeta(const std::wstring& dir) {
+    if (dir.empty()) return {};
+    std::string p = clave_preset(a_utf8(dir));
+    if (!p.empty() && p.back() != '\\') p += '\\';
+    return p;
+}
+
+ULONGLONG ms_reloj() {
+    ULONGLONG t = 0;
+    QueryUnbiasedInterruptTime(&t);   // en unidades de 100 ns, sin el tiempo de suspensión
+    return t / 10000;
+}
+
+std::string Config::clave(const std::string& ruta) const {
+    if (ruta.empty()) return {};
+    std::string k = clave_preset(ruta);
+    std::string pc = prefijo_carpeta(dir_presets), pp = prefijo_carpeta(dir_propios);
+    if (!pp.empty() && k.compare(0, pp.size(), pp) == 0) return "propios\\" + k.substr(pp.size());
+    if (!pc.empty() && k.compare(0, pc.size(), pc) == 0) return "clasicos\\" + k.substr(pc.size());
+    return k;
+}
+
 // ===========================================================================
 // Render: vive entero dentro de su hilo (ventana oculta, contexto GL, projectM).
 // ===========================================================================
@@ -100,12 +180,17 @@ private:
     void medir_fps(LONGLONG ahora);
     void ajustar_tamano(int w, int h);
     void aplicar_accion(int accion);
-    void manejar_crash(unsigned long codigo, const char* donde);
+    // culpar = false cuando la falla no viene de un preset (configuración, lista, audio, etc.).
+    void manejar_crash(unsigned long codigo, const char* donde, bool culpar = true);
+    void culpar_falla(const char* motivo, bool culpar, bool& vetado);
+    void abandonar_recursos(const char* por_que);
     void publicar(bool cuadro_nuevo);
     void avisar(const std::wstring& texto, double segundos);
 
     static void al_cambiar(bool hard_cut, unsigned int indice, void* yo);
     static void al_fallar(const char* archivo, const char* mensaje, void* yo);
+    static void antes_de_cargar(const char* archivo, void* yo);
+    void publicar_cargando();
 
     Config cfg_;
     std::shared_ptr<Compartido> c_;
@@ -120,6 +205,10 @@ private:
     projectm* pm_ = nullptr;
     projectm_playlist* pl_ = nullptr;
     std::string preset_actual_;
+    std::string cargando_;                      // preset que projectM está cargando ahora mismo
+    std::string saliente_;                      // preset que se desvanece durante un soft cut
+    ULONGLONG transicion_hasta_ = 0;
+    bool manejando_crash_ = false;              // para no contar dos veces una falla durante la recuperación
     uint32_t total_presets_ = 0;
 
     bool listo_ = false;
@@ -187,13 +276,31 @@ void Render::correr() {
         }
         // Arrancar (buscar presets, compilar el primero) puede tardar con muchos presets o un
         // disco lento: se le dan 60 s en vez de 10 antes de considerarlo congelado.
-        c_->ocupado_desde = GetTickCount64() + (listo_ ? 0 : 50000);
+        c_->ocupado_desde = ms_reloj() + (listo_ ? 0 : 50000);
         LONGLONG antes = ultimo_render_;
-        producir(w, h, fresco, accion);
+        // Última red: cualquier falla en una llamada a projectM/OpenGL que no tenga su propia
+        // protección (configurar, cargar la lista, pasar el audio, leer pixeles...) cae aquí.
+        auto paso = [&] { producir(w, h, fresco, accion); };
+        unsigned long codigo = 0;
+        if (!proteger_red(paso, &codigo)) {
+            if (g_pila_rota) {
+                abandonar_recursos("desbordamiento de pila sin poder restaurar la pila");
+            } else if (manejando_crash_) {
+                // Falló la propia recuperación de una falla anterior: no se reintenta nada.
+                abandonar_recursos("falló la recuperación de una falla");
+            } else {
+                auto recuperar = [&] { manejar_crash(codigo, "en el hilo de render", false); };
+                unsigned long c2 = 0;
+                if (!proteger_red(recuperar, &c2)) abandonar_recursos("falló la recuperación de una falla");
+            }
+        }
         c_->ocupado_desde = 0;
         publicar(ultimo_render_ != antes);
     }
-    destruir(false);
+    auto cerrar = [&] { destruir(false); };
+    unsigned long codigo = 0;
+    if (!proteger_red(cerrar, &codigo))
+        bitacora("Aviso: falla 0x%08lX al cerrar el render; los recursos se abandonan", codigo);
     bitacora("Hilo de render terminado");
     {
         std::lock_guard<std::mutex> g(c_->mtx);
@@ -278,6 +385,8 @@ bool Render::iniciar() {
         error_ = L"projectM no pudo arrancar (¿driver de video?).";
         return false;
     }
+    projectm_projectk_antes_de_cargar = &Render::antes_de_cargar;
+    projectm_projectk_antes_de_cargar_datos = this;
     const Ajustes& aj = cfg_.aj;
     projectm_set_beat_sensitivity(pm_, (float)aj.beat_sensitivity);
     projectm_set_mesh_size(pm_, aj.mesh_width, aj.mesh_height);
@@ -316,7 +425,11 @@ void Render::cargar_playlist() {
     for (uint32_t i = n; i-- > 0;) {
         char* item = projectm_playlist_item(pl_, i);
         if (item) {
-            if (cfg_.lista->contiene(item)) { projectm_playlist_remove_preset(pl_, i); quitados++; }
+            // Por clave relativa; también por ruta completa, por si alguien la pegó a mano.
+            if (cfg_.lista->contiene(cfg_.clave(item)) || cfg_.lista->contiene(item)) {
+                projectm_playlist_remove_preset(pl_, i);
+                quitados++;
+            }
             projectm_playlist_free_string(item);
         }
     }
@@ -330,28 +443,63 @@ void Render::cargar_playlist() {
     }
     unsigned long codigo = 0;
     if (!protegido([](void* p) { projectm_playlist_play_next(((Render*)p)->pl_, true); }, this, &codigo))
-        manejar_crash(codigo, "al cargar el primer preset");
+        manejar_crash(codigo, "al cargar el primer preset", false);   // si fue al cargar, cargando_ dice cuál
 }
 
-void Render::al_cambiar(bool, unsigned int indice, void* yo) {
+void Render::publicar_cargando() {
+    std::lock_guard<std::mutex> g(c_->mtx);
+    c_->preset_cargando = cargando_;
+}
+
+void Render::antes_de_cargar(const char* archivo, void* yo) {
+    Render* r = (Render*)yo;
+    r->cargando_ = archivo ? archivo : "";
+    r->publicar_cargando();
+    if (r->cfg_.aj.debug_audio >= 1) bitacora("Cargando: %s", r->cargando_.c_str());
+    // Solo para pruebas: PROJECTK_PRUEBA_CRASH_CARGA=N truena y PROJECTK_PRUEBA_CONGELAR_CARGA=N
+    // se congela durante la carga número N (cuenta global: ocurre una sola vez).
+    static const int carga_crash = variable_prueba("PROJECTK_PRUEBA_CRASH_CARGA");
+    static const int carga_congelar = variable_prueba("PROJECTK_PRUEBA_CONGELAR_CARGA");
+    static std::atomic<int> cargas{0};
+    const int carga = ++cargas;
+    if (carga_congelar > 0 && carga == carga_congelar) Sleep(INFINITE);
+    if (carga_crash > 0 && carga == carga_crash) *(volatile int*)nullptr = 0;
+}
+
+void Render::al_cambiar(bool hard_cut, unsigned int indice, void* yo) {
     Render* r = (Render*)yo;
     r->hubo_carga_ = true;
+    r->cargando_.clear();
+    // En un soft cut projectM dibuja un rato los DOS presets: una falla en ese lapso es ambigua.
+    if (!hard_cut && !r->preset_actual_.empty() && r->cfg_.aj.softcut_duration > 0) {
+        r->saliente_ = r->preset_actual_;
+        r->transicion_hasta_ = ms_reloj() + (ULONGLONG)(r->cfg_.aj.softcut_duration * 1000) + 500;
+    } else {
+        r->saliente_.clear();
+        r->transicion_hasta_ = 0;
+    }
     char* item = projectm_playlist_item(r->pl_, indice);
     if (item) {
         r->preset_actual_ = item;
         projectm_playlist_free_string(item);
     }
+    if (r->cfg_.aj.debug_audio >= 1) bitacora("Preset activo: %s", r->preset_actual_.c_str());
     // Se publica de inmediato: si este preset congela el render, AIMP ya sabe cuál fue.
     std::lock_guard<std::mutex> g(r->c_->mtx);
     r->c_->preset_actual = r->preset_actual_;
+    r->c_->preset_cargando.clear();
+    r->c_->preset_saliente = r->saliente_;
+    r->c_->transicion_hasta = r->transicion_hasta_;
     if (r->cfg_.aj.title_on_change && r->cfg_.aj.title_autohide_delay > 0)
         r->c_->titulo_hasta = GetTickCount64() + (ULONGLONG)(r->cfg_.aj.title_autohide_delay * 1000);
 }
 
 void Render::al_fallar(const char* archivo, const char* mensaje, void* yo) {
     Render* r = (Render*)yo;
+    r->cargando_.clear();
+    r->publicar_cargando();
     // Un preset que no compila no tumba nada, pero se anota para no volver a intentarlo.
-    r->cfg_.lista->agregar(archivo ? archivo : "", mensaje ? mensaje : "no carga");
+    r->cfg_.lista->agregar(r->cfg_.clave(archivo ? archivo : ""), mensaje ? mensaje : "no carga");
     bitacora("Preset no carga: %s | %s", archivo ? archivo : "?", mensaje ? mensaje : "");
 }
 
@@ -367,12 +515,18 @@ void Render::ajustar_tamano(int w, int h) {
     if (w == rw_ && h == rh_) return;
     rw_ = w;
     rh_ = h;
-    glBindRenderbuffer(GL_RENDERBUFFER, rbo_);
-    glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA8, w, h);
-    glBindFramebuffer(GL_FRAMEBUFFER, fbo_);
-    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, rbo_);
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
-    projectm_set_window_size(pm_, (size_t)w, (size_t)h);
+    // Esto es del driver (memoria de video, tamaño): projectm_set_window_size solo guarda el tamaño,
+    // el preset rehace sus texturas en el siguiente cuadro. No se culpa a ningún preset.
+    auto cambiar = [&] {
+        glBindRenderbuffer(GL_RENDERBUFFER, rbo_);
+        glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA8, w, h);
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo_);
+        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, rbo_);
+        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        projectm_set_window_size(pm_, (size_t)w, (size_t)h);
+    };
+    unsigned long codigo = 0;
+    if (!proteger(cambiar, &codigo)) manejar_crash(codigo, "al cambiar el tamaño", false);
 }
 
 void Render::aplicar_accion(int accion) {
@@ -380,32 +534,75 @@ void Render::aplicar_accion(int accion) {
     switch (accion) {
     case Motor::SIGUIENTE:
         if (!protegido([](void* p) { projectm_playlist_play_next(((Render*)p)->pl_, true); }, this, &codigo))
-            manejar_crash(codigo, "al cambiar de preset");
+            manejar_crash(codigo, "al cambiar de preset", false);
         break;
     case Motor::ANTERIOR:
         if (!protegido([](void* p) { projectm_playlist_play_previous(((Render*)p)->pl_, true); }, this, &codigo))
-            manejar_crash(codigo, "al regresar de preset");
+            manejar_crash(codigo, "al regresar de preset", false);
         break;
     case Motor::DESCARTAR:
         if (!preset_actual_.empty()) {
-            cfg_.lista->agregar(preset_actual_, "descartado por el usuario");
+            cfg_.lista->agregar(cfg_.clave(preset_actual_), "descartado por el usuario");
             bitacora("Descartado por el usuario: %s", preset_actual_.c_str());
-            projectm_playlist_remove_preset(pl_, projectm_playlist_get_position(pl_));
+            auto quitar = [&] { projectm_playlist_remove_preset(pl_, projectm_playlist_get_position(pl_)); };
+            if (!proteger(quitar, &codigo)) { manejar_crash(codigo, "al descartar", false); break; }
             avisar(L"Preset descartado: no volverá a salir", 2.5);
         }
         if (!protegido([](void* p) { projectm_playlist_play_next(((Render*)p)->pl_, true); }, this, &codigo))
-            manejar_crash(codigo, "al cambiar de preset");
+            manejar_crash(codigo, "al cambiar de preset", false);
         break;
     }
 }
 
-void Render::manejar_crash(unsigned long codigo, const char* donde) {
-    std::string culpable = preset_actual_.empty() ? "(desconocido)" : preset_actual_;
+// A quién se culpa:
+//  - si projectM estaba cargando un preset (cargando_), a ese, aunque la falla saliera "al cambiar";
+//  - si no, solo cuando `culpar` (la falla fue al dibujar): al preset activo, o a los dos si está
+//    en pleno soft cut (sin vetar a ninguno a la primera);
+//  - nunca en fallas de prueba ni desde un hilo ya abandonado (el vigía ya culpó).
+void Render::culpar_falla(const char* motivo, bool culpar, bool& vetado) {
+    vetado = false;
+    bool abandonado;
+    {
+        std::lock_guard<std::mutex> g(c_->mtx);
+        abandonado = c_->salir;
+    }
+    const bool en_carga = !cargando_.empty();
+    const bool en_transicion = !en_carga && !saliente_.empty() && ms_reloj() < transicion_hasta_;
+    if (abandonado) { bitacora("Hilo abandonado: no se culpa a ningún preset"); return; }
+    if (!en_carga && (!culpar || preset_actual_.empty())) {
+        bitacora("No se culpa a ningún preset (la falla no fue al cargarlo ni al dibujarlo)");
+        return;
+    }
+    if (hay_fallas_de_prueba()) { bitacora("Falla de prueba: no se anota en la lista negra"); return; }
+    auto anotar = [&](const std::string& preset) {
+        int n = cfg_.lista->sospechar(cfg_.clave(preset), motivo);
+        bool v = n >= ListaNegra::FALLAS_PARA_VETAR;
+        bitacora(v ? "Preset a la lista negra (%d fallas): %s" : "Preset sospechoso (falla %d; se veta a la segunda): %s",
+                 n, preset.c_str());
+        vetado = vetado || v;
+    };
+    if (en_carga) {
+        anotar(cargando_);
+    } else if (en_transicion) {
+        bitacora("La falla fue durante un soft cut: se sospecha de los dos presets");
+        anotar(saliente_);
+        anotar(preset_actual_);
+    } else {
+        anotar(preset_actual_);
+    }
+}
+
+void Render::manejar_crash(unsigned long codigo, const char* donde, bool culpar) {
+    manejando_crash_ = true;
+    const bool en_carga = !cargando_.empty();
+    const std::string& culpable = en_carga ? cargando_ : preset_actual_;
     char motivo[96];
     snprintf(motivo, sizeof motivo, "crash 0x%08lX %s", codigo, donde);
-    bitacora("CRASH atrapado (0x%08lX) %s en %s. Preset: %s", codigo, donde,
-             describir_direccion(g_dir_crash).c_str(), culpable.c_str());
-    if (!preset_actual_.empty()) cfg_.lista->agregar(preset_actual_, motivo);
+    bitacora("CRASH atrapado (0x%08lX) %s en %s. Preset: %s%s", codigo, donde,
+             describir_seguro(g_dir_crash).c_str(), culpable.empty() ? "(desconocido)" : culpable.c_str(),
+             en_carga ? " (cargándose)" : "");
+    bool vetado = false;
+    culpar_falla(motivo, culpar, vetado);
 
     ULONGLONG ahora = GetTickCount64();
     crashes_seguidos_ = (ahora - ultimo_crash_ < 20000) ? crashes_seguidos_ + 1 : 1;
@@ -418,43 +615,104 @@ void Render::manejar_crash(unsigned long codigo, const char* donde) {
                  L"Revisa bitacora.txt. Cámbialo de visualización y regresa para reintentar.";
         bitacora("Demasiados crashes seguidos: se detiene.");
     } else {
-        avisar(L"Un preset falló: se saltó y no volverá a salir", 3.0);
+        avisar(vetado ? L"Un preset falló: se saltó y no volverá a salir" : L"Un preset falló: se saltó", 3.0);
     }
+    manejando_crash_ = false;
+}
+
+// Último recurso cuando ni la recuperación funciona: no se vuelve a tocar OpenGL ni projectM
+// (se pierden sus recursos) y el visualizador se detiene con un mensaje. AIMP sigue vivo.
+void Render::abandonar_recursos(const char* por_que) {
+    bitacora("Render detenido sin liberar recursos: %s", por_que);
+    pl_ = nullptr;
+    pm_ = nullptr;
+    c_->fase = Compartido::OTRA;
+    fbo_ = rbo_ = 0;
+    rc_ = nullptr;
+    dc_ = nullptr;
+    hwnd_ = nullptr;
+    rw_ = rh_ = 0;
+    projectm_projectk_antes_de_cargar = nullptr;
+    projectm_projectk_antes_de_cargar_datos = nullptr;
+    listo_ = false;
+    rendido_ = true;
+    manejando_crash_ = false;
+    error_ = L"El visualizador tuvo una falla grave y se detuvo para no tumbar AIMP.\n"
+             L"Revisa bitacora.txt. Cámbialo de visualización y regresa para reintentar.";
 }
 
 void Render::destruir(bool tras_crash) {
+    // Con el driver dañado cualquier paso puede fallar: cada uno va protegido y su variable se
+    // pone en cero ANTES de liberarlo, así una segunda pasada nunca repite la llamada que falló.
     unsigned long codigo = 0;
-    bool contexto = rc_ && dc_ && wglMakeCurrent(dc_, rc_);
+    bool contexto = false;
+    if (rc_ && dc_) {
+        auto activar = [&] { contexto = wglMakeCurrent(dc_, rc_) != FALSE; };
+        proteger(activar, &codigo);
+    }
     if (pl_) {
-        protegido([](void* p) { projectm_playlist_destroy(((Render*)p)->pl_); }, this, &codigo);
+        projectm_playlist* pl = pl_;
         pl_ = nullptr;
+        auto f = [&] { projectm_playlist_destroy(pl); };
+        proteger(f, &codigo);
     }
     if (pm_) {
+        projectm* pm = pm_;
+        pm_ = nullptr;
         // Sin contexto válido, liberar projectM haría que el driver truene: mejor se abandona.
         if (contexto) {
-            if (!protegido([](void* p) { projectm_destroy(((Render*)p)->pm_); }, this, &codigo) && !tras_crash)
-                bitacora("Aviso: projectm_destroy falló (0x%08lX) en %s", codigo, describir_direccion(g_dir_crash).c_str());
+            auto f = [&] { projectm_destroy(pm); };
+            if (!proteger(f, &codigo) && !tras_crash)
+                bitacora("Aviso: projectm_destroy falló (0x%08lX) en %s", codigo, describir_seguro(g_dir_crash).c_str());
         } else {
             bitacora("Aviso: sin contexto OpenGL al cerrar; projectM se abandona sin liberar");
         }
-        pm_ = nullptr;
     }
-    if (contexto) {
-        if (fbo_) glDeleteFramebuffers(1, &fbo_);
-        if (rbo_) glDeleteRenderbuffers(1, &rbo_);
-    }
-    if (rc_) {
-        wglMakeCurrent(nullptr, nullptr);
-        wglDeleteContext(rc_);
-    }
+    unsigned fbo = fbo_, rbo = rbo_;
     fbo_ = rbo_ = 0;
+    if (contexto && (fbo || rbo)) {
+        auto f = [&] {
+            if (fbo) glDeleteFramebuffers(1, &fbo);
+            if (rbo) glDeleteRenderbuffers(1, &rbo);
+        };
+        proteger(f, &codigo);
+    }
+    HGLRC rc = rc_;
     rc_ = nullptr;
-    if (dc_ && hwnd_) ReleaseDC(hwnd_, dc_);
+    if (rc) {
+        auto f = [&] {
+            wglMakeCurrent(nullptr, nullptr);
+            wglDeleteContext(rc);
+        };
+        proteger(f, &codigo);
+    }
+    HDC dc = dc_;
+    HWND hw = hwnd_;
     dc_ = nullptr;
-    if (hwnd_) DestroyWindow(hwnd_);
     hwnd_ = nullptr;
+    if (hw) {
+        auto f = [&] {
+            if (dc) ReleaseDC(hw, dc);
+            DestroyWindow(hw);
+        };
+        proteger(f, &codigo);
+    }
     rw_ = rh_ = 0;
+    saliente_.clear();
+    transicion_hasta_ = 0;
+    {
+        // Que el vigía no culpe con datos viejos si el siguiente arranque se atora.
+        std::lock_guard<std::mutex> g(c_->mtx);
+        c_->preset_actual.clear();
+        c_->preset_saliente.clear();
+        c_->transicion_hasta = 0;
+    }
+    c_->fase = Compartido::OTRA;
     preset_actual_.clear();
+    cargando_.clear();
+    publicar_cargando();
+    projectm_projectk_antes_de_cargar = nullptr;
+    projectm_projectk_antes_de_cargar_datos = nullptr;
     listo_ = false;
 }
 
@@ -493,6 +751,7 @@ void Render::producir(int w, int h, bool audio_fresco, int accion) {
     }
 
     ajustar_tamano(w, h);
+    if (!listo_) return;   // el cambio de tamaño provocó un crash
     if (accion != Motor::NADA) aplicar_accion(accion);
     if (!listo_) return;   // la acción provocó un crash; se reinicia en el siguiente pedido
 
@@ -517,11 +776,15 @@ void Render::producir(int w, int h, bool audio_fresco, int accion) {
     unsigned long codigo = 0;
     // Solo para pruebas: PROJECTK_PRUEBA_CRASH=N provoca un acceso inválido en el cuadro N,
     // PROJECTK_PRUEBA_CONGELAR=N congela el render en el cuadro N.
-    static const int cuadro_crash = [] { char v[16] = {}; return GetEnvironmentVariableA("PROJECTK_PRUEBA_CRASH", v, sizeof v) ? atoi(v) : 0; }();
-    static const int cuadro_congelar = [] { char v[16] = {}; return GetEnvironmentVariableA("PROJECTK_PRUEBA_CONGELAR", v, sizeof v) ? atoi(v) : 0; }();
+    static const int cuadro_crash = variable_prueba("PROJECTK_PRUEBA_CRASH");
+    static const int cuadro_congelar = variable_prueba("PROJECTK_PRUEBA_CONGELAR");
+    // PROJECTK_PRUEBA_CRASH_FUERA=N: acceso inválido en el cuadro N FUERA de toda protección
+    // propia (como si fallara projectm_pcm_add_float): lo debe atrapar la red de correr().
+    static const int cuadro_fuera = variable_prueba("PROJECTK_PRUEBA_CRASH_FUERA");
     static std::atomic<int> cuadros{0};   // global: cada falla de prueba ocurre una sola vez
     const int cuadro = ++cuadros;
     if (cuadro_congelar > 0 && cuadro == cuadro_congelar) Sleep(INFINITE);
+    if (cuadro_fuera > 0 && cuadro == cuadro_fuera) *(volatile int*)nullptr = 0;
     if (cuadro_crash > 0 && cuadro == cuadro_crash) {
         if (!protegido([](void*) { *(volatile int*)nullptr = 0; }, nullptr, &codigo)) {
             manejar_crash(codigo, "al dibujar (prueba)");
@@ -532,7 +795,10 @@ void Render::producir(int w, int h, bool audio_fresco, int accion) {
     medir_fps(ahora);
     projectm_target_fbo = fbo_;
     LONGLONG t0 = qpc_ahora();
-    if (!protegido([](void* p) { projectm_opengl_render_frame(((Render*)p)->pm_); }, this, &codigo)) {
+    c_->fase = Compartido::DIBUJANDO;
+    const bool dibujo_ok = protegido([](void* p) { projectm_opengl_render_frame(((Render*)p)->pm_); }, this, &codigo);
+    c_->fase = Compartido::OTRA;
+    if (!dibujo_ok) {
         manejar_crash(codigo, "al dibujar");
         return;
     }
@@ -565,7 +831,7 @@ void Motor::configurar(const std::wstring& carpeta_plugin, const std::wstring& c
     bitacora_abrir(carpeta_datos + L"bitacora.txt");
     cfg_.carpeta_datos = carpeta_datos;
     cfg_.lista = std::make_shared<ListaNegra>();
-    cfg_.lista->abrir(carpeta_datos + L"lista_negra.txt");
+    cfg_.lista->abrir(carpeta_datos + L"lista_negra.txt", carpeta_datos + L"sospechosos.txt");
 
     // Ajustes: primero los del usuario (carpeta de datos); si no hay, los de fábrica.
     std::wstring cfg = carpeta_datos + L"aimp_projectK.cfg";
@@ -643,23 +909,55 @@ void Motor::dibujar(HDC hdc, int w, int h, const TAIMPVisualData* datos) {
     if (!c_) arrancar_hilo();
 
     // Vigilancia: si el render no termina un cuadro en mucho tiempo, está congelado.
+    // (Reloj sin tiempo de suspensión: dormir la PC no cuenta como congelamiento.)
     ULONGLONG ahora = GetTickCount64();
+    ULONGLONG reloj = ms_reloj();
     ULONGLONG ocupado = c_->ocupado_desde;
-    if (ocupado && ahora > ocupado && ahora - ocupado > LIMITE_CONGELADO_MS) {
-        std::string preset;
+    if (ocupado && reloj > ocupado && reloj - ocupado > LIMITE_CONGELADO_MS) {
+        std::string preset, saliente;
+        bool en_carga, en_transicion;
         {
             std::lock_guard<std::mutex> lk(c_->mtx);
-            preset = c_->preset_actual;
+            en_carga = !c_->preset_cargando.empty();
+            // Si no se atoró cargando ni dibujando un preset (arranque, tamaño, lista, audio),
+            // no hay a quién culpar.
+            const bool dibujando = c_->fase == Compartido::DIBUJANDO;
+            preset = en_carga ? c_->preset_cargando : (dibujando ? c_->preset_actual : std::string());
+            saliente = c_->preset_saliente;
+            // ocupado = cuándo empezó el cuadro que se atoró: ¿empezó dentro del soft cut?
+            en_transicion = !en_carga && !saliente.empty() && ocupado < c_->transicion_hasta;
         }
-        bitacora("CONGELADO: el render no respondió en %llu ms. Preset: %s",
-                 (unsigned long long)(ahora - ocupado), preset.empty() ? "(desconocido)" : preset.c_str());
-        if (!preset.empty()) cfg_.lista->agregar(preset, "congeló el render");
+        bitacora("CONGELADO: el render no respondió en %llu ms. Preset: %s%s",
+                 (unsigned long long)(reloj - ocupado), preset.empty() ? "(ninguno: no estaba cargando ni dibujando)" : preset.c_str(),
+                 en_carga ? " (cargándose)" : "");
+        bool vetado = false;
+        if (!preset.empty()) {
+            if (hay_fallas_de_prueba()) {
+                bitacora("Falla de prueba: no se anota en la lista negra");
+            } else if (en_transicion) {
+                // Ambiguo (se dibujaban dos presets): sospecha de ambos, sin vetar a la primera.
+                bitacora("El congelamiento fue durante un soft cut: se sospecha de los dos presets");
+                for (const std::string* p : {&saliente, &preset}) {
+                    int n = cfg_.lista->sospechar(cfg_.clave(*p), "congeló el render (soft cut)");
+                    vetado = vetado || n >= ListaNegra::FALLAS_PARA_VETAR;
+                    bitacora("Preset sospechoso (falla %d): %s", n, p->c_str());
+                }
+            } else {
+                // Un congelamiento cuesta 10 s de imagen quieta y un hilo abandonado: si se congeló
+                // AL CARGAR el preset, la culpa es clara y se veta ya; si fue dibujando, a la segunda.
+                const int para_vetar = en_carga ? 1 : ListaNegra::FALLAS_PARA_VETAR;
+                int n = cfg_.lista->sospechar(cfg_.clave(preset), "congeló el render", para_vetar);
+                vetado = n >= para_vetar;
+                bitacora(vetado ? "Preset a la lista negra (%d fallas)" : "Preset sospechoso (falla %d; se veta a la segunda)", n);
+            }
+        }
         detener_hilo(0);
         reinicios_por_congelamiento_++;
         if (reinicios_por_congelamiento_ >= cfg_.aj.max_crashes) return;
         arrancar_hilo();
         std::lock_guard<std::mutex> lk(c_->mtx);
-        c_->aviso = L"Un preset congeló la imagen: se saltó y no volverá a salir";
+        c_->aviso = vetado ? L"Un preset congeló la imagen: se saltó y no volverá a salir"
+                           : L"Un preset congeló la imagen: se saltó";
         c_->aviso_hasta = ahora + 3000;
     }
 

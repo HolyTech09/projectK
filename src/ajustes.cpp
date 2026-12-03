@@ -75,47 +75,128 @@ Ajustes Ajustes::leer(const std::wstring& archivo) {
 
 // ---------------- Lista negra ----------------
 
-void ListaNegra::abrir(const std::wstring& archivo) {
-    std::lock_guard<std::mutex> g(mtx_);
+std::string clave_preset(const std::string& ruta) {
+    std::string k = ruta;
+    std::transform(k.begin(), k.end(), k.begin(), [](unsigned char c) { return c == '/' ? '\\' : (char)std::tolower(c); });
+    return k;
+}
+
+static bool tiene_carpeta(const std::string& s) { return s.find_first_of("/\\") != std::string::npos; }
+
+static void quitar_bom(std::string& s) {
+    if (s.size() >= 3 && (unsigned char)s[0] == 0xEF && (unsigned char)s[1] == 0xBB && (unsigned char)s[2] == 0xBF)
+        s.erase(0, 3);
+}
+
+// Días desde 1601 (para la caducidad de las sospechas). "AAAA-MM-DD" -> días; -1 si no es fecha.
+static long long dia_de(const std::string& f) {
+    SYSTEMTIME st{};
+    if (sscanf_s(f.c_str(), "%4hu-%2hu-%2hu", &st.wYear, &st.wMonth, &st.wDay) != 3) return -1;
+    FILETIME ft;
+    if (!SystemTimeToFileTime(&st, &ft)) return -1;
+    return (long long)((((ULONGLONG)ft.dwHighDateTime << 32) | ft.dwLowDateTime) / 864000000000ULL);
+}
+
+static std::string hoy() {
+    SYSTEMTIME st;
+    GetLocalTime(&st);
+    char b[16];
+    snprintf(b, sizeof b, "%04u-%02u-%02u", st.wYear, st.wMonth, st.wDay);
+    return b;
+}
+
+static std::string limpiar_motivo(const char* motivo) {
+    std::string m = motivo ? motivo : "";
+    std::replace(m.begin(), m.end(), '\n', ' ');
+    std::replace(m.begin(), m.end(), '\t', ' ');
+    return m;
+}
+
+void ListaNegra::abrir(const std::wstring& archivo, const std::wstring& archivo_sospechas) {
+    std::lock_guard<std::timed_mutex> g(mtx_);
     archivo_ = archivo;
+    archivo_sospechas_ = archivo_sospechas;
+    rutas_.clear();
     nombres_.clear();
-    std::ifstream f(archivo);
+    sospechas_.clear();
     std::string linea;
-    while (std::getline(f, linea)) {
-        // Formato: nombre.milk<TAB>motivo
-        size_t t = linea.find('\t');
-        std::string n = recortar(t == std::string::npos ? linea : linea.substr(0, t));
-        if (!n.empty() && n[0] != '#') nombres_.insert(nombre_preset(n));
+    {
+        // Formato: ruta_o_nombre.milk<TAB>motivo
+        std::ifstream f(archivo);
+        bool primera = true;
+        while (std::getline(f, linea)) {
+            if (primera) { quitar_bom(linea); primera = false; }   // el Bloc de notas guarda con BOM
+            size_t t = linea.find('\t');
+            std::string n = recortar(t == std::string::npos ? linea : linea.substr(0, t));
+            if (n.empty() || n[0] == '#') continue;
+            if (tiene_carpeta(n)) rutas_.insert(clave_preset(n));
+            else nombres_.insert(nombre_preset(n));
+        }
+    }
+    if (!archivo_sospechas_.empty()) {
+        // Formato: ruta<TAB>AAAA-MM-DD<TAB>motivo (una línea por falla; se cuentan las recientes).
+        const long long limite = dia_de(hoy()) - DIAS_SOSPECHA;
+        std::ifstream f(archivo_sospechas_);
+        bool primera = true;
+        while (std::getline(f, linea)) {
+            if (primera) { quitar_bom(linea); primera = false; }
+            size_t t = linea.find('\t');
+            std::string n = recortar(t == std::string::npos ? linea : linea.substr(0, t));
+            if (n.empty() || n[0] == '#') continue;
+            long long d = t == std::string::npos ? -1 : dia_de(linea.substr(t + 1, 10));
+            if (d >= 0 && d < limite) continue;   // sospecha vieja: ya no cuenta
+            sospechas_[clave_preset(n)]++;
+        }
     }
 }
 
+#define CANDADO(m, si_no)                                                          \
+    std::unique_lock<std::timed_mutex> g(m, std::chrono::milliseconds(250));       \
+    if (!g.owns_lock()) return si_no
+
 bool ListaNegra::contiene(const std::string& preset) const {
-    std::lock_guard<std::mutex> g(mtx_);
-    return nombres_.count(nombre_preset(preset)) > 0;
+    CANDADO(mtx_, false);
+    return rutas_.count(clave_preset(preset)) > 0 || nombres_.count(nombre_preset(preset)) > 0;
+}
+
+void ListaNegra::agregar_sin_candado(const std::string& clave, const char* motivo) {
+    if (!rutas_.insert(clave).second) return;
+    std::ofstream f(archivo_, std::ios::app);
+    f << clave << '\t' << limpiar_motivo(motivo) << '\n';
 }
 
 void ListaNegra::agregar(const std::string& preset, const char* motivo) {
-    std::lock_guard<std::mutex> g(mtx_);
-    std::string n = nombre_preset(preset);
-    if (!nombres_.insert(n).second) return;
-    std::ofstream f(archivo_, std::ios::app);
-    std::string m = motivo ? motivo : "";
-    std::replace(m.begin(), m.end(), '\n', ' ');
-    f << n << '\t' << m << '\n';
+    if (preset.empty()) return;
+    CANDADO(mtx_, );
+    agregar_sin_candado(clave_preset(preset), motivo);
+}
+
+int ListaNegra::sospechar(const std::string& preset, const char* motivo, int para_vetar) {
+    if (preset.empty()) return 0;
+    CANDADO(mtx_, 0);
+    std::string k = clave_preset(preset);
+    if (rutas_.count(k) || nombres_.count(nombre_preset(k))) return std::max(para_vetar, 1);   // ya vetado
+    int n = ++sospechas_[k];
+    if (!archivo_sospechas_.empty()) {
+        std::ofstream f(archivo_sospechas_, std::ios::app);
+        f << k << '\t' << hoy() << '\t' << limpiar_motivo(motivo) << '\n';
+    }
+    if (n >= para_vetar) agregar_sin_candado(k, motivo);
+    return n;
 }
 
 size_t ListaNegra::tamano() const {
-    std::lock_guard<std::mutex> g(mtx_);
-    return nombres_.size();
+    CANDADO(mtx_, 0);
+    return rutas_.size() + nombres_.size();
 }
 
 // ---------------- Bitácora ----------------
 
 static std::wstring g_bitacora;
-static std::mutex g_bitacora_mtx;
+static std::timed_mutex g_bitacora_mtx;
 
 void bitacora_abrir(const std::wstring& archivo) {
-    std::lock_guard<std::mutex> g(g_bitacora_mtx);
+    CANDADO(g_bitacora_mtx, );
     g_bitacora = archivo;
     // Que no crezca sin fin: si pasa de 1 MB, se empieza de nuevo.
     WIN32_FILE_ATTRIBUTE_DATA d{};
@@ -129,7 +210,7 @@ void bitacora(const char* fmt, ...) {
     va_start(ap, fmt);
     vsnprintf(buf, sizeof buf, fmt, ap);
     va_end(ap);
-    std::lock_guard<std::mutex> g(g_bitacora_mtx);
+    CANDADO(g_bitacora_mtx, );
     if (g_bitacora.empty()) return;
     FILE* f = nullptr;
     if (_wfopen_s(&f, g_bitacora.c_str(), L"a") != 0 || !f) return;

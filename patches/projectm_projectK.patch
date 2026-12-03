@@ -163,3 +163,55 @@ index 612b0ab..a9ce71a 100644
      m_secondsSinceLastFrame = currentFrameTime - m_currentTime;
      m_currentTime = currentFrameTime;
      m_presetFrameA++;
+diff --git a/src/playlist/PlaylistCWrapper.cpp b/src/playlist/PlaylistCWrapper.cpp
+index 3c2e6be..89ebd01 100644
+--- a/src/playlist/PlaylistCWrapper.cpp
++++ b/src/playlist/PlaylistCWrapper.cpp
+@@ -3,6 +3,14 @@
+ #include "projectM-4/callbacks.h"
+ #include "projectM-4/core.h"
+ 
++// projectK: aviso ANTES de cargar un preset (el de "cambiado" llega hasta después de cargarlo).
++// Si la carga truena o se congela, el anfitrión sabe a qué archivo culpar. Es por hilo.
++extern "C" thread_local void (*projectm_projectk_antes_de_cargar)(const char* archivo, void* datos) = nullptr;
++extern "C" thread_local void* projectm_projectk_antes_de_cargar_datos = nullptr;
++// projectK: cuántas cargas han fallado en este hilo. PlayPresetIndex lo compara antes y después
++// de cargar para no avisar "cambiado" con un preset que no cargó (el reintento ya avisó del bueno).
++static thread_local unsigned int s_projectk_cargas_fallidas = 0;
++
+ namespace libprojectM {
+ namespace Playlist {
+ 
+@@ -61,6 +69,8 @@ void PlaylistCWrapper::OnPresetSwitchFailed(const char* presetFilename, const ch
+         return;
+     }
+ 
++    s_projectk_cargas_fallidas++;
++
+     auto* playlist = reinterpret_cast<PlaylistCWrapper*>(userData);
+     auto lastDirection = playlist->GetLastNavigationDirection();
+ 
+@@ -146,9 +156,23 @@ void PlaylistCWrapper::PlayPresetIndex(uint32_t index, bool hardCut, bool resetF
+         return;
+     }
+ 
++    if (projectm_projectk_antes_de_cargar != nullptr)
++    {
++        projectm_projectk_antes_de_cargar(playlistItems.at(index).Filename().c_str(),
++                                          projectm_projectk_antes_de_cargar_datos);
++    }
++
++    const unsigned int fallidasAntes = s_projectk_cargas_fallidas;
++
+     projectm_load_preset_file(m_projectMInstance,
+                               playlistItems.at(index).Filename().c_str(), !hardCut);
+ 
++    // projectK: si esta carga falló, el reintento (anidado) ya avisó del preset que sí quedó.
++    if (s_projectk_cargas_fallidas != fallidasAntes)
++    {
++        return;
++    }
++
+     if (m_presetSwitchedEventCallback != nullptr)
+     {
+         m_presetSwitchedEventCallback(hardCut, index, m_presetSwitchedEventUserData);

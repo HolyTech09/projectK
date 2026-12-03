@@ -276,6 +276,50 @@ En nuestras mediciones, ninguna de las 15 fallas inyectadas (9 con el anfitrión
 
 Una tercera es usar como clave de la lista negra algo más específico que el nombre de archivo, por ejemplo un hash del contenido.
 
+## 1.9 Adenda: cobertura completa de SEH y atribución de culpas
+
+Las mediciones de las secciones 1.5–1.8 corresponden a la versión anterior. El artículo 6 encontró dos huecos (§6.3.7, L4 y L5):
+
+- más de 20 llamadas a projectM y OpenGL estaban fuera de `protegido()`;
+- la lista negra culpaba al preset equivocado en todas las fallas inyectadas, y como comparaba nombres de archivo, un solo error vetaba hasta 3 archivos.
+
+Corregirlos pasó por dos revisiones independientes del código. La primera reportó 13 defectos y la segunda, 5 más; todos se corrigieron excepto uno, que se mitigó (ver abajo). Estos son los cambios.
+
+**Capas de protección.**
+
+- *Red exterior en el hilo de render.* `Render::correr` envuelve cada paso (`producir`) en `protegido_red`. Este filtro atrapa cualquier excepción, incluido el desbordamiento de pila, que se recupera con `_resetstkoflw`. Una falla fuera de las protecciones finas, por ejemplo al configurar projectM, al cargar la lista o al pasar el audio, ya no llega al anfitrión: se registra, no se culpa a ningún preset y el render se reinicia.
+- *Recuperación protegida e idempotente.* `destruir()` protege cada paso de GL/WGL y pone el recurso en cero **antes** de liberarlo, así una segunda pasada nunca repite la llamada que falló. Si la propia recuperación falla, o si la pila no se puede restaurar, `abandonar_recursos()` deja de tocar OpenGL y projectM y muestra un mensaje; AIMP sigue vivo. Una falla que ocurre durante la recuperación no se cuenta dos veces.
+- *Candados con tiempo límite.* La bitácora y la lista negra usan `std::timed_mutex` con 250 ms. Si el hilo de render muere con el candado tomado, el hilo de AIMP omite esa escritura en vez de esperar para siempre.
+- *Reloj del vigía.* El vigía mide con `QueryUnbiasedInterruptTime`, que no avanza mientras la PC está suspendida. Así, dormir el equipo no cuenta como congelamiento.
+
+**A quién se culpa.**
+
+1. **Aviso antes de cargar.** El aviso de "cambiado" de la playlist de projectM llega *después* de cargar el preset, por lo que un crash al cargar culpaba al preset anterior. El parche agrega `projectm_projectk_antes_de_cargar` y el render publica qué preset se está cargando. Además, la playlist ya no avisa "cambiado" con el índice de una carga que falló. Antes, cuando la carga de A fallaba y el reintento cargaba B, el último aviso era A, el preset roto.
+2. **Se culpa solo cuando la falla fue al cargar o al dibujar un preset.** El vigía lee una fase publicada (`DIBUJANDO`) y no culpa a nadie si el atasco ocurrió al arrancar, al cambiar el tamaño, en la lógica de la lista o al pasar el audio.
+3. **Soft cut.** Durante una transición se dibujan los dos presets. Una falla en ese lapso pone a los dos como sospechosos y no veta a ninguno a la primera.
+4. **Dos fallas para vetar.** Un crash queda como sospechoso en `sospechosos.txt`, con fecha y con caducidad de 30 días, y se veta solo si el mismo archivo vuelve a fallar. La excepción es un congelamiento **al cargar**: la culpa es clara y cada congelamiento cuesta 10 s de imagen quieta más un hilo abandonado, así que se veta a la primera.
+5. **Clave relativa.** La lista guarda `clasicos\…` o `propios\…` en lugar del nombre de archivo. Ya no se lleva las copias con el mismo nombre (1910 archivos, 1283 nombres distintos), y la entrada sigue valiendo si AIMP cambia de carpeta o de unidad. Las líneas antiguas que solo tienen nombre siguen funcionando, también si el archivo trae BOM.
+6. **Fallas inyectadas.** Las fallas de prueba no se anotan, salvo con `PROJECTK_PRUEBA_CULPAR=1`, que existe para probar la lista negra completa.
+
+**Verificación.** `investigacion/e1_robustez/prueba_culpa.py` arma un plugin con presets controlados: 5 "clásicos", 2 "propios" y un `.milk` que la prueba bloquea en disco para que projectM no pueda leerlo. Luego corre `build/simulador.exe` en 10 escenarios. En cuatro de ellos se agregaron fallas inyectadas nuevas, con `PROJECTK_PRUEBA_CRASH_CARGA`, `_CONGELAR_CARGA` y `_CRASH_FUERA`. Resultado: **23/23 verificaciones pasan** (`prueba_culpa_resultado.json`):
+
+| Escenario | Qué se comprueba |
+|---|---|
+| Crash al cargar ×2 (mismo perfil) | Culpa al preset que se cargaba, no al activo; clave relativa con fecha; se veta a la 2.ª falla y luego se omite al cargar |
+| `.milk` ilegible + crash al dibujar | Se intentó cargar el ilegible, quedó otro activo y la falla se culpa al preset que se dibujaba |
+| Lista vieja (solo nombre, con BOM) | Se respeta |
+| Congelamiento al cargar | El vigía culpa al que se cargaba y lo veta a la primera |
+| Congelamiento fuera del dibujo | El vigía reinicia sin culpar a nadie |
+| Crash fuera de toda protección fina | Lo atrapa la red exterior, no culpa a nadie y el render vuelve a arrancar |
+| Fallas de prueba sin `CULPAR`; corrida normal | No se anota nada; no hay fallas |
+
+**Lo que sigue sin cubrirse.**
+
+- Un segundo desbordamiento de pila mientras se desenrolla el primero termina el proceso.
+- Con `/EHsc`, una excepción SEH no garantiza que corran los destructores de C++. Los candados con tiempo límite solo evitan que eso cuelgue a AIMP.
+- Las rutas con caracteres no ASCII caen a la clave absoluta, porque projectM las maneja en la página de códigos ANSI.
+- Un congelamiento al dibujar sigue necesitando dos episodios para vetar.
+
 ## Referencias
 
 [1] A. Avižienis, J.-C. Laprie, B. Randell, C. Landwehr. "Basic concepts and taxonomy of dependable and secure computing". *IEEE Transactions on Dependable and Secure Computing* 1(1):11–33, 2004.

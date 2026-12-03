@@ -41,6 +41,9 @@ struct Compartido {
     unsigned long long cuadro_id = 0;     // sube con cada cuadro nuevo
     unsigned long long atendido_id = 0;   // sube con cada pedido atendido (haya o no cuadro nuevo)
     std::string preset_actual;
+    std::string preset_cargando;          // no vacío mientras projectM carga un preset (para culpar bien)
+    std::string preset_saliente;          // durante un soft cut se dibujan los dos presets
+    ULONGLONG transicion_hasta = 0;       // en ms_reloj()
     ULONGLONG titulo_hasta = 0;
     std::wstring aviso;
     ULONGLONG aviso_hasta = 0;
@@ -48,15 +51,25 @@ struct Compartido {
     std::wstring error;
     bool terminado = false;
 
-    // Vigilancia: desde cuándo está ocupado el render (0 = esperando trabajo).
+    // Vigilancia: desde cuándo está ocupado el render (0 = esperando trabajo), en ms_reloj().
     std::atomic<ULONGLONG> ocupado_desde{0};
+    // Qué hace el render ahora: el vigía solo culpa a un preset si se atoró dibujándolo o cargándolo.
+    enum Fase { OTRA = 0, DIBUJANDO = 1 };
+    std::atomic<int> fase{OTRA};
 };
+
+// Milisegundos de un reloj que NO avanza mientras la PC está suspendida (si no, al despertar
+// el vigía creería que el render lleva horas congelado).
+ULONGLONG ms_reloj();
 
 struct Config {
     Ajustes aj;
     std::wstring dir_presets, dir_texturas, carpeta_datos;
     std::wstring dir_propios;   // presets hechos por projectK (vacío si no existe la carpeta)
     std::shared_ptr<ListaNegra> lista;
+    // Clave de un preset para la lista negra: ruta relativa a su carpeta ("clasicos\..." o
+    // "propios\..."), así sigue valiendo si AIMP cambia de carpeta o de unidad.
+    std::string clave(const std::string& ruta) const;
 };
 
 // Fachada que usa la visualización de AIMP. Todo OpenGL/projectM vive en un hilo propio,

@@ -1,0 +1,96 @@
+{
+ "verificaciones": [
+  [
+   "carga_1: termina bien y hubo un crash",
+   true
+  ],
+  [
+   "carga_1: el culpable es el que se cargaba, no el activo",
+   true
+  ],
+  [
+   "carga_1: sospecha con clave relativa del que se cargaba",
+   true
+  ],
+  [
+   "carga_1: la sospecha lleva fecha",
+   true
+  ],
+  [
+   "carga_1: todavía no se veta",
+   true
+  ],
+  [
+   "carga_2: a la 2.a falla del mismo archivo se veta",
+   true
+  ],
+  [
+   "carga_3: el vetado se omite al cargar",
+   true
+  ],
+  [
+   "carga_3: y nunca se activa",
+   true
+  ],
+  [
+   "bloqueado: hubo al menos 5 cambios de preset",
+   true
+  ],
+  [
+   "bloqueado: se intentó cargar el ilegible y quedó otro activo",
+   true
+  ],
+  [
+   "bloqueado: el ilegible nunca queda como activo",
+   true
+  ],
+  [
+   "bloqueado: la falla al dibujar culpa al preset que se dibujaba",
+   true
+  ],
+  [
+   "bloqueado: al ilegible no se le culpa del crash",
+   true
+  ],
+  [
+   "bloqueado: 1 sospechoso, o 2 si fue durante un soft cut",
+   true
+  ],
+  [
+   "formato_viejo: la línea con BOM y solo nombre se respeta",
+   true
+  ],
+  [
+   "congelar_carga: el vigía actúa y culpa al que se cargaba",
+   true
+  ],
+  [
+   "congelar_carga: se veta a la primera",
+   true
+  ],
+  [
+   "congelar_fuera: el vigía actúa sin culpar a ningún preset",
+   true
+  ],
+  [
+   "prueba_sin_culpa: atrapada y sin anotar",
+   true
+  ],
+  [
+   "fuera: la red del hilo de render la atrapa",
+   true
+  ],
+  [
+   "fuera: no culpa a ningún preset",
+   true
+  ],
+  [
+   "fuera: el render vuelve a arrancar",
+   true
+  ],
+  [
+   "normal: sin fallas",
+   true
+  ]
+ ]
+}

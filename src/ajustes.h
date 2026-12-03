@@ -1,7 +1,9 @@
 #pragma once
 #include <string>
 #include <set>
+#include <map>
 #include <mutex>
+#include <chrono>
 
 // Ajustes leídos de aimp_projectK.cfg (mismo formato que el plugin original).
 struct Ajustes {
@@ -30,17 +32,35 @@ struct Ajustes {
 };
 
 // Lista negra de presets que tronaron o que el usuario descartó. Se guarda en disco.
+// Las entradas nuevas llevan la ruta del archivo relativa a su carpeta de presets
+// ("clasicos\sub\x.milk", "propios\Salsa\y.milk"): solo vetan ESE archivo, no sus copias con
+// el mismo nombre en otras carpetas, y siguen valiendo si AIMP cambia de carpeta o de unidad.
+// Las líneas sin carpeta (formato viejo o escritas a mano) siguen vetando por nombre.
+// Un crash no veta a la primera: la culpa puede ser del driver y no del preset. Se anota como
+// sospecha (sospechosos.txt, caduca a los 30 días) y se veta cuando el mismo archivo vuelve a fallar.
 class ListaNegra {
 public:
-    void abrir(const std::wstring& archivo);
+    static const int FALLAS_PARA_VETAR = 2;
+    static const int DIAS_SOSPECHA = 30;
+    void abrir(const std::wstring& archivo, const std::wstring& archivo_sospechas = L"");
     bool contiene(const std::string& preset) const;
     void agregar(const std::string& preset, const char* motivo);
+    // Anota una falla atribuida a este preset; devuelve cuántas lleva. Al llegar a
+    // `para_vetar` (o si ya estaba vetado) queda en la lista negra.
+    int sospechar(const std::string& preset, const char* motivo, int para_vetar = FALLAS_PARA_VETAR);
     size_t tamano() const;
 private:
-    std::wstring archivo_;
-    std::set<std::string> nombres_;     // nombre de archivo, sin carpeta, en minúsculas
-    mutable std::mutex mtx_;
+    void agregar_sin_candado(const std::string& clave, const char* motivo);
+    std::wstring archivo_, archivo_sospechas_;
+    std::set<std::string> rutas_;       // clave ("clasicos\...", "propios\..." o ruta completa) en minúsculas
+    std::set<std::string> nombres_;     // nombre de archivo, sin carpeta, en minúsculas (formato viejo)
+    std::map<std::string, int> sospechas_;
+    // Con tiempo límite: si el hilo de render murió con el candado tomado (falla atrapada a media
+    // escritura), el hilo de AIMP no se queda esperando para siempre; solo se omite la operación.
+    mutable std::timed_mutex mtx_;
 };
+
+std::string clave_preset(const std::string& ruta);    // ruta en minúsculas y con '\'
 
 // Bitácora simple en texto (para saber qué preset tronó y por qué).
 void bitacora_abrir(const std::wstring& archivo);

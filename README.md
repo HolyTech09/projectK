@@ -31,7 +31,12 @@ Visualización para AIMP basada en projectM (los presets de MilkDrop) que **no t
 - Presets: usa los de `Plugins\aimp_projectK\presets`; si no existe esa carpeta, los del plugin
   original `Plugins\aimp_projectM\presets` (no hace falta copiarlos).
 - Datos: `%APPDATA%\AIMP\aimp_projectK\`
-  - `lista_negra.txt`: presets descartados. Borra una línea para devolver ese preset.
+  - `lista_negra.txt`: presets descartados (ruta relativa: `clasicos\...` o `propios\...`; una línea
+    con solo el nombre veta todas las copias con ese nombre). Borra una línea para devolver ese preset.
+    - Si un preset se congela **al cargarse**, se veta a la primera.
+    - Si truena, o se congela mientras se dibuja, primero queda como sospechoso en `sospechosos.txt`
+      y se veta solo si el mismo archivo vuelve a fallar en 30 días. La culpa puede ser del driver.
+    - Si la falla ocurre durante la transición entre dos presets, se sospecha de los dos.
   - `bitacora.txt`: historial de fallas.
   - `aimp_projectK.cfg`: si copias aquí el `.cfg`, tus ajustes tienen prioridad sobre los de fábrica
     y no se pierden al reinstalar.

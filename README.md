@@ -1,5 +1,7 @@
 # projectK
 
+**Español** | [English](README.en.md)
+
 Visualización para AIMP basada en projectM (los presets de MilkDrop) que **no tumba ni cuelga AIMP**.
 
 ## Qué hace distinto al plugin projectM original

@@ -1,0 +1,108 @@
+# projectK
+
+[Español](README.md) | **English**
+
+An AIMP visualization based on projectM (the MilkDrop presets) that **never crashes or hangs AIMP**.
+
+## What's different from the original projectM plugin
+
+- **If a preset crashes**, the error is caught, the preset is skipped, and the music and visuals
+  keep going. No more reinstalling the plugin.
+- **If a preset freezes the image** (the video driver gets stuck), that renderer is abandoned
+  after 10 seconds and a new one is started, so AIMP never hangs.
+- **Automatic blacklist**: presets that crash, freeze or fail to load are recorded and don't come
+  back.
+- **Log**: tells you which preset failed, when, and in which part of the code.
+- All drawing happens on its own thread; AIMP only waits a few milliseconds per frame.
+- **Better sync with the music**: each frame gets only the new audio (no old captures mixed in),
+  the frequency bands use both channels, `beat_sensitivity` actually works, presets get the real
+  fps, and audio delay can be compensated (`audio_delay_ms`).
+
+## Controls (mouse over the visualization)
+
+| Action | Result |
+|---|---|
+| Click | Next preset |
+| Shift + click | Previous preset |
+| Ctrl + click | Discard the current preset forever |
+| Middle click | Show the preset name |
+
+## Files
+
+- Plugin: `C:\Program Files\AIMP\Plugins\aimp_projectK\`
+- Presets: uses `Plugins\aimp_projectK\presets`; if that folder doesn't exist, it uses the original
+  plugin's `Plugins\aimp_projectM\presets` (no need to copy them).
+- Data: `%APPDATA%\AIMP\aimp_projectK\`
+  - `lista_negra.txt` (blacklist): discarded presets, as a relative path (`clasicos\...` or
+    `propios\...`; a line with only a file name bans every copy with that name). Delete a line to
+    bring that preset back.
+    - If a preset freezes **while loading**, it is banned on the first failure.
+    - If it crashes, or freezes while drawing, it first becomes a suspect in `sospechosos.txt` and
+      is banned only if the same file fails again within 30 days. The driver may be the real
+      culprit.
+    - If the failure happens during the transition between two presets, both are suspected.
+  - `bitacora.txt`: failure log.
+  - `aimp_projectK.cfg`: if you copy the `.cfg` here, your settings take priority over the defaults
+    and survive reinstalls.
+
+## Settings (`aimp_projectK.cfg`)
+
+The same as the original plugin (`preset_duration`, `max_resolution`, `beat_sensitivity`, etc.),
+plus:
+
+- `shuffle`: 1 = random order, 0 = alphabetical.
+- `presets_clasicos` / `presets_propios`: 1/0 to use or skip the classic MilkDrop presets and the
+  ones made for projectK (`presets_projectK` folder, grouped by music genre).
+- `title_on_change`: 1 = show the preset name on every change; 0 (default) = only on middle click.
+- `fps_max`: maximum frames per second (0 = whatever AIMP asks for).
+- `beat_sensitivity` (0 to 4, default 1): how strongly presets react to beats. Higher = sharper
+  jumps; 0 = no reaction.
+- `audio_delay_ms` (0 to 400): delays the audio the visualization sees. Raise it if the image runs
+  ahead of what you hear (typical with Bluetooth headphones: 150 to 250).
+- `debug_audio`: 0 = normal; 1 = every 15 s writes audio and render stats to the log; 2 = also
+  saves `niveles.csv` (bass/mid/treble level per frame).
+- `max_crashes`: consecutive failures allowed before stopping and showing a message.
+
+## Original presets
+
+`presets_projectK/` includes 96 original presets: 8 for each of 12 genres (Salsa, Cumbia,
+Reggaetón, Regional Mexicano, Rock, Metal, Electrónica, Hip-Hop, Pop, Jazz, Clásica and Ambient).
+They are abstract and psychedelic; each genre has its own palette, motion and response to the
+rhythm. They are generated with code (`herramientas/presets/gen_<genre>.py` on top of
+`herramientas/milk.py`) and validated with `herramientas/validar.py`. See
+[`herramientas/GUIA_PRESETS.md`](herramientas/GUIA_PRESETS.md) (in Spanish).
+
+![The 96 presets](docs/presets_projectK.png)
+
+## Documentation
+
+Six scientific-style articles (in Spanish), with their experiments, are in
+[`docs/articulos`](docs/articulos/README.md). They cover the fault-tolerant architecture,
+audio-visual sync, the changes to projectM, the preset test bench, the genre presets, and related
+work with lessons learned.
+
+## Build and install
+
+1. `obtener_dependencias.ps1`: downloads projectM 4.1.8 (and applies the patch) and GLEW 2.2.0
+   into `deps\`. The AIMP SDK must be downloaded manually from aimp.ru and extracted to
+   `deps\aimp_sdk`.
+2. `compilar.bat` (requires VS 2022 Build Tools with C++, CMake and Ninja).
+3. `Instalar.bat` (asks for administrator rights, closes and reopens AIMP).
+
+Testing without AIMP: `build\simulador.exe <dll> <profile_folder> <output_folder> [options]`.
+Options: `--bpm N` (kick and hi-hat at that tempo), `--tono` (steady tone), `--volumen V`,
+`--fps N` (Draw rate), `--segundos S` (seconds), `--continuo` (contiguous captures instead of
+"real time"). With `PROJECTK_PRUEBA_CRASH=N` or `PROJECTK_PRUEBA_CONGELAR=N` a failure is
+triggered at frame N.
+
+Preset testing without AIMP: `python herramientas/validar.py <folder_or_preset>` (uses
+`build\probador.exe`) gives each preset's metrics and a thumbnail sheet.
+
+## Credits and license
+
+Uses [projectM](https://github.com/projectM-visualizer/projectm) 4.1.8 (LGPL 2.1) with a custom
+patch (`patches/projectm_projectK.patch`: drawing to an FBO, `beat_sensitivity`, stereo bands,
+512-sample buffer, level readout and a test clock) and GLEW. The classic MilkDrop presets belong
+to their original authors and are not included here. The original code, tools and the presets in
+`presets_projectK` are MIT licensed ([LICENSE](LICENSE)). The projectM patch stays under
+LGPL 2.1, like projectM.

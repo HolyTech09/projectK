@@ -73,7 +73,7 @@ responde al ritmo. Se generan con código (`herramientas/presets/gen_<género>.p
 
 ## Documentación
 
-Hay seis artículos de estilo científico, con sus experimentos, en [`docs/articulos`](docs/articulos/README.md)
+Hay seis artículos técnicos, con sus experimentos, en [`docs/articulos`](docs/articulos/README.md)
 ([en inglés](docs/articulos/en/README.md)). Tratan la arquitectura tolerante a fallas, la sincronía
 audio-imagen, los cambios a projectM, el banco de pruebas de presets, los presets por género, y el
 trabajo relacionado con sus lecciones.

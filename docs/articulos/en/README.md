@@ -2,7 +2,7 @@
 
 *Translated from the Spanish original: [README.md](../README.md).*
 
-A series of scientific-style articles. Each one includes its experiments: the scripts and results
+A series of technical articles. Each one includes its experiments: the scripts and results
 are in `investigacion/eN_*`, and the figures in `figuras/`. All numbers come from
 real runs of the plugin (with the AIMP simulator) or from the preset test bench.
 

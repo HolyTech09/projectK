@@ -76,7 +76,7 @@ rhythm. They are generated with code (`herramientas/presets/gen_<genre>.py` on t
 
 ## Documentation
 
-Six scientific-style articles, with their experiments, are in
+Six technical articles, with their experiments, are in
 [`docs/articulos/en`](docs/articulos/en/README.md) (Spanish originals in
 [`docs/articulos`](docs/articulos/README.md)). They cover the fault-tolerant architecture,
 audio-visual sync, the changes to projectM, the preset test bench, the genre presets, and related

@@ -23,7 +23,7 @@ An AIMP visualization based on projectM (the MilkDrop presets) that **never cras
 | AIMP version | Result |
 |---|---|
 | v5.40.2727 (08.09.2026) | Developed and tested on this version: works |
-| v5.40.2731 (12.11.2026) | Not tested yet |
+| v5.40.2731 (12.11.2026) | Tested: works |
 
 The plugin only uses the stable AIMP SDK visualization interface
 (`IAIMPExtensionEmbeddedVisualization`), so it should keep working on newer versions. On startup

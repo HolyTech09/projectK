@@ -23,7 +23,7 @@ Visualización para AIMP basada en projectM (los presets de MilkDrop) que **no t
 | Versión de AIMP | Resultado |
 |---|---|
 | v5.40.2727 (08.09.2026) | Desarrollado y probado en esta versión: funciona |
-| v5.40.2731 (12.11.2026) | Pendiente de probar |
+| v5.40.2731 (12.11.2026) | Probado: funciona |
 
 El plugin solo usa la interfaz estable del SDK de AIMP para visualizaciones
 (`IAIMPExtensionEmbeddedVisualization`), así que debería seguir funcionando en versiones nuevas.

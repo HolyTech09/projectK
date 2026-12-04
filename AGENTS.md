@@ -82,7 +82,7 @@ the fault-injection variables and `prueba_culpa.py` before claiming it works.
 
 ## AIMP versions
 
-Developed and tested on AIMP v5.40.2727 (08.09.2026). The tested-versions table lives in
+Developed on AIMP v5.40.2727 (08.09.2026); also verified on v5.40.2731 (12.11.2026). The tested-versions table lives in
 README.md and README.en.md; update both when you verify a new AIMP version. To verify: install,
 let AIMP start the visualization, then check `bitacora.txt` for the `Versión de AIMP:` line,
 "Presets cargados" and no `CRASH`/`CONGELADO` lines. Only use the AIMP SDK visualization interface

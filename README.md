@@ -18,6 +18,18 @@ Visualización para AIMP basada en projectM (los presets de MilkDrop) que **no t
   viejas), las bandas usan ambos canales, `beat_sensitivity` sí funciona, los presets reciben los
   fps reales y se puede compensar el retraso de audio (`audio_delay_ms`).
 
+## Versiones de AIMP probadas
+
+| Versión de AIMP | Resultado |
+|---|---|
+| v5.40.2727 (08.09.2026) | Desarrollado y probado en esta versión: funciona |
+| v5.40.2731 (12.11.2026) | Pendiente de probar |
+
+El plugin solo usa la interfaz estable del SDK de AIMP para visualizaciones
+(`IAIMPExtensionEmbeddedVisualization`), así que debería seguir funcionando en versiones nuevas.
+Al arrancar anota en `bitacora.txt` la versión de AIMP con la que se cargó (`Versión de AIMP: ...`).
+Después de actualizar AIMP, revisa que la bitácora diga "Presets cargados" sin errores.
+
 ## Controles (con el ratón sobre la visualización)
 
 | Acción | Resultado |
@@ -62,14 +74,19 @@ Los mismos del plugin original (`preset_duration`, `max_resolution`, `beat_sensi
 
 ## Presets propios
 
-`presets_projectK/` trae 96 presets originales: 8 por cada uno de 12 géneros (Salsa, Cumbia,
-Reggaetón, Regional Mexicano, Rock, Metal, Electrónica, Hip-Hop, Pop, Jazz, Clásica y Ambient).
+`presets_projectK/` trae 1016 presets originales: 8 por cada uno de 127 géneros. Van de lo latino
+y mexicano (Salsa, Cumbia, Bachata, Banda, Norteño, Corridos Tumbados, Son Jarocho, Tango...) a la
+electrónica (House, Techno, Trance, Drum and Bass, Dubstep, Synthwave...), el rock y el metal, lo
+urbano (Trap, Reggaetón, Funk, Afrobeats, Reggae...), el jazz, la música del mundo (K-Pop,
+Bollywood, Fado, Céltica...) y la clásica (Barroco, Ópera, Minimalismo...).
 Son abstractos y psicodélicos, y cada género se distingue por su paleta, su forma de moverse y cómo
 responde al ritmo. Se generan con código (`herramientas/presets/gen_<género>.py` sobre
 `herramientas/milk.py`) y se validan con `herramientas/validar.py`. Ver
 [`herramientas/GUIA_PRESETS.md`](herramientas/GUIA_PRESETS.md).
 
-![Los 96 presets](docs/presets_projectK.png)
+Un preset de cada género:
+
+![Un preset por género](docs/generos_projectK.png)
 
 ## Documentación
 

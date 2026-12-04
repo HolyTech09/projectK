@@ -1,0 +1,140 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=0
+PSVERSION_COMP=2
+[preset00]
+fRating=3.000000
+fGammaAdj=1.000000
+fDecay=0.500000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=1
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=1
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.600000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.750000
+fModWaveAlphaEnd=0.950000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=1.000000
+wave_g=1.000000
+wave_b=1.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=12.000000
+nMotionVectorsY=9.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.900000
+mv_r=1.000000
+mv_g=1.000000
+mv_b=1.000000
+mv_a=0.000000
+b1n=0.000000
+b2n=0.000000
+b3n=0.000000
+b1x=1.000000
+b2x=1.000000
+b3x=1.000000
+b1ed=0.250000
+wavecode_0_enabled=0
+wavecode_1_enabled=0
+wavecode_2_enabled=0
+wavecode_3_enabled=0
+shapecode_0_enabled=0
+shapecode_1_enabled=0
+shapecode_2_enabled=0
+shapecode_3_enabled=0
+per_frame_1=dt = 60/max(fps, 15);
+per_frame_2=eb = max(bass - max(1.1, bass_att*0.9), 0);
+per_frame_3=em = max(mid - max(1.0, mid_att*0.9), 0);
+per_frame_4=et = max(treb - max(1.0, treb_att*0.9), 0);
+per_frame_5=vb = max(vb*pow(0.8, dt), min(eb*2.2, 1.2));
+per_frame_6=vm = max(vm*pow(0.86, dt), min(em*2.2, 1.2));
+per_frame_7=vt = max(vt*pow(0.72, dt), min(et*2.2, 1.2));
+per_frame_8=golpe = above(bass, max(1.2, bass_att*1.2))*above(time, tg + 0.12);
+per_frame_9=tg = if(golpe, time, tg);
+per_frame_10=cuenta = cuenta + golpe;
+per_frame_11=cuenta = cuenta - int(cuenta/240)*240;
+per_frame_12=vg = if(golpe, 1, vg*pow(0.8, dt));
+per_frame_13=corte = if(golpe, 1, corte*pow(0.62, dt));
+per_frame_14=s1 = if(golpe, rand(1000)/1000, s1);
+per_frame_15=s2 = if(golpe, rand(1000)/1000, s2);
+per_frame_16=s3 = if(golpe, rand(1000)/1000, s3);
+per_frame_17=chis = above(treb, max(1.15, treb_att*1.2))*above(time, tc + 0.09);
+per_frame_18=tc = if(chis, time, tc);
+per_frame_19=s4 = if(chis, rand(1000)/1000, s4);
+per_frame_20=q1 = vb; q2 = vm; q3 = vt;
+per_frame_21=q6 = cuenta; q7 = vg; q22 = corte;
+per_frame_22=q10 = s1; q11 = s2; q12 = s3; q13 = s4;
+per_frame_23=q8 = min(1/max(aspecty, 0.1), 1);
+per_frame_24=q9 = min(1/max(aspectx, 0.1), 1);
+per_frame_25=q19 = q8*q9;
+per_frame_26=q18 = min(max(0.5625/max(q19, 0.05), 0.8), 2.0);
+per_frame_27=fr = fr + golpe*(0.5 + 2.5*q10);
+per_frame_28=fg = fg + golpe*(0.5 + 2.5*q11);
+per_frame_29=fb = fb + golpe*(0.5 + 2.5*q12);
+per_frame_30=fr = fr - int(fr/62.832)*62.832; fg = fg - int(fg/62.832)*62.832; fb = fb - int(fb/62.832)*62.832;
+per_frame_31=q14 = fr; q15 = fg; q16 = fb;
+per_frame_32=gi = gi + (0.03 + 0.25*q2)/max(fps, 15);
+per_frame_33=gi = gi - int(gi/62.832)*62.832;
+per_frame_34=q4 = gi;
+per_frame_35=q5 = 30 + 8*q1;
+per_frame_36=ond = ond + (0.5 + 2*q1)/max(fps, 15);
+per_frame_37=ond = ond - int(ond/62.832)*62.832;
+per_frame_38=q17 = ond;
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float asp = texsize.x/texsize.y;
+comp_4=`    float2 p = (uv - 0.5)*float2(asp, 1.0);
+comp_5=`    float fq = q5*clamp(texsize.y/600.0, 0.5, 1.0);
+comp_6=`    float w = 0.06*sin(length(p)*9.0 - q17);
+comp_7=`    float2 dr = float2(cos(q4), sin(q4));
+comp_8=`    float2 dg = float2(cos(q4*1.3 + 2.094), sin(q4*1.3 + 2.094));
+comp_9=`    float2 db = float2(cos(-q4*0.8 + 4.189), sin(-q4*0.8 + 4.189));
+comp_10=`    float lr = pow(abs(sin((dot(p, dr) + w)*fq + q14)), 10.0);
+comp_11=`    float lg = pow(abs(sin((dot(p, dg) - w)*fq + q15)), 10.0);
+comp_12=`    float lb = pow(abs(sin((dot(p, db) + w*1.5)*fq + q16)), 10.0);
+comp_13=`    float3 c = float3(lr, lg, lb)*(0.45 + 0.6*q1);
+comp_14=`    float blanco = lr*lg*lb;
+comp_15=`    c += float3(1.0, 1.0, 1.0)*blanco*(0.2 + 0.6*q3);
+comp_16=`    c *= 0.6 + 0.4*sin(length(p)*3.0 - q17*0.5);
+comp_17=`    c += tex2D(sampler_main, uv).xyz*0.3;
+comp_18=`    c *= 1.000 + 0.000*min(q1, 1.0);
+comp_19=`    ret = 1.0 - exp(-c*1.3);
+comp_20=`}

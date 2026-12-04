@@ -30,7 +30,7 @@ features come second.
 | `test/simulador.cpp` | Loads the DLL and drives it like AIMP does, without AIMP. Main test harness. |
 | `test/probador.cpp` | Renders single presets offscreen and outputs metrics. Used by `herramientas/validar.py`. |
 | `patches/projectm_projectK.patch` | Our changes to projectM v4.1.8 (LGPL 2.1). |
-| `presets_projectK/<Genre>/` | 96 original presets. **Generated** — see below. |
+| `presets_projectK/<Genre>/` | 1016 original presets, 8 per genre, 127 genres. **Generated** — see below. |
 | `herramientas/` | Python preset generator (`milk.py`, `presets/gen_*.py`), validator, contact sheet. |
 | `investigacion/eN_*/` | Experiment scripts and data behind each article in `docs/articulos/`. |
 | `deps/`, `build/` | Not in git. Created by `obtener_dependencias.ps1` / `compilar.bat`. |
@@ -79,6 +79,15 @@ Installing (`instalar.ps1` / `Instalar.bat`) **closes and reopens the user's AIM
 
 After touching `src/motor.cpp`, `src/ajustes.cpp` or the patch, rebuild and run the simulator with
 the fault-injection variables and `prueba_culpa.py` before claiming it works.
+
+## AIMP versions
+
+Developed and tested on AIMP v5.40.2727 (08.09.2026). The tested-versions table lives in
+README.md and README.en.md; update both when you verify a new AIMP version. To verify: install,
+let AIMP start the visualization, then check `bitacora.txt` for the `Versión de AIMP:` line,
+"Presets cargados" and no `CRASH`/`CONGELADO` lines. Only use the AIMP SDK visualization interface
+and core services that exist in the SDK version under `deps/aimp_sdk`; query optional services
+with `QueryInterface` and handle their absence.
 
 ## projectM patch
 

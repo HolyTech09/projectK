@@ -1,0 +1,144 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=0
+PSVERSION_COMP=2
+[preset00]
+fRating=3.000000
+fGammaAdj=1.000000
+fDecay=0.500000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=1
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=1
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.600000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.750000
+fModWaveAlphaEnd=0.950000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=1.000000
+wave_g=1.000000
+wave_b=1.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=12.000000
+nMotionVectorsY=9.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.900000
+mv_r=1.000000
+mv_g=1.000000
+mv_b=1.000000
+mv_a=0.000000
+b1n=0.000000
+b2n=0.000000
+b3n=0.000000
+b1x=1.000000
+b2x=1.000000
+b3x=1.000000
+b1ed=0.250000
+wavecode_0_enabled=0
+wavecode_1_enabled=0
+wavecode_2_enabled=0
+wavecode_3_enabled=0
+shapecode_0_enabled=0
+shapecode_1_enabled=0
+shapecode_2_enabled=0
+shapecode_3_enabled=0
+per_frame_1=dt = 60/max(fps, 15);
+per_frame_2=eb = max(bass - max(1.05, bass_att*0.9), 0);
+per_frame_3=em = max(mid - max(1.0, mid_att*0.9), 0);
+per_frame_4=et = max(treb - max(1.0, treb_att*0.9), 0);
+per_frame_5=vb = max(vb*pow(0.86, dt), min(eb*2.2, 1.2));
+per_frame_6=vm = max(vm*pow(0.88, dt), min(em*2.2, 1.2));
+per_frame_7=vt = max(vt*pow(0.78, dt), min(et*2.2, 1.2));
+per_frame_8=golpe = above(bass, max(1.15, bass_att*1.2))*above(time, tg + 0.2);
+per_frame_9=tg = if(golpe, time, tg);
+per_frame_10=dg = if(golpe, max(min(time - tgp, 1.0), 0.25), dg);
+per_frame_11=tgp = if(golpe, time, tgp);
+per_frame_12=cuenta = cuenta + golpe;
+per_frame_13=cuenta = cuenta - int(cuenta/240)*240;
+per_frame_14=vg = if(golpe, 1, vg*pow(0.86, dt));
+per_frame_15=ener = (bass_att + mid_att + treb_att)/3;
+per_frame_16=lent = lent + (ener - lent)*min(0.006*dt, 1);
+per_frame_17=cres = min(max(cres + if(above(ener, 0.95), 0.0016, -0.0024)*dt, 0), 1);
+per_frame_18=q1 = vb; q2 = vm; q3 = vt;
+per_frame_19=q6 = cuenta; q7 = vg;
+per_frame_20=q10 = cres;
+per_frame_21=q11 = min(max((time - tg)/max(dg, 0.25), 0), 1);
+per_frame_22=q12 = time*0.02 + cres*0.3;
+per_frame_23=q12 = q12 - int(q12);
+per_frame_24=fase = fase + (0.01 + 0.03*q1 + 0.015*q2 + 0.01*cres)*dt;
+per_frame_25=fase = fase - int(fase/62.832)*62.832;
+per_frame_26=q5 = fase;
+per_frame_27=q8 = min(1/max(aspecty, 0.1), 1);
+per_frame_28=q9 = min(1/max(aspectx, 0.1), 1);
+per_frame_29=q19 = q8*q9;
+per_frame_30=q18 = min(max(0.5625/max(q19, 0.05), 0.8), 2.0);
+per_frame_31=g1 = g1 + (0.03 + 0.15*q2)/max(fps, 15);
+per_frame_32=g1 = g1 - int(g1/62.832)*62.832;
+per_frame_33=q4 = g1;
+per_frame_34=q13 = 42 + 10*q1 - 6*q10;
+per_frame_35=dsl = dsl + (0.5 + 2*q1)/max(fps, 15);
+per_frame_36=dsl = dsl - int(dsl/62.832)*62.832;
+per_frame_37=q14 = dsl;
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float3 celeste = float3(0.3, 0.72, 1.0);
+comp_4=`    float3 violeta = float3(0.55, 0.22, 1.0);
+comp_5=`    float3 rosa = float3(1.0, 0.35, 0.78);
+comp_6=`    float2 p = (uv - 0.5)/aspect.yx;
+comp_7=`    float a1 = q4*0.4 + 0.3;
+comp_8=`    float a2 = -q4*0.33 - 0.2;
+comp_9=`    float l1 = dot(p, float2(cos(a1), sin(a1)));
+comp_10=`    float l2 = dot(p, float2(cos(a2), sin(a2)));
+comp_11=`    float r1 = pow(abs(sin(l1*q13 + q14)), 8.0);
+comp_12=`    float r2 = pow(abs(sin(l2*q13*1.04 - q14*0.7)), 8.0);
+comp_13=`    float mo = r1*r2;
+comp_14=`    float env = saturate(1.2 - length(p)*0.9);
+comp_15=`    float t = frac(l1*0.6 + l2*0.4 + q12);
+comp_16=`    float3 col = lerp(lerp(celeste, violeta, saturate(sin(t*6.2832)*0.5 + 0.5)), rosa, saturate(sin(t*12.566)));
+comp_17=`    float3 c = celeste*r1*0.22 + violeta*r2*0.25 + col*mo*(1.0 + 1.2*q1);
+comp_18=`    float2 n = uv*texsize.xy*texsize_noise_lq.zw*0.5 + rand_frame.xy;
+comp_19=`    float ch = step(0.985, tex2D(sampler_noise_lq, n).x)*mo;
+comp_20=`    c += float3(0.9, 0.9, 1.0)*ch*q3*1.5;
+comp_21=`    c *= env;
+comp_22=`    c += tex2D(sampler_main, uv).xyz*0.25;
+comp_23=`    c *= 0.900 + 0.200*min(q1, 1.0);
+comp_24=`    ret = 1.0 - exp(-c*1.4);
+comp_25=`}

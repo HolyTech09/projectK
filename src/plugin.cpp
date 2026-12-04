@@ -120,6 +120,7 @@ public:
         HRESULT hr = g_core->RegisterExtension(IID_IAIMPServiceVisualizations, v);
         v->Release();   // AIMP guarda su propia referencia
         bitacora("Plugin cargado por AIMP (registro 0x%08lX)", (unsigned long)hr);
+        anotar_version_aimp();
         return hr;
     }
     HRESULT WINAPI Finalize() override {
@@ -130,6 +131,25 @@ public:
     void WINAPI SystemNotification(int, IUnknown*) override {}
 
 private:
+    // Deja en la bitácora con qué versión de AIMP se cargó: si una versión nueva de AIMP rompe
+    // algo, se ve de inmediato desde cuál empezó.
+    static void anotar_version_aimp() {
+        IAIMPServiceVersionInfo* vi = nullptr;
+        if (!g_core || FAILED(g_core->QueryInterface(IID_IAIMPServiceVersionInfo, (void**)&vi)) || !vi) {
+            bitacora("Versión de AIMP: desconocida (sin IAIMPServiceVersionInfo)");
+            return;
+        }
+        std::string texto;
+        IAIMPString* s = nullptr;
+        if (SUCCEEDED(vi->FormatInfo(&s)) && s) {
+            texto = a_utf8(std::wstring(s->GetData(), s->GetLength()));
+            s->Release();
+        }
+        bitacora("Versión de AIMP: %s (id %d, compilación %d)", texto.empty() ? "?" : texto.c_str(),
+                 vi->GetVersionID(), vi->GetBuildNumber());
+        vi->Release();
+    }
+
     LONG ref_ = 1;
 };
 

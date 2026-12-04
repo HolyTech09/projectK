@@ -18,6 +18,18 @@ An AIMP visualization based on projectM (the MilkDrop presets) that **never cras
   the frequency bands use both channels, `beat_sensitivity` actually works, presets get the real
   fps, and audio delay can be compensated (`audio_delay_ms`).
 
+## Tested AIMP versions
+
+| AIMP version | Result |
+|---|---|
+| v5.40.2727 (08.09.2026) | Developed and tested on this version: works |
+| v5.40.2731 (12.11.2026) | Not tested yet |
+
+The plugin only uses the stable AIMP SDK visualization interface
+(`IAIMPExtensionEmbeddedVisualization`), so it should keep working on newer versions. On startup
+it writes the AIMP version it was loaded by to `bitacora.txt` (`Versión de AIMP: ...`). After
+updating AIMP, check that the log says "Presets cargados" with no errors.
+
 ## Controls (mouse over the visualization)
 
 | Action | Result |
@@ -65,14 +77,19 @@ plus:
 
 ## Original presets
 
-`presets_projectK/` includes 96 original presets: 8 for each of 12 genres (Salsa, Cumbia,
-Reggaetón, Regional Mexicano, Rock, Metal, Electrónica, Hip-Hop, Pop, Jazz, Clásica and Ambient).
+`presets_projectK/` includes 1016 original presets: 8 for each of 127 genres. They range from
+Latin and Mexican music (Salsa, Cumbia, Bachata, Banda, Norteño, Corridos Tumbados, Son Jarocho,
+Tango...) to electronic (House, Techno, Trance, Drum and Bass, Dubstep, Synthwave...), rock and
+metal, urban (Trap, Reggaetón, Funk, Afrobeats, Reggae...), jazz, world music (K-Pop, Bollywood,
+Fado, Celtic...) and classical (Baroque, Opera, Minimalism...).
 They are abstract and psychedelic; each genre has its own palette, motion and response to the
 rhythm. They are generated with code (`herramientas/presets/gen_<genre>.py` on top of
 `herramientas/milk.py`) and validated with `herramientas/validar.py`. See
 [`herramientas/PRESET_GUIDE.md`](herramientas/PRESET_GUIDE.md).
 
-![The 96 presets](docs/presets_projectK.png)
+One preset from each genre:
+
+![One preset per genre](docs/generos_projectK.png)
 
 ## Documentation
 

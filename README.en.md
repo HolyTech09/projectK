@@ -70,16 +70,24 @@ Reggaetón, Regional Mexicano, Rock, Metal, Electrónica, Hip-Hop, Pop, Jazz, Cl
 They are abstract and psychedelic; each genre has its own palette, motion and response to the
 rhythm. They are generated with code (`herramientas/presets/gen_<genre>.py` on top of
 `herramientas/milk.py`) and validated with `herramientas/validar.py`. See
-[`herramientas/GUIA_PRESETS.md`](herramientas/GUIA_PRESETS.md) (in Spanish).
+[`herramientas/PRESET_GUIDE.md`](herramientas/PRESET_GUIDE.md).
 
 ![The 96 presets](docs/presets_projectK.png)
 
 ## Documentation
 
-Six scientific-style articles (in Spanish), with their experiments, are in
-[`docs/articulos`](docs/articulos/README.md). They cover the fault-tolerant architecture,
+Six scientific-style articles, with their experiments, are in
+[`docs/articulos/en`](docs/articulos/en/README.md) (Spanish originals in
+[`docs/articulos`](docs/articulos/README.md)). They cover the fault-tolerant architecture,
 audio-visual sync, the changes to projectM, the preset test bench, the genre presets, and related
 work with lessons learned.
+
+## For AI agents (Claude, Codex, etc.)
+
+If you are a coding agent, read [`AGENTS.md`](AGENTS.md) first (`CLAUDE.md` imports it). It
+covers the main rule (never crash or hang AIMP), the repo layout, how to build and test without
+AIMP, the invariants not to break, how to regenerate the projectM patch, and how the presets are
+generated.
 
 ## Build and install
 

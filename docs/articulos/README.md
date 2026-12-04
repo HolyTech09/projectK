@@ -1,5 +1,7 @@
 # Documentación técnica de projectK
 
+**Español** | [English](en/README.md)
+
 Serie de artículos de estilo científico. Cada uno incluye sus experimentos: los scripts y resultados
 están en `investigacion/eN_*`, y las figuras en `figuras/`. Todos los números vienen de
 corridas reales del plugin (con el simulador de AIMP) o del banco de pruebas de presets.

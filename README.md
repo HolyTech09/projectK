@@ -73,9 +73,17 @@ responde al ritmo. Se generan con código (`herramientas/presets/gen_<género>.p
 
 ## Documentación
 
-Hay seis artículos de estilo científico, con sus experimentos, en [`docs/articulos`](docs/articulos/README.md).
-Tratan la arquitectura tolerante a fallas, la sincronía audio-imagen, los cambios a projectM, el
-banco de pruebas de presets, los presets por género, y el trabajo relacionado con sus lecciones.
+Hay seis artículos de estilo científico, con sus experimentos, en [`docs/articulos`](docs/articulos/README.md)
+([en inglés](docs/articulos/en/README.md)). Tratan la arquitectura tolerante a fallas, la sincronía
+audio-imagen, los cambios a projectM, el banco de pruebas de presets, los presets por género, y el
+trabajo relacionado con sus lecciones.
+
+## Para agentes de IA (Claude, Codex, etc.)
+
+Si eres un agente de programación, lee primero [`AGENTS.md`](AGENTS.md) (`CLAUDE.md` lo importa).
+Explica la regla principal (nunca tumbar ni colgar AIMP), la estructura del repo, cómo compilar y
+probar sin AIMP, las invariantes que no hay que romper, cómo regenerar el parche de projectM y cómo
+se generan los presets.
 
 ## Compilar e instalar
 

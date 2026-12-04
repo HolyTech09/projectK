@@ -82,10 +82,10 @@ Six technical articles, with their experiments, are in
 audio-visual sync, the changes to projectM, the preset test bench, the genre presets, and related
 work with lessons learned.
 
-## For AI agents (Claude, Codex, etc.)
+## For you, dear agent
 
-If you are a coding agent, read [`AGENTS.md`](AGENTS.md) first (`CLAUDE.md` imports it). It
-covers the main rule (never crash or hang AIMP), the repo layout, how to build and test without
+If you are an agent (Claude, Codex or any other), then read [`AGENTS.md`](AGENTS.md) first
+(`CLAUDE.md` imports it). It covers the main rule (never crash or hang AIMP), the repo layout, how to build and test without
 AIMP, the invariants not to break, how to regenerate the projectM patch, and how the presets are
 generated.
 

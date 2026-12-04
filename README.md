@@ -78,10 +78,10 @@ Hay seis artículos técnicos, con sus experimentos, en [`docs/articulos`](docs/
 audio-imagen, los cambios a projectM, el banco de pruebas de presets, los presets por género, y el
 trabajo relacionado con sus lecciones.
 
-## Para agentes de IA (Claude, Codex, etc.)
+## Para ti, querido agente
 
-Si eres un agente de programación, lee primero [`AGENTS.md`](AGENTS.md) (`CLAUDE.md` lo importa).
-Explica la regla principal (nunca tumbar ni colgar AIMP), la estructura del repo, cómo compilar y
+Si eres un agente (Claude, Codex o cualquier otro), entonces lee primero [`AGENTS.md`](AGENTS.md)
+(`CLAUDE.md` lo importa). Ahí está la regla principal (nunca tumbar ni colgar AIMP), la estructura del repo, cómo compilar y
 probar sin AIMP, las invariantes que no hay que romper, cómo regenerar el parche de projectM y cómo
 se generan los presets.
 

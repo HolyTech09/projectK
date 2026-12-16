@@ -39,6 +39,8 @@ add_library(aimp_projectK SHARED
     src/motor.cpp
     src/ajustes.cpp
     src/medicion.cpp
+    src/letras.cpp
+    src/letras_red.cpp
     src/plugin.def
 )
 target_include_directories(aimp_projectK PRIVATE deps/aimp_sdk/Sources/Cpp src)
@@ -46,7 +48,7 @@ target_compile_definitions(aimp_projectK PRIVATE UNICODE _UNICODE NOMINMAX WIN32
 target_compile_options(aimp_projectK PRIVATE /utf-8 /W3)
 target_link_libraries(aimp_projectK PRIVATE
     libprojectM::playlist libprojectM::projectM
-    GLEW::glew_s OpenGL::GL gdi32 user32 shell32 dbghelp)
+    GLEW::glew_s OpenGL::GL gdi32 user32 shell32 dbghelp winhttp)
 
 # Simulador de AIMP para pruebas (test/simulador.cpp).
 add_executable(simulador test/simulador.cpp)
@@ -60,3 +62,20 @@ add_executable(probador test/probador.cpp)
 target_compile_definitions(probador PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN _CRT_SECURE_NO_WARNINGS)
 target_compile_options(probador PRIVATE /utf-8)
 target_link_libraries(probador PRIVATE libprojectM::projectM GLEW::glew_s OpenGL::GL gdi32 user32)
+
+# projectK Fondo (src/fondo.cpp): fondo de pantalla vivo, programa aparte de AIMP.
+add_executable(projectK_Fondo WIN32 src/fondo.cpp src/ajustes.cpp src/fondo.manifest)
+set_target_properties(projectK_Fondo PROPERTIES OUTPUT_NAME "projectK Fondo")
+target_include_directories(projectK_Fondo PRIVATE src)
+target_compile_definitions(projectK_Fondo PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN)
+target_compile_options(projectK_Fondo PRIVATE /utf-8 /W3)
+target_link_libraries(projectK_Fondo PRIVATE
+    libprojectM::playlist libprojectM::projectM
+    GLEW::glew_s OpenGL::GL gdi32 user32 shell32 ole32 winmm advapi32)
+
+# Prueba de la búsqueda de letras (LRCLIB + caché) sin AIMP.
+add_executable(prueba_letras test/prueba_letras.cpp src/letras_red.cpp src/ajustes.cpp)
+target_include_directories(prueba_letras PRIVATE src)
+target_compile_definitions(prueba_letras PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN)
+target_compile_options(prueba_letras PRIVATE /utf-8 /W3)
+target_link_libraries(prueba_letras PRIVATE winhttp)

@@ -7,6 +7,7 @@
 #include "apiVisuals.h"
 #include "motor.h"
 #include "ajustes.h"
+#include "letras.h"
 
 static IAIMPCore* g_core = nullptr;
 
@@ -121,10 +122,12 @@ public:
         v->Release();   // AIMP guarda su propia referencia
         bitacora("Plugin cargado por AIMP (registro 0x%08lX)", (unsigned long)hr);
         anotar_version_aimp();
+        letras::iniciar(g_core, carpeta_perfil_aimp() + L"aimp_projectK\\");   // ventanita de letras (no afecta al visual)
         return hr;
     }
     HRESULT WINAPI Finalize() override {
         bitacora("Plugin descargado por AIMP");
+        letras::finalizar();
         if (g_core) { g_core->Release(); g_core = nullptr; }
         return S_OK;
     }

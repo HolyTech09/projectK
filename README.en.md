@@ -3,6 +3,8 @@
 [Español](README.md) | **English**
 
 An AIMP visualization based on projectM (the MilkDrop presets) that **never crashes or hangs AIMP**.
+It also brings [synced lyrics](#synced-lyrics-in-aimps-lyrics-box) for AIMP's lyrics box and a
+[live wallpaper](#live-wallpaper-projectk-fondo) with the same effects.
 
 ## What's different from the original projectM plugin
 
@@ -38,6 +40,54 @@ updating AIMP, check that the log says "Presets cargados" with no errors.
 | Shift + click | Previous preset |
 | Ctrl + click | Discard the current preset forever |
 | Middle click | Show the preset name |
+
+## Synced lyrics (in AIMP's lyrics box)
+
+projectK feeds lyrics to **AIMP's own lyrics box** (the "LYRICS BOX" window). It's the AIMP
+window you can drag, dock and hide just like the equalizer. Lyrics come free from
+[LRCLIB](https://lrclib.net) and scroll in time with the song.
+
+To turn them on, once:
+
+1. In AIMP: **Options → Additional info → Lyrics**, tick **Search on the Internet**.
+2. Open your skin's lyrics box and play a song with vocals.
+
+How it searches:
+
+- First by artist and title. If the MP3 tags are wrong or empty, it takes them from the file name
+  ("05 - Marc Anthony - Vivir Mi Vida.mp3").
+- The song's **length** picks between results, so it finds the lyrics even when tags don't match
+  exactly.
+- LRCLIB often has the same song uploaded several times by different people, with slightly
+  different timings. projectK picks the version that most copies agree on.
+- During the intro and instrumental parts it shows "♪ ♪ ♪", so the box always highlights something.
+- Found lyrics are cached in `%APPDATA%\AIMP\aimp_projectK\letras\`. The second time they show up
+  instantly and offline. Songs with no lyrics are searched again after 7 days.
+- With no lyrics or no internet, AIMP's box says so and AIMP tries its other sources.
+
+The search runs on an AIMP worker thread with short time limits. If something fails, you just get
+no lyrics: AIMP doesn't hang or close.
+
+## Live wallpaper (projectK Fondo)
+
+`projectK Fondo.exe` draws projectK's effects as your wallpaper, **behind the desktop icons** and
+on **every monitor**. It uses the same presets from `presets_projectK` and skips the ones on the
+plugin's blacklist.
+
+- It's a **separate program** from AIMP. If something fails in the wallpaper, AIMP never notices.
+- It reacts to **all sound on the PC**: AIMP, YouTube, Spotify or games.
+- **It pauses by itself** while a game or video is fullscreen, and comes back when you leave.
+- It starts with Windows. A round colorful icon shows up next to the clock. Right-click it for:
+  next effect, pause, start with Windows (on/off) and quit. Quitting brings back your normal
+  wallpaper. Double-click skips to the next effect.
+- It's installed by the same `Instalar.bat`. If you turn off "start with Windows", the installer
+  won't turn it back on.
+- Settings in `projectK Fondo.cfg`, next to the `.exe`: frames per second (30), internal resolution
+  (720), seconds per effect, beat sensitivity.
+- Log: `%APPDATA%\projectK\fondo_bitacora.txt`.
+- So far it has only been tested with one monitor.
+- Each frame is drawn once and copied to every monitor, cropped to its shape so it isn't stretched.
+  On one 1080p monitor it uses about 20% of one CPU core.
 
 ## Files
 
@@ -119,6 +169,8 @@ Options: `--bpm N` (kick and hi-hat at that tempo), `--tono` (steady tone), `--v
 `--fps N` (Draw rate), `--segundos S` (seconds), `--continuo` (contiguous captures instead of
 "real time"). With `PROJECTK_PRUEBA_CRASH=N` or `PROJECTK_PRUEBA_CONGELAR=N` a failure is
 triggered at frame N.
+
+Lyrics test without AIMP: `build\prueba_letras.exe "<artist>" "<title>" <seconds> ["<file>"] [cache_folder]`.
 
 Preset testing without AIMP: `python herramientas/validar.py <folder_or_preset>` (uses
 `build\probador.exe`) gives each preset's metrics and a thumbnail sheet.

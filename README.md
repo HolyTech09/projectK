@@ -3,6 +3,8 @@
 **Español** | [English](README.en.md)
 
 Visualización para AIMP basada en projectM (los presets de MilkDrop) que **no tumba ni cuelga AIMP**.
+También trae [letras sincronizadas](#letras-sincronizadas-en-la-caja-de-letras-de-aimp) para la caja de
+letras de AIMP y un [fondo de pantalla vivo](#fondo-de-pantalla-vivo-projectk-fondo) con los mismos efectos.
 
 ## Qué hace distinto al plugin projectM original
 
@@ -38,6 +40,54 @@ Después de actualizar AIMP, revisa que la bitácora diga "Presets cargados" sin
 | Shift + clic | Preset anterior |
 | Ctrl + clic | Descartar el preset actual para siempre |
 | Clic central | Mostrar el nombre del preset |
+
+## Letras sincronizadas (en la caja de letras de AIMP)
+
+projectK le da letras a la **caja de letras de AIMP** (la ventana "LYRICS BOX"). Es la ventanita
+de AIMP que se arrastra, se pega y se esconde igual que el ecualizador. Las letras salen gratis
+de [LRCLIB](https://lrclib.net) y avanzan al tiempo de la canción.
+
+Para activarlas, una sola vez:
+
+1. En AIMP: **Opciones → Información adicional → Letras**, palomita en **Buscar en Internet**.
+2. Abre la caja de letras de tu skin y pon una canción con voz.
+
+Cómo busca:
+
+- Primero por artista y título. Si las etiquetas del MP3 están mal o vacías, los saca del nombre
+  del archivo ("05 - Marc Anthony - Vivir Mi Vida.mp3").
+- La **duración** de la canción decide entre los resultados. Así encuentra la letra aunque las
+  etiquetas no coincidan del todo.
+- En LRCLIB la misma canción suele estar subida varias veces por distintas personas, con tiempos
+  un poco distintos. projectK elige la versión con la que coinciden más copias.
+- En la intro y en las partes sin voz se ve "♪ ♪ ♪", para que la caja siempre marque algo.
+- Lo que encuentra se guarda en `%APPDATA%\AIMP\aimp_projectK\letras\`. La segunda vez sale al
+  instante y sin internet. Si una canción no tiene letra, se vuelve a buscar a los 7 días.
+- Si no hay letra, o no hay internet, la caja de AIMP lo dice y AIMP prueba con sus otras fuentes.
+
+La búsqueda corre en un hilo de trabajo de AIMP, con tiempos límite cortos. Si algo falla, solo
+no sale la letra: AIMP no se cuelga ni se cierra.
+
+## Fondo de pantalla vivo (projectK Fondo)
+
+`projectK Fondo.exe` dibuja los efectos de projectK como fondo de pantalla, **detrás de los
+íconos del escritorio** y en **todos los monitores**. Usa los mismos presets de `presets_projectK`
+y se salta los que estén en la lista negra del plugin.
+
+- Es un **programa aparte** de AIMP. Si algo falla en el fondo, AIMP ni se entera.
+- Se mueve con **todo el sonido de la PC**: AIMP, YouTube, Spotify o juegos.
+- **Se pausa solo** cuando hay un juego o un video en pantalla completa, y regresa al salir.
+- Arranca con Windows. Junto al reloj sale un ícono redondo de colores. Con clic derecho tiene:
+  siguiente efecto, pausar, arrancar con Windows (sí/no) y salir. Al salir regresa tu fondo normal.
+  Con doble clic pasa al siguiente efecto.
+- Se instala con el mismo `Instalar.bat`. Si apagas "Arrancar con Windows", el instalador ya no lo
+  vuelve a prender.
+- Ajustes en `projectK Fondo.cfg`, junto al `.exe`: cuadros por segundo (30), resolución interna
+  (720), segundos por efecto, sensibilidad al ritmo.
+- Bitácora: `%APPDATA%\projectK\fondo_bitacora.txt`.
+- Hasta ahora se probó con un solo monitor.
+- Un cuadro se dibuja una sola vez y se copia a cada monitor, recortado a su forma para que no se
+  deforme. Con un monitor de 1080p usa alrededor del 20 % de un núcleo del CPU.
 
 ## Archivos
 
@@ -113,6 +163,8 @@ Pruebas sin abrir AIMP: `build\simulador.exe <dll> <carpeta_perfil> <carpeta_sal
 Opciones: `--bpm N` (bombo y hi-hat a ese tempo), `--tono` (tono fijo), `--volumen V`,
 `--fps N` (ritmo de Draw), `--segundos S`, `--continuo` (capturas contiguas en vez de "tiempo real").
 Con `PROJECTK_PRUEBA_CRASH=N` o `PROJECTK_PRUEBA_CONGELAR=N` se provoca una falla en el cuadro N.
+
+Prueba de letras sin AIMP: `build\prueba_letras.exe "<artista>" "<título>" <segundos> ["<archivo>"] [carpeta_caché]`.
 
 ## Créditos y licencia
 

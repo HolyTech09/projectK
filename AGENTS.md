@@ -6,7 +6,9 @@ This file is for AI agents working in this repository. Humans should start with
 ## What this is
 
 projectK is an AIMP visualization plugin (a Windows DLL, C++17, x64) that embeds a statically
-linked, patched libprojectM 4.1.8 to play MilkDrop presets. **Rule number one: the plugin must
+linked, patched libprojectM 4.1.8 to play MilkDrop presets. The same DLL also registers an LRCLIB
+lyrics provider for AIMP's own lyrics box, and the repo builds a sibling program,
+`projectK Fondo.exe`, a live wallpaper that runs outside AIMP. **Rule number one: the plugin must
 never crash or hang AIMP.** Every change is judged against that rule first. Visual quality and
 features come second.
 
@@ -27,6 +29,10 @@ features come second.
 | `src/motor.cpp/.h` | Engine: `Motor` (AIMP thread side, watchdog) and `Render` (own thread, hidden WGL window, projectM, FBO). Most robustness logic lives here. |
 | `src/ajustes.cpp/.h` | `.cfg` settings, blacklist / suspects (`ListaNegra`), log (`bitacora`), UTF-8 helpers. |
 | `src/medicion.cpp/.h` | Audio/render statistics (`debug_audio`). |
+| `src/letras.cpp/.h` | Lyrics provider for AIMP's lyrics box (`IAIMPExtensionLyricsProvider`, registered in `Plugin::Initialize`). |
+| `src/letras_red.cpp/.h` | LRCLIB search (WinHTTP), tiny JSON parser, LRC parsing, local cache. No AIMP dependency. |
+| `src/fondo.cpp`, `src/fondo.manifest` | `projectK Fondo.exe`: live wallpaper (separate process). |
+| `test/prueba_letras.cpp` | Runs the LRCLIB search without AIMP and prints what AIMP would receive. |
 | `test/simulador.cpp` | Loads the DLL and drives it like AIMP does, without AIMP. Main test harness. |
 | `test/probador.cpp` | Renders single presets offscreen and outputs metrics. Used by `herramientas/validar.py`. |
 | `patches/projectm_projectK.patch` | Our changes to projectM v4.1.8 (LGPL 2.1). |
@@ -50,6 +56,9 @@ $env:PROJECTK_PRUEBA_CRASH = 50     # inject a crash at frame 50 (also PROJECTK_
 python investigacion\e1_robustez\prueba_culpa.py   # blame/blacklist regression test (expects all checks to pass)
 python herramientas\validar.py presets_projectK\Salsa  # preset metrics + thumbnails
 ```
+
+Lyrics without AIMP: `build\prueba_letras.exe "<artist>" "<title>" <seconds> ["<file>"] [cache]`
+(build it with `cmake --build build --target prueba_letras`).
 
 Installing (`instalar.ps1` / `Instalar.bat`) **closes and reopens the user's AIMP** and writes to
 `C:\Program Files\AIMP\Plugins`. Ask the user before running it. After installing, check
@@ -79,6 +88,42 @@ Installing (`instalar.ps1` / `Instalar.bat`) **closes and reopens the user's AIM
 
 After touching `src/motor.cpp`, `src/ajustes.cpp` or the patch, rebuild and run the simulator with
 the fault-injection variables and `prueba_culpa.py` before claiming it works.
+
+## Lyrics (`src/letras*.cpp`)
+
+- The user asked for lyrics "in a draggable AIMP window like the equalizer": that is AIMP's own
+  lyrics box. We don't draw any window; we only answer `IAIMPExtensionLyricsProvider::Get`.
+- AIMP calls `Get` on one of its worker threads, so blocking on the network there is allowed
+  (WinHTTP timeouts 5/5/8 s). If `Get` ever runs on AIMP's main thread (`g_hilo_aimp`), only the
+  cache is read and the search goes to a detached thread. Never do network I/O on AIMP's thread.
+- Everything is under `proteger()`; a failure returns `E_FAIL` ("no lyrics"). Threads we create
+  pin the DLL (`GetModuleHandleEx` + `FreeLibraryAndExitThread`).
+- AIMP only asks Internet providers when **Options → Additional info → Lyrics → Search on the
+  Internet** is ticked (`[ServiceLyrics] FindInInternet=1` in `AIMP.ini`, UTF-16).
+- Picking a result: search by artist+title first; among synced copies within ±3 s of the track
+  length, the one with the most near-identical copies wins (LRCLIB has many community uploads
+  with 1–2 s different timings). Then `/api/get`, then looser searches filtered by duration.
+  Bad tags fall back to the file name. Cache: `%APPDATA%\AIMP\aimp_projectK\letras\<hash>.txt`
+  (first line `#projectK <type> <date>`; "nohay" expires after 7 days).
+
+## Live wallpaper (`src/fondo.cpp`)
+
+- Separate process on purpose: a crash there can't touch AIMP. Single instance (mutex
+  `Local\projectK_Fondo`); `--salir` closes the running one (used by the installer).
+- Placement: send `0x052C` to `Progman`. On Windows 11 24H2+ the `WorkerW` is a child of `Progman`
+  and the window must be a **layered** child of `Progman`, ordered just below `SHELLDLL_DefView`
+  (needs the Windows 8+ `supportedOS` in `fondo.manifest`, or `CreateWindowEx` fails with error 0).
+  Older Windows: child of the top-level `WorkerW` behind the icons.
+- Don't present OpenGL straight into that layered window (unreliable; the first version showed
+  black). projectM renders in a hidden window of the render thread, the frame is composed per monitor (center-cropped canvas,
+  `max_resolution` high), read back and painted with `SetDIBitsToDevice`.
+- The desktop window's thread is input-attached to explorer: the main thread only pumps messages;
+  GL runs on its own thread; audio (WASAPI loopback of the default output) on another.
+- Pause: `SHQueryUserNotificationState` (D3D fullscreen / busy / presentation) or the foreground
+  window covering its whole monitor.
+- `PROJECTK_FONDO_CAPTURA=<path>` saves frames 150/300/450/600 as `<path>_N.bmp` (check output
+  without looking at the screen). Log: `%APPDATA%\projectK\fondo_bitacora.txt`.
+- Only tested with one monitor so far.
 
 ## AIMP versions
 

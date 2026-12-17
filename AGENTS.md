@@ -32,6 +32,7 @@ features come second.
 | `src/letras.cpp/.h` | Lyrics provider for AIMP's lyrics box (`IAIMPExtensionLyricsProvider`, registered in `Plugin::Initialize`). |
 | `src/letras_red.cpp/.h` | LRCLIB search (WinHTTP), tiny JSON parser, LRC parsing, local cache. No AIMP dependency. |
 | `src/fondo.cpp`, `src/fondo.manifest` | `projectK Fondo.exe`: live wallpaper (separate process). |
+| `docs/fondo_projectK.gif` | README demo of the live wallpaper behind AIMP (720x405, ~6 MB; keep it small). |
 | `test/prueba_letras.cpp` | Runs the LRCLIB search without AIMP and prints what AIMP would receive. |
 | `test/simulador.cpp` | Loads the DLL and drives it like AIMP does, without AIMP. Main test harness. |
 | `test/probador.cpp` | Renders single presets offscreen and outputs metrics. Used by `herramientas/validar.py`. |

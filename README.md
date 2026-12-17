@@ -2,9 +2,14 @@
 
 **Español** | [English](README.en.md)
 
-Visualización para AIMP basada en projectM (los presets de MilkDrop) que **no tumba ni cuelga AIMP**.
-También trae [letras sincronizadas](#letras-sincronizadas-en-la-caja-de-letras-de-aimp) para la caja de
-letras de AIMP y un [fondo de pantalla vivo](#fondo-de-pantalla-vivo-projectk-fondo) con los mismos efectos.
+projectK son tres cosas que se instalan juntas:
+
+1. **Visualización para AIMP** basada en projectM (los presets de MilkDrop) que **no tumba ni cuelga AIMP**.
+2. **[Letras sincronizadas](#letras-sincronizadas-en-la-caja-de-letras-de-aimp)** en la caja de letras de AIMP.
+3. **[Fondo de pantalla vivo](#fondo-de-pantalla-vivo-projectk-fondo)**: los mismos efectos detrás de
+   los íconos del escritorio, moviéndose con lo que suena en la PC.
+
+![El fondo de pantalla vivo detrás de AIMP, con la caja de letras siguiendo la canción](docs/fondo_projectK.gif)
 
 ## Qué hace distinto al plugin projectM original
 
@@ -119,6 +124,10 @@ y se salta los que estén en la lista negra del plugin.
   - `bitacora.txt`: historial de fallas.
   - `aimp_projectK.cfg`: si copias aquí el `.cfg`, tus ajustes tienen prioridad sobre los de fábrica
     y no se pierden al reinstalar.
+  - `letras\`: letras ya encontradas (una por canción). Bórrala para volver a buscarlas todas.
+- Fondo de pantalla: `Plugins\aimp_projectK\projectK Fondo.exe` y su `projectK Fondo.cfg`.
+  - Datos: `%APPDATA%\projectK\` (`fondo_bitacora.txt`; `fondo_sin_arranque` si apagaste
+    "Arrancar con Windows").
 
 ## Ajustes (`aimp_projectK.cfg`)
 

@@ -2,9 +2,14 @@
 
 [Español](README.md) | **English**
 
-An AIMP visualization based on projectM (the MilkDrop presets) that **never crashes or hangs AIMP**.
-It also brings [synced lyrics](#synced-lyrics-in-aimps-lyrics-box) for AIMP's lyrics box and a
-[live wallpaper](#live-wallpaper-projectk-fondo) with the same effects.
+projectK is three things that get installed together:
+
+1. **An AIMP visualization** based on projectM (the MilkDrop presets) that **never crashes or hangs AIMP**.
+2. **[Synced lyrics](#synced-lyrics-in-aimps-lyrics-box)** in AIMP's lyrics box.
+3. **[A live wallpaper](#live-wallpaper-projectk-fondo)**: the same effects behind your desktop icons,
+   moving with whatever plays on the PC.
+
+![The live wallpaper behind AIMP, with the lyrics box following the song](docs/fondo_projectK.gif)
 
 ## What's different from the original projectM plugin
 
@@ -121,6 +126,10 @@ plugin's blacklist.
   - `bitacora.txt`: failure log.
   - `aimp_projectK.cfg`: if you copy the `.cfg` here, your settings take priority over the defaults
     and survive reinstalls.
+  - `letras\`: lyrics already found (one file per song). Delete it to search them all again.
+- Live wallpaper: `Plugins\aimp_projectK\projectK Fondo.exe` and its `projectK Fondo.cfg`.
+  - Data: `%APPDATA%\projectK\` (`fondo_bitacora.txt`; `fondo_sin_arranque` if you turned off
+    "start with Windows").
 
 ## Settings (`aimp_projectK.cfg`)
 

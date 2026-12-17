@@ -100,9 +100,11 @@ the fault-injection variables and `prueba_culpa.py` before claiming it works.
   pin the DLL (`GetModuleHandleEx` + `FreeLibraryAndExitThread`).
 - AIMP only asks Internet providers when **Options → Additional info → Lyrics → Search on the
   Internet** is ticked (`[ServiceLyrics] FindInInternet=1` in `AIMP.ini`, UTF-16).
-- Picking a result: search by artist+title first; among synced copies within ±3 s of the track
-  length, the one with the most near-identical copies wins (LRCLIB has many community uploads
-  with 1–2 s different timings). Then `/api/get`, then looser searches filtered by duration.
+- Picking a result: search by artist+title first. Synced copies are grouped into "families" of
+  near-identical timings across the whole result list; the family whose median duration is
+  closest to the track wins (another recording of the same song, e.g. salsa vs. ballad, shares
+  the text but not the timings, and its copies are sometimes uploaded with the wrong length).
+  Within ±1 s of the best family, the copy (inside ±3 s of the track) with the most twins wins. Then `/api/get`, then looser searches filtered by duration.
   Bad tags fall back to the file name. Cache: `%APPDATA%\AIMP\aimp_projectK\letras\<hash>.txt`
   (first line `#projectK <type> <date>`; "nohay" expires after 7 days).
 

@@ -59,7 +59,9 @@ Cómo busca:
 - La **duración** de la canción decide entre los resultados. Así encuentra la letra aunque las
   etiquetas no coincidan del todo.
 - En LRCLIB la misma canción suele estar subida varias veces por distintas personas, con tiempos
-  un poco distintos. projectK elige la versión con la que coinciden más copias.
+  un poco distintos. projectK elige la versión con la que coinciden más copias. Si hay dos
+  grabaciones de la misma canción (por ejemplo la versión salsa y la balada), se queda con los
+  tiempos de la que dura lo mismo que tu archivo.
 - En la intro y en las partes sin voz se ve "♪ ♪ ♪", para que la caja siempre marque algo.
 - Lo que encuentra se guarda en `%APPDATA%\AIMP\aimp_projectK\letras\`. La segunda vez sale al
   instante y sin internet. Si una canción no tiene letra, se vuelve a buscar a los 7 días.

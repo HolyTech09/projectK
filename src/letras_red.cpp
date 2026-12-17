@@ -286,10 +286,11 @@ std::vector<double> huella(const std::string& lrc) {
     return h;
 }
 
-// Elige el mejor resultado: con tiempos antes que sin tiempos, y la duración más parecida.
+// Elige el mejor resultado: con tiempos antes que sin tiempos, y de la grabación correcta.
 // En LRCLIB la misma canción suele estar subida varias veces por distintas personas, con tiempos
-// que difieren uno o dos segundos. Si hay 3 o más con duración parecida, gana la que coincide con
-// la mayoría (la que tiene más copias gemelas): así una copia mal sincronizada no pasa.
+// que difieren uno o dos segundos, y a veces con la duración de otra versión (salsa vs. balada).
+// Se agrupan las copias casi idénticas y gana el grupo cuya duración típica cuadra con la canción;
+// dentro de él, la copia con más gemelas: así una copia mal sincronizada no pasa.
 const Valor* elegir(const Valor& lista, double duracion, double tolerancia) {
     std::vector<const Valor*> sincs;
     std::vector<std::vector<double>> huellas;
@@ -301,21 +302,49 @@ const Valor* elegir(const Valor& lista, double duracion, double tolerancia) {
         sincs.push_back(&v);
         huellas.push_back(std::move(h));
     }
-    if (sincs.size() >= 3) {
-        // Votación: cada copia cuenta cuántas otras son casi idénticas (en promedio menos de 0.35 s
-        // de diferencia por línea). Gana la que más "gemelas" tiene; empate: la de duración más parecida.
-        auto parecidas = [&](size_t i, size_t j) {
-            size_t n = std::min(huellas[i].size(), huellas[j].size());
+    if (sincs.size() >= 2) {
+        // Dos copias son "gemelas" si sus primeras líneas difieren en promedio menos de 0.35 s.
+        auto parecidas = [](const std::vector<double>& a, const std::vector<double>& b) {
+            size_t n = std::min(a.size(), b.size());
             double d = 0;
-            for (size_t k = 0; k < n; k++) d += std::fabs(huellas[i][k] - huellas[j][k]);
+            for (size_t k = 0; k < n; k++) d += std::fabs(a[k] - b[k]);
             return n > 0 && d / n < 0.35;
         };
+        // Familia de cada copia: todas sus gemelas en TODA la lista (no solo en la ventana de
+        // duración). La mediana de duración de la familia dice a qué grabación pertenecen esos
+        // tiempos: p. ej. la versión salsa (312 s) y la balada (305 s) de la misma canción tienen
+        // la misma letra con otros tiempos, y hay copias de la balada subidas con duración 310.
+        std::vector<std::vector<double>> todas;   // huellas de todas las copias sincronizadas
+        std::vector<double> durs;
+        for (const Valor& v : lista.lista) {
+            if (v.tipo != Valor::OBJETO || v.texto("syncedLyrics").empty()) continue;
+            std::vector<double> h = huella(v.texto("syncedLyrics"));
+            if (h.size() < 2) continue;
+            todas.push_back(std::move(h));
+            durs.push_back(v.numero("duration"));
+        }
+        std::vector<double> dif_familia(sincs.size(), 0);
+        std::vector<int> votos(sincs.size(), 0);
+        for (size_t i = 0; i < sincs.size(); i++) {
+            std::vector<double> fam;
+            for (size_t j = 0; j < todas.size(); j++)
+                if (parecidas(huellas[i], todas[j])) fam.push_back(durs[j]);
+            std::sort(fam.begin(), fam.end());
+            double mediana = fam.empty() ? sincs[i]->numero("duration")
+                : (fam.size() % 2 ? fam[fam.size() / 2] : (fam[fam.size() / 2 - 1] + fam[fam.size() / 2]) / 2);
+            dif_familia[i] = duracion > 0 ? std::fabs(mediana - duracion) : 0;
+            if (fam.size() <= 1) dif_familia[i] += 3;   // una copia sola, sin gemelas: poco confiable
+            for (size_t j = 0; j < sincs.size(); j++)
+                if (j != i && parecidas(huellas[i], huellas[j])) votos[i]++;
+        }
+        // Primero, la familia cuya duración típica se parece más a la canción; entre las que quedan
+        // a menos de 1 s de la mejor, la que tiene más gemelas; empate: duración propia más parecida.
+        double mejor_fam = *std::min_element(dif_familia.begin(), dif_familia.end());
         const Valor* mejor = nullptr;
         double mejor_puntos = 1e18;
         for (size_t i = 0; i < sincs.size(); i++) {
-            int votos = 0;
-            for (size_t j = 0; j < sincs.size(); j++) if (j != i && parecidas(i, j)) votos++;
-            double puntos = -100.0 * votos + (duracion > 0 ? std::fabs(sincs[i]->numero("duration") - duracion) : 0);
+            if (dif_familia[i] > mejor_fam + 1.0) continue;
+            double puntos = -100.0 * votos[i] + (duracion > 0 ? std::fabs(sincs[i]->numero("duration") - duracion) : 0);
             if (puntos < mejor_puntos) { mejor_puntos = puntos; mejor = sincs[i]; }
         }
         return mejor;

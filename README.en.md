@@ -59,7 +59,8 @@ How it searches:
 - The song's **length** picks between results, so it finds the lyrics even when tags don't match
   exactly.
 - LRCLIB often has the same song uploaded several times by different people, with slightly
-  different timings. projectK picks the version that most copies agree on.
+  different timings. projectK picks the version that most copies agree on. If the same song has two
+  recordings (say, a salsa version and a ballad), it keeps the timings of the one as long as your file.
 - During the intro and instrumental parts it shows "♪ ♪ ♪", so the box always highlights something.
 - Found lyrics are cached in `%APPDATA%\AIMP\aimp_projectK\letras\`. The second time they show up
   instantly and offline. Songs with no lyrics are searched again after 7 days.

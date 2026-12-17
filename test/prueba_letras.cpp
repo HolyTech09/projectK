@@ -35,13 +35,18 @@ static int lote(const wchar_t* entrada, const wchar_t* salida, const std::wstrin
         can.album = de_utf8(c[3]);
         can.duracion = atof(c[4].c_str());
         Letra l = buscar_letra(can, cache, true);
+        // LRCLIB limita a quien pide muy seguido (429): esperar y reintentar.
+        for (int r = 0; r < 3 && l.tipo == Letra::SIN_RED; r++) {
+            Sleep(10000 * (r + 1));
+            l = buscar_letra(can, cache, true);
+        }
         double primera = -1;
         for (const auto& p : l.lineas) if (!p.second.empty()) { primera = p.first; break; }
         out << c[0] << '\t' << c[1] << '\t' << c[2] << '\t' << c[4] << '\t' << tipos[l.tipo] << '\t'
             << (l.tipo == Letra::SINCRONIZADA ? std::to_string(primera) : "") << '\t' << diagnostico_letra() << '\n';
         out.flush();
         if (++n % 50 == 0) printf("%d\n", n);
-        Sleep(150);   // LRCLIB es gratis: no lo saturamos
+        Sleep(400);   // LRCLIB es gratis: no lo saturamos (con menos pausa contesta 429)
     }
     printf("listo: %d canciones\n", n);
     return 0;
@@ -61,6 +66,7 @@ int wmain(int argc, wchar_t** argv) {
     DWORD t0 = GetTickCount();
     Letra l = buscar_letra(c, cache);
     printf("tipo=%s de=%s lineas=%zu ms=%lu\n", tipos[l.tipo], a_utf8(l.de_donde).c_str(), l.lineas.size(), GetTickCount() - t0);
+    printf("diagnostico: %s\n", diagnostico_letra().c_str());
     for (size_t i = 0; i < l.lineas.size() && i < 6; i++)
         printf("  [%7.2f] %s\n", l.lineas[i].first, a_utf8(l.lineas[i].second).c_str());
     // Lo que recibe la caja de letras de AIMP (con los adornos).

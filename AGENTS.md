@@ -108,7 +108,13 @@ the fault-injection variables and `prueba_culpa.py` before claiming it works.
   closest to the track wins (another recording of the same song, e.g. salsa vs. ballad, shares
   the text but not the timings, and its copies are sometimes uploaded with the wrong length).
   Within ±1 s of the best family, the copy (inside ±3 s of the track) with the most twins wins. Then `/api/get`, then looser searches filtered by duration.
-  Bad tags fall back to the file name. Cache: `%APPDATA%\AIMP\aimp_projectK\letras\<hash>.txt`
+  Bad tags fall back to the file name. Titles/artists are cleaned first (`limpiar_titulo`,
+  `limpiar_artista`: junk brackets, "ft.", emojis, "A; A; A", "Unknown artist"). "Instrumental" /
+  "Karaoke" in the name returns INSTRUMENTAL without searching. No artist -> only a title-only search
+  accepted with consensus (same title, length within 2 s, >= 3 copies with the same timings);
+  the same consensus rescues a wrong tag artist in step 3. Any 429/5xx -> SIN_RED (no "nohay"
+  cached). Loose searches (step 3) only accept results whose artist and
+  title resemble ours, in either order (`artista_parecido`, `titulo_parecido`). Cache: `%APPDATA%\AIMP\aimp_projectK\letras\<hash>.txt`
   (first line `#projectK <type> <date>`; "nohay" expires after 7 days).
 
 ## Live wallpaper (`src/fondo.cpp`)
@@ -120,14 +126,26 @@ the fault-injection variables and `prueba_culpa.py` before claiming it works.
   (needs the Windows 8+ `supportedOS` in `fondo.manifest`, or `CreateWindowEx` fails with error 0).
   Older Windows: child of the top-level `WorkerW` behind the icons.
 - Don't present OpenGL straight into that layered window (unreliable; the first version showed
-  black). projectM renders in a hidden window of the render thread, the frame is composed per monitor (center-cropped canvas,
-  `max_resolution` high), read back and painted with `SetDIBitsToDevice`.
+  black). projectM renders into an FBO in a hidden window of the render thread (canvas
+  `max_resolution` high); the frame is composed per monitor (center-cropped) and presented:
+  - Default: **DirectComposition** target on the desktop window + D3D11 flip swap chain. GL blits
+    into a D3D11 texture shared with `WGL_NV_DX_interop` (Y flipped: D3D row 0 is the top), then
+    `CopyResource` to the back buffer and `Present`. No CPU copy.
+  - Fallback (`gdi=1` in the .cfg, or any failure while setting up/presenting): read back through
+    two alternating PBOs (no GPU stall) and `SetDIBitsToDevice`.
+  - The output is rebuilt only when the window size changes (rebuilding on every resume flickered).
 - The desktop window's thread is input-attached to explorer: the main thread only pumps messages;
   GL runs on its own thread; audio (WASAPI loopback of the default output) on another.
 - Pause: `SHQueryUserNotificationState` (D3D fullscreen / busy / presentation) or the foreground
-  window covering its whole monitor.
+  window covering its whole monitor, except shell overlays (explorer.exe's media flyout
+  `XamlExplorerHostIslandWindow` covers the screen on every song change, Start, search). The
+  reason is logged ("Pausa por: ..."). It also pauses when every monitor has a visible, non-cloaked,
+  maximized (`IsZoomed`) window that isn't from the shell (`escritorio_tapado`).
+- Silence (peak < 0.002 for more than 5 s, `Audio::ms_sin_sonido`) drops to 10 fps.
 - `PROJECTK_FONDO_CAPTURA=<path>` saves frames 150/300/450/600 as `<path>_N.bmp` (check output
-  without looking at the screen). Log: `%APPDATA%\projectK\fondo_bitacora.txt`.
+  without looking at the screen; GDI mode only). `PROJECTK_FONDO_TIEMPOS=1` logs per-frame
+  timings every 300 frames. Log: `%APPDATA%\projectK\fondo_bitacora.txt` (also "Efecto: ..." on
+  each preset change).
 - Only tested with one monitor so far.
 
 ## AIMP versions

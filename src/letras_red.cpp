@@ -6,6 +6,7 @@
 #include <cstdio>
 #include <cwctype>
 #include <fstream>
+#include <functional>
 #include <sstream>
 #include "ajustes.h"
 
@@ -205,6 +206,138 @@ std::wstring sin_parentesis(const std::wstring& s) {
     return recortar(o);
 }
 
+// Emojis y adornos (🌴, ✨, ★...) que algunos ponen en el nombre del archivo.
+bool es_adorno(wchar_t c) {
+    return (c >= 0xD800 && c <= 0xDFFF) || (c >= 0x2190 && c <= 0x2BFF) || c == 0xFEFF || c == 0x200D ||
+           c == 0xFE0F || c == L'~' || c == L'|' || c == L'♪' || c == L'♫';
+}
+
+bool tiene_basura(const std::wstring& contenido);
+
+// Limpia un título o nombre de archivo: quita adornos, "(Official Video)", "[LETRA]", "(MP3_160K)",
+// "ft. Fulano" y palabras sueltas al final como "HD" o "Lyrics". Deja "(Salsa Version)" y similares.
+std::wstring limpiar_titulo(const std::wstring& s) {
+    std::wstring a;
+    for (wchar_t c : s) a += es_adorno(c) ? L' ' : c;
+    // Grupos entre paréntesis/corchetes con basura.
+    std::wstring o;
+    for (size_t i = 0; i < a.size(); i++) {
+        wchar_t c = a[i];
+        if (c == L'(' || c == L'[' || c == L'{') {
+            wchar_t cierre = c == L'(' ? L')' : c == L'[' ? L']' : L'}';
+            size_t f = a.find(cierre, i + 1);
+            if (f != std::wstring::npos && tiene_basura(a.substr(i + 1, f - i - 1))) {
+                o += L' ';
+                i = f;
+                continue;
+            }
+            // Sin cerrar ("Afuera (Cover Audio"): si lo que sigue es basura, se corta ahí.
+            if (f == std::wstring::npos && tiene_basura(a.substr(i + 1))) break;
+        }
+        o += c;
+    }
+    // "ft. Fulano", "feat. Fulano" fuera de paréntesis: hasta el siguiente " - " o el final
+    // ("KSHMR ft. Sonu Nigam - Underwater" -> "KSHMR - Underwater").
+    std::wstring m = minusculas(o);
+    for (const wchar_t* f : {L" ft. ", L" ft ", L" feat. ", L" feat ", L" featuring "}) {
+        size_t p = m.find(f);
+        if (p == std::wstring::npos) continue;
+        size_t fin = m.find(L" - ", p);
+        o = o.substr(0, p) + (fin == std::wstring::npos ? L"" : o.substr(fin));
+        m = minusculas(o);
+    }
+    // Palabras de basura al final: "HD", "HQ", "Lyrics", "Letra", "Official Video"...
+    static const wchar_t* finales[] = {L"hd", L"hq", L"lyrics", L"lyric", L"letra", L"official", L"oficial",
+                                       L"video", L"audio", L"sound", L"mp3"};
+    for (bool cambio = true; cambio;) {
+        cambio = false;
+        o = recortar(o);
+        m = minusculas(o);
+        for (const wchar_t* f : finales) {
+            size_t n = wcslen(f);
+            if (m.size() > n + 1 && m.compare(m.size() - n, n, f) == 0 && !iswalnum(m[m.size() - n - 1])) {
+                o = o.substr(0, o.size() - n);
+                cambio = true;
+                break;
+            }
+        }
+    }
+    // Espacios repetidos.
+    std::wstring r;
+    for (wchar_t c : o) if (!(c == L' ' && !r.empty() && r.back() == L' ')) r += c;
+    return recortar(r);
+}
+
+// Artista para buscar: el primero de "A; A; A" o "A; B", sin "ft. Fulano". Vacío si la etiqueta
+// no sirve ("Intérprete desconocido", "18 Pista 18", "Unknown Artist").
+std::wstring limpiar_artista(const std::wstring& s) {
+    std::wstring a = s.substr(0, s.find(L';'));
+    a = limpiar_titulo(a);
+    std::wstring m = minusculas(a);
+    if (m.find(L"desconocido") != std::wstring::npos || m.find(L"unknown") != std::wstring::npos ||
+        m.find(L"pista") != std::wstring::npos || m.find(L"track") != std::wstring::npos ||
+        m == L"various artists" || m == L"varios artistas" || m == L"artista")
+        return {};
+    bool solo_numeros = true;
+    for (wchar_t c : a) if (!iswdigit(c) && c != L' ') solo_numeros = false;
+    return solo_numeros ? std::wstring() : a;
+}
+
+// Para comparar nombres: minúsculas, sin acentos, solo letras y números separados por un espacio.
+std::wstring normalizar(const std::wstring& s, bool quitar_parentesis = true) {
+    static const std::wstring con = L"áàäâãéèëêíìïîóòöôõúùüûñç", sin = L"aaaaaeeeeiiiiooooouuuunc";
+    std::wstring r;
+    for (wchar_t c : minusculas(quitar_parentesis ? sin_parentesis(s) : s)) {
+        size_t p = con.find(c);
+        if (p != std::wstring::npos) c = sin[p];
+        if (iswalnum(c)) r += c;
+        else if (!r.empty() && r.back() != L' ') r += L' ';
+    }
+    while (!r.empty() && r.back() == L' ') r.pop_back();
+    return r;
+}
+
+// ¿Lo que va entre paréntesis es basura? ("Official Video", "LETRA", "MP3_160K", "feat. Fulano"...)
+bool tiene_basura(const std::wstring& contenido) {
+    static const std::wstring palabras = L" official oficial video videoclip audio lyric lyrics letra hd hq "
+        L"sound mp3 160k 320k kbps cover visualizer remaster remastered feat ft featuring ncs ";
+    std::wstring n = normalizar(contenido);
+    for (wchar_t& c : n) if (c == L'_') c = L' ';
+    std::wistringstream in(n);
+    std::wstring w;
+    while (in >> w) {
+        if (palabras.find(L" " + w + L" ") != std::wstring::npos) return true;
+        if (w.rfind(L"mp3", 0) == 0) return true;   // "mp3_160k" llega como "mp3 160k" o pegado
+    }
+    return false;
+}
+
+// ¿Es el mismo título? Iguales, o uno contiene al otro y el corto es al menos la mitad del largo
+// ("El Ratico" ~ "Juanes - El Ratico"; "A Ti" no ~ "Junto a Ti").
+bool titulo_parecido(const std::wstring& a, const std::wstring& b) {
+    std::wstring x = normalizar(a), y = normalizar(b);
+    if (x.empty() || y.empty()) return false;
+    if (x.size() > y.size()) std::swap(x, y);
+    return (L" " + y + L" ").find(L" " + x + L" ") != std::wstring::npos && x.size() * 2 >= y.size();
+}
+
+// ¿Es el mismo artista? Uno contiene al otro, o comparten una palabra que no sea genérica.
+bool artista_parecido(const std::wstring& a, const std::wstring& b) {
+    std::wstring x = normalizar(a), y = normalizar(b);
+    if (x.size() < 2 || y.size() < 2) return false;
+    if ((L" " + y + L" ").find(L" " + x + L" ") != std::wstring::npos ||
+        (L" " + x + L" ").find(L" " + y + L" ") != std::wstring::npos)
+        return true;
+    static const std::wstring genericas = L" conjunto orquesta sonora banda grupo trio band with feat the los las and ";
+    std::wistringstream px(x);
+    std::wstring w;
+    while (px >> w) {
+        if (w.size() < 4 || genericas.find(L" " + w + L" ") != std::wstring::npos) continue;
+        if ((L" " + y + L" ").find(L" " + w + L" ") != std::wstring::npos) return true;
+    }
+    return false;
+}
+
 std::string hoy() {
     SYSTEMTIME st;
     GetLocalTime(&st);
@@ -292,13 +425,20 @@ std::vector<double> huella(const std::string& lrc) {
 // Se agrupan las copias casi idénticas y gana el grupo cuya duración típica cuadra con la canción;
 // dentro de él, la copia con más gemelas: así una copia mal sincronizada no pasa.
 thread_local std::string t_diag;   // ver diagnostico_letra()
+thread_local std::string t_busqueda;   // con qué artista/título se buscó
 
-const Valor* elegir(const Valor& lista, double duracion, double tolerancia) {
+// acepta: filtro opcional (búsquedas sueltas: que artista y título se parezcan a los nuestros).
+using Filtro = std::function<bool(const Valor&)>;
+
+const Valor* elegir(const Valor& lista, double duracion, double tolerancia, const Filtro& acepta = nullptr,
+                    int* gemelas = nullptr) {
+    if (gemelas) *gemelas = 0;
     std::vector<const Valor*> sincs;
     std::vector<std::vector<double>> huellas;
     for (const Valor& v : lista.lista) {
         if (v.tipo != Valor::OBJETO || v.texto("syncedLyrics").empty()) continue;
         if (duracion > 0 && std::fabs(v.numero("duration") - duracion) > std::min(tolerancia, 3.0)) continue;
+        if (acepta && !acepta(v)) continue;
         std::vector<double> h = huella(v.texto("syncedLyrics"));
         if (h.size() < 2) continue;
         sincs.push_back(&v);
@@ -356,6 +496,7 @@ const Valor* elegir(const Valor& lista, double duracion, double tolerancia) {
             if (!parecidas(huellas[i], huellas[im]) && (otra < 0 || dif_familia[i] < otra)) otra = dif_familia[i];
         char b[160];
         sprintf_s(b, "copias=%zu gemelas=%d dif_familia=%.1f otra_familia=%.1f", sincs.size(), votos[im], dif_familia[im], otra);
+        if (gemelas) *gemelas = votos[im];
         t_diag += b;
         return mejor;
     }
@@ -367,6 +508,7 @@ const Valor* elegir(const Valor& lista, double duracion, double tolerancia) {
         bool sinc = !v.texto("syncedLyrics").empty();
         bool plana = !v.texto("plainLyrics").empty();
         if (!sinc && !plana && !v.verdad("instrumental")) continue;
+        if (acepta && !acepta(v)) continue;
         double dif = 0;
         if (duracion > 0) {
             dif = std::fabs(v.numero("duration") - duracion);
@@ -445,20 +587,42 @@ void adivinar_de_archivo(const std::wstring& archivo, std::wstring& artista, std
     size_t p = n.find_last_of(L'.');
     if (p != std::wstring::npos && n.size() - p <= 5) n = n.substr(0, p);
     std::replace(n.begin(), n.end(), L'_', L' ');
+    // Los adornos separan partes: "🌴 TÍTULO 🌴 ARTISTA (MP3_160K)" -> "TÍTULO - ARTISTA".
+    std::wstring sep;
+    for (wchar_t c : n) {
+        if (es_adorno(c)) { if (sep.empty() || sep.back() != L'\x1F') sep += L'\x1F'; }
+        else sep += c;
+    }
+    n.clear();
+    for (wchar_t c : sep) n += c == L'\x1F' ? std::wstring(L" - ") : std::wstring(1, c);
+    // "Caifanes   Afuera": dos o más espacios separan artista y título (si no hay guion).
+    if (n.find(L'-') == std::wstring::npos) {
+        size_t e = n.find(L"  ");
+        if (e != std::wstring::npos) {
+            size_t f = n.find_first_not_of(L' ', e);
+            if (f != std::wstring::npos) n = n.substr(0, e) + L" - " + n.substr(f);
+        }
+    }
+    n = limpiar_titulo(n);
     // Quitar número de pista al inicio: "03 - ", "03. ", "03 ".
     size_t k = 0;
     while (k < n.size() && iswdigit(n[k])) k++;
     if (k > 0 && k <= 3 && k < n.size() && (n[k] == L' ' || n[k] == L'.' || n[k] == L'-')) n = recortar(n.substr(k));
-    size_t g = n.find(L" - ");
-    if (g == std::wstring::npos) { artista.clear(); titulo = recortar(n); return; }
+    size_t g = n.find(L" - "), largo = 3;
+    if (g == std::wstring::npos) {   // "Deep Purple-Burn", "EL CONDUCTOR-ANIVAL VELASQUEZ"
+        g = n.find(L'-');
+        largo = 1;
+        if (g == std::wstring::npos || g == 0 || g + largo >= n.size()) { artista.clear(); titulo = recortar(n); return; }
+    }
     artista = recortar(n.substr(0, g));
-    titulo = recortar(n.substr(g + 3));
+    titulo = recortar(n.substr(g + largo));
 }
 
 Letra buscar_letra(const Cancion& c, const std::wstring& carpeta_cache, bool ignorar_cache, bool solo_cache) {
     Letra l;
     t_diag.clear();
-    std::wstring artista = recortar(c.artista), titulo = recortar(c.titulo);
+    t_busqueda.clear();
+    std::wstring artista = limpiar_artista(recortar(c.artista)), titulo = limpiar_titulo(recortar(c.titulo));
     // Etiquetas malas: sin título, o título que es el nombre del archivo ("Pista 01", "Track 5").
     std::wstring art_arch, tit_arch;
     if (!c.archivo.empty()) adivinar_de_archivo(c.archivo, art_arch, tit_arch);
@@ -466,9 +630,29 @@ Letra buscar_letra(const Cancion& c, const std::wstring& carpeta_cache, bool ign
     if (titulo.empty() || tl.rfind(L"pista", 0) == 0 || tl.rfind(L"track", 0) == 0) {
         titulo = tit_arch;
         if (artista.empty()) artista = art_arch;
+    } else if (artista.empty() && titulo.find(L" - ") != std::wstring::npos) {
+        // Título con forma "Artista - Título" y sin artista (la etiqueta es el nombre del archivo).
+        size_t g = titulo.find(L" - ");
+        artista = recortar(titulo.substr(0, g));
+        titulo = recortar(titulo.substr(g + 3));
     }
+    // Sin artista y el título de la etiqueta es el nombre del archivo: mejor lo que se sacó del nombre.
+    if (artista.empty() && !art_arch.empty() && normalizar(titulo) == normalizar(art_arch + L" " + tit_arch)) titulo = tit_arch;
     if (artista.empty()) artista = art_arch;
+    t_busqueda = a_utf8(L" [" + artista + L" | " + titulo + L" | archivo: " + art_arch + L" | " + tit_arch + L"]");
     if (titulo.empty()) { l.tipo = Letra::NO_HAY; return l; }
+
+    // Versión instrumental (lo dice el título o el nombre del archivo): no hay letra que buscar.
+    {
+        std::wstring nombre = c.archivo.substr(c.archivo.find_last_of(L"\\/") + 1);
+        std::wstring todo = L" " + normalizar(c.titulo, false) + L" " + normalizar(nombre, false) + L" ";
+        if (todo.find(L" instrumental ") != std::wstring::npos || todo.find(L" karaoke ") != std::wstring::npos) {
+            t_diag = "nombre=instrumental";
+            l.tipo = Letra::INSTRUMENTAL;
+            l.de_donde = L"nombre del archivo";
+            return l;
+        }
+    }
 
     CreateDirectoryW(carpeta_cache.c_str(), nullptr);
     std::wstring cache = archivo_cache(carpeta_cache, artista, titulo, c.duracion);
@@ -476,16 +660,36 @@ Letra buscar_letra(const Cancion& c, const std::wstring& carpeta_cache, bool ign
     if (solo_cache) return Letra();
 
     l.de_donde = L"LRCLIB";
-    bool hubo_red = false, sin_red = false;
+    bool hubo_red = false, sin_red = false, error_servidor = false;
     std::string cuerpo;
     auto obtener = [&](const std::string& ruta, Valor& v) -> bool {
         int st = pedir(ruta, cuerpo);
         if (st < 0) { sin_red = true; return false; }
         hubo_red = true;
+        if (st != 200 && st != 404) error_servidor = true;   // 429 (muchas peticiones), 5xx...
         if (st != 200) return false;
         Lector lec(cuerpo);
         return lec.leer(v);
     };
+
+    // Sin artista casi no se arriesga: buscar solo por título trae canciones distintas con el mismo
+    // nombre (p. ej. "Ana María" de otro cantante). Solo se acepta si el título es el mismo, la
+    // duración cuadra y al menos 3 copias subidas por distintas personas tienen los mismos tiempos.
+    if (artista.empty()) {
+        Valor v;
+        if (c.duracion > 0 && obtener("/api/search?track_name=" + codificar_url(sin_parentesis(titulo)), v) && v.tipo == Valor::LISTA) {
+            t_diag = "sin artista ";
+            Filtro mismo_titulo = [&](const Valor& r) { return titulo_parecido(titulo, de_utf8(r.texto("trackName"))); };
+            int gemelas = 0;
+            const Valor* m = elegir(v, c.duracion, 2, mismo_titulo, &gemelas);
+            if (m && gemelas >= 2 && convertir(*m, l, cache)) return l;
+        }
+        t_diag = "sin artista";
+        if (!hubo_red || error_servidor) { l.tipo = Letra::SIN_RED; return l; }
+        l.tipo = Letra::NO_HAY;
+        escribir_cache(cache, "nohay", "");
+        return l;
+    }
 
     // 1) Búsqueda por artista + título: trae todas las copias y se elige por consenso.
     if (!artista.empty()) {
@@ -507,8 +711,17 @@ Letra buscar_letra(const Cancion& c, const std::wstring& carpeta_cache, bool ign
         t_diag = "paso=2 exacta";
         if (obtener(ruta, v) && v.tipo == Valor::OBJETO && convertir(v, l, cache)) return l;
     }
-    // 3) Búsquedas, cada vez más sueltas. La duración decide entre los resultados: así una canción
-    //    con etiquetas malas igual encuentra su letra si el título se parece.
+    // 3) Búsquedas, cada vez más sueltas. La duración decide entre los resultados, y además el
+    //    artista y el título del resultado tienen que parecerse a los nuestros (en cualquier orden:
+    //    hay archivos "Título - Artista"). Si no, mejor "no hay letra" que la letra de otra canción.
+    Filtro parecido = [&](const Valor& v) {
+        std::wstring ra = de_utf8(v.texto("artistName")), rt = de_utf8(v.texto("trackName"));
+        auto par = [&](const std::wstring& a, const std::wstring& t) {
+            if (a.empty() || t.empty()) return false;
+            return (artista_parecido(a, ra) && titulo_parecido(t, rt)) || (artista_parecido(t, ra) && titulo_parecido(a, rt));
+        };
+        return par(artista, titulo) || par(art_arch, tit_arch);
+    };
     struct Intento { std::string ruta; double tolerancia; };
     std::vector<Intento> intentos;
     std::wstring tit2 = sin_parentesis(titulo);
@@ -519,7 +732,8 @@ Letra buscar_letra(const Cancion& c, const std::wstring& carpeta_cache, bool ign
     }
     // Solo el título: aquí la duración es la que filtra (sin duración no se arriesga).
     if (c.duracion > 0) intentos.push_back({"/api/search?track_name=" + codificar_url(tit2.empty() ? titulo : tit2), 2});
-    if (c.duracion > 0 && !tit_arch.empty() && minusculas(tit_arch) != minusculas(titulo))
+    if (c.duracion > 0 && !tit_arch.empty() &&
+        (minusculas(tit_arch) != minusculas(titulo) || minusculas(art_arch) != minusculas(artista)))
         intentos.push_back({"/api/search?q=" + codificar_url(sin_parentesis(art_arch + L" " + tit_arch)), 3});
 
     for (const Intento& in : intentos) {
@@ -529,11 +743,25 @@ Letra buscar_letra(const Cancion& c, const std::wstring& carpeta_cache, bool ign
             continue;
         }
         t_diag = "paso=3 suelta " + std::to_string(&in - intentos.data() + 1) + " ";
-        const Valor* m = elegir(v, c.duracion, in.tolerancia);
+        const Valor* m = elegir(v, c.duracion, in.tolerancia, parecido);
         if (m && convertir(*m, l, cache)) return l;
+        // En la búsqueda solo por título, un artista que no se parece (etiqueta mala, o el grupo
+        // cambió de nombre: Panda -> PXNDX) se perdona si el título es el mismo, la duración
+        // cuadra y al menos 3 copias tienen los mismos tiempos.
+        if (in.ruta.find("track_name=") != std::string::npos && in.ruta.find("artist_name=") == std::string::npos) {
+            Filtro mismo_titulo = [&](const Valor& r) {
+                std::wstring rt = de_utf8(r.texto("trackName"));
+                return titulo_parecido(titulo, rt) || titulo_parecido(tit_arch, rt);
+            };
+            int gemelas = 0;
+            t_diag = "paso=3 consenso ";
+            m = elegir(v, c.duracion, in.tolerancia, mismo_titulo, &gemelas);
+            if (m && gemelas >= 2 && convertir(*m, l, cache)) return l;
+        }
     }
     t_diag.clear();
-    if (!hubo_red) { l.tipo = Letra::SIN_RED; return l; }
+    // Sin red, o el servidor falló en algún intento: no se guarda "no hay" (se vuelve a buscar).
+    if (!hubo_red || error_servidor) { l.tipo = Letra::SIN_RED; return l; }
     l.tipo = Letra::NO_HAY;
     escribir_cache(cache, "nohay", "");
     return l;
@@ -557,4 +785,4 @@ std::wstring letra_como_texto(const Letra& l) {
     return t;
 }
 
-std::string diagnostico_letra() { return t_diag; }
+std::string diagnostico_letra() { return t_diag + t_busqueda; }

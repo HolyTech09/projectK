@@ -55,7 +55,13 @@ To turn them on, once:
 How it searches:
 
 - First by artist and title. If the MP3 tags are wrong or empty, it takes them from the file name
-  ("05 - Marc Anthony - Vivir Mi Vida.mp3").
+  ("05 - Marc Anthony - Vivir Mi Vida.mp3"). It first strips the clutter: "(Official Video)",
+  "[LETRA]", "HD", "ft. Someone", emojis, and repeated artists ("José Madero; José Madero").
+- If the name says "Instrumental" or "Karaoke", it doesn't search: it says the song has no vocals.
+- If it doesn't know the artist (say, "Track 3" by "Unknown artist" and the file name only has the
+  title), it only shows lyrics if 3 or more LRCLIB copies agree on title, length and timings.
+  Searching by title alone brings up different songs with the same name. In the looser searches,
+  the result's artist and title must look like your file's.
 - The song's **length** picks between results, so it finds the lyrics even when tags don't match
   exactly.
 - LRCLIB often has the same song uploaded several times by different people, with slightly
@@ -77,7 +83,12 @@ plugin's blacklist.
 
 - It's a **separate program** from AIMP. If something fails in the wallpaper, AIMP never notices.
 - It reacts to **all sound on the PC**: AIMP, YouTube, Spotify or games.
-- **It pauses by itself** while a game or video is fullscreen, and comes back when you leave.
+- **It pauses by itself** while a game or video is fullscreen, and comes back when you leave. It
+  doesn't pause for the Windows media controls that pop up when the song changes, or for Alt+Tab.
+- It also **pauses when nobody can see it**: if maximized windows cover all your monitors, it stops
+  drawing (almost 0% CPU) and comes back as soon as the desktop shows again.
+- **With no sound** for more than 5 seconds it drops to 10 frames per second; it goes back to 30
+  when the music returns.
 - It starts with Windows. A round colorful icon shows up next to the clock. Right-click it for:
   next effect, pause, start with Windows (on/off) and quit. Quitting brings back your normal
   wallpaper. Double-click skips to the next effect.
@@ -88,7 +99,10 @@ plugin's blacklist.
 - Log: `%APPDATA%\projectK\fondo_bitacora.txt`.
 - So far it has only been tested with one monitor.
 - Each frame is drawn once and copied to every monitor, cropped to its shape so it isn't stretched.
-  On one 1080p monitor it uses about 20% of one CPU core.
+  The frame goes straight from the graphics card to the desktop. On one 1080p monitor it uses about
+  15% of one CPU core.
+- If the wallpaper looks black or doesn't show, set `gdi=1` in `projectK Fondo.cfg`: it uses the
+  old mode (painting with GDI), which works everywhere but uses a bit more CPU.
 
 ## Files
 

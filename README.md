@@ -55,7 +55,13 @@ Para activarlas, una sola vez:
 Cómo busca:
 
 - Primero por artista y título. Si las etiquetas del MP3 están mal o vacías, los saca del nombre
-  del archivo ("05 - Marc Anthony - Vivir Mi Vida.mp3").
+  del archivo ("05 - Marc Anthony - Vivir Mi Vida.mp3"). Antes quita lo que estorba: "(Official
+  Video)", "[LETRA]", "HD", "ft. Fulano", emojis, y el artista repetido ("José Madero; José Madero").
+- Si el nombre dice "Instrumental" o "Karaoke", no busca: avisa que no tiene voz.
+- Si no sabe el artista (por ejemplo "Pista 3" de "Intérprete desconocido" y el archivo solo trae
+  el título), solo pone letra si 3 o más copias en LRCLIB coinciden en título, duración y tiempos.
+  Buscar solo por título trae canciones distintas con el mismo nombre. En las búsquedas más
+  sueltas, el artista y el título del resultado tienen que parecerse a los de tu archivo.
 - La **duración** de la canción decide entre los resultados. Así encuentra la letra aunque las
   etiquetas no coincidan del todo.
 - En LRCLIB la misma canción suele estar subida varias veces por distintas personas, con tiempos
@@ -78,7 +84,11 @@ y se salta los que estén en la lista negra del plugin.
 
 - Es un **programa aparte** de AIMP. Si algo falla en el fondo, AIMP ni se entera.
 - Se mueve con **todo el sonido de la PC**: AIMP, YouTube, Spotify o juegos.
-- **Se pausa solo** cuando hay un juego o un video en pantalla completa, y regresa al salir.
+- **Se pausa solo** cuando hay un juego o un video en pantalla completa, y regresa al salir. No se
+  pausa con el control multimedia de Windows que sale al cambiar de canción, ni con Alt+Tab.
+- También **se pausa cuando no se ve**: si ventanas maximizadas tapan todos tus monitores, deja de
+  dibujar (casi 0 % de CPU) y regresa en cuanto se vuelve a ver el escritorio.
+- **Sin sonido** (más de 5 segundos) baja a 10 cuadros por segundo; al volver la música regresa a 30.
 - Arranca con Windows. Junto al reloj sale un ícono redondo de colores. Con clic derecho tiene:
   siguiente efecto, pausar, arrancar con Windows (sí/no) y salir. Al salir regresa tu fondo normal.
   Con doble clic pasa al siguiente efecto.
@@ -89,7 +99,10 @@ y se salta los que estén en la lista negra del plugin.
 - Bitácora: `%APPDATA%\projectK\fondo_bitacora.txt`.
 - Hasta ahora se probó con un solo monitor.
 - Un cuadro se dibuja una sola vez y se copia a cada monitor, recortado a su forma para que no se
-  deforme. Con un monitor de 1080p usa alrededor del 20 % de un núcleo del CPU.
+  deforme. El cuadro va directo de la tarjeta de video al escritorio. Con un monitor de 1080p usa
+  alrededor del 15 % de un núcleo del CPU.
+- Si el fondo se ve negro o no se ve, pon `gdi=1` en `projectK Fondo.cfg`: usa el modo de antes
+  (pintar con GDI), que funciona en todos lados pero gasta un poco más de CPU.
 
 ## Archivos
 

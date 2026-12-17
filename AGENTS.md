@@ -134,6 +134,10 @@ the fault-injection variables and `prueba_culpa.py` before claiming it works.
     `CopyResource` to the back buffer and `Present`. No CPU copy.
   - Fallback (`gdi=1` in the .cfg, or any failure while setting up/presenting): read back through
     two alternating PBOs (no GPU stall) and `SetDIBitsToDevice`.
+  - Tray icon: `cargar_icono_usuario` tries `icono=` from the .cfg (absolute, or relative to the exe
+    folder), then `%APPDATA%\projectK\icono.ico` / `icono.png` (PNG goes through
+    `CreateIconFromResourceEx`); otherwise `crear_icono` draws the built-in circle. The repo ships no
+    character art: users bring their own icon.
   - The output is rebuilt only when the window size changes (rebuilding on every resume flickered).
 - The desktop window's thread is input-attached to explorer: the main thread only pumps messages;
   GL runs on its own thread; audio (WASAPI loopback of the default output) on another.

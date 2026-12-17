@@ -108,6 +108,9 @@ plugin's blacklist.
   15% of one CPU core.
 - If the wallpaper looks black or doesn't show, set `gdi=1` in `projectK Fondo.cfg`: it uses the
   old mode (painting with GDI), which works everywhere but uses a bit more CPU.
+- **Your own icon** next to the clock: save an `icono.ico` or `icono.png` in `%APPDATA%\projectK\`
+  (it survives reinstalls), or set `icono=C:\path\to\your\icon.png` in `projectK Fondo.cfg`.
+  With neither, it uses the built-in color circle.
 
 ## Files
 

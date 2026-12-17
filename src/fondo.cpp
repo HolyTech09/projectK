@@ -26,6 +26,8 @@
 #include <algorithm>
 #include <atomic>
 #include <cmath>
+#include <fstream>
+#include <iterator>
 #include <memory>
 #include <mutex>
 #include <string>
@@ -974,6 +976,35 @@ static HICON crear_icono() {
     return ic;
 }
 
+// Ícono que pone el usuario: icono= del .cfg (ruta completa o relativa a la carpeta del .exe), o si
+// no, icono.ico / icono.png en %APPDATA%\projectK (ahí no se pierde al reinstalar).
+static HICON cargar_icono_usuario(const std::wstring& datos) {
+    std::vector<std::wstring> rutas;
+    if (!g_aj.icono.empty()) {
+        std::wstring r = g_aj.icono;
+        if (r.size() >= 2 && r.front() == L'"' && r.back() == L'"') r = r.substr(1, r.size() - 2);
+        bool absoluta = r.size() > 1 && (r[1] == L':' || (r[0] == L'\\' && r[1] == L'\\'));
+        rutas.push_back(absoluta ? r : g_carpeta + r);
+    }
+    rutas.push_back(datos + L"icono.ico");
+    rutas.push_back(datos + L"icono.png");
+    const int cx = GetSystemMetrics(SM_CXSMICON), cy = GetSystemMetrics(SM_CYSMICON);
+    for (const auto& r : rutas) {
+        if (GetFileAttributesW(r.c_str()) == INVALID_FILE_ATTRIBUTES) continue;
+        HICON ic = (HICON)LoadImageW(nullptr, r.c_str(), IMAGE_ICON, cx, cy, LR_LOADFROMFILE);
+        if (!ic) {
+            // PNG: Windows acepta un PNG tal cual como imagen de ícono.
+            std::ifstream f(r, std::ios::binary);
+            std::vector<char> b((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+            if (b.size() > 8 && (unsigned char)b[0] == 0x89 && b[1] == 'P')
+                ic = CreateIconFromResourceEx((PBYTE)b.data(), (DWORD)b.size(), TRUE, 0x00030000, cx, cy, LR_DEFAULTCOLOR);
+        }
+        if (ic) { bitacora("Icono propio: %s", a_utf8(r).c_str()); return ic; }
+        bitacora("No se pudo leer el icono %s; se usa el de fabrica", a_utf8(r).c_str());
+    }
+    return nullptr;
+}
+
 static HICON g_icono = nullptr;
 static void poner_icono(DWORD accion) {
     NOTIFYICONDATAW d{};
@@ -1100,7 +1131,8 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, LPWSTR linea, int) {
     g_control = CreateWindowExW(WS_EX_TOOLWINDOW, wc.lpszClassName, NOMBRE, WS_POPUP, 0, 0, 0, 0, nullptr, nullptr, inst, nullptr);
     g_msg_taskbar = RegisterWindowMessageW(L"TaskbarCreated");
     ChangeWindowMessageFilterEx(g_control, g_msg_taskbar, MSGFLT_ALLOW, nullptr);
-    g_icono = crear_icono();
+    g_icono = cargar_icono_usuario(datos);
+    if (!g_icono) g_icono = crear_icono();
     poner_icono(NIM_ADD);
 
     g_audio.arrancar();

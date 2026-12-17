@@ -26,6 +26,7 @@ struct Ajustes {
     int    fps_max = 0;                 // 0 = sin límite (el render va al ritmo en que AIMP pide cuadros)
     int    max_crashes = 5;             // crashes seguidos antes de rendirse
     int    audio_delay_ms = 0;          // retrasa el audio que ve projectM (salidas con mucho búfer, Bluetooth)
+    std::wstring icono;                 // projectK Fondo: ícono propio (.ico o .png) para la bandeja; vacío = el de fábrica
     bool   gdi = false;                 // projectK Fondo: pintar con GDI en vez de la GPU (DirectComposition)
     int    debug_audio = 0;             // 1 = estadísticas en la bitácora; 2 = además niveles.csv por cuadro
 

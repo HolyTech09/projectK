@@ -108,6 +108,9 @@ y se salta los que estén en la lista negra del plugin.
   alrededor del 15 % de un núcleo del CPU.
 - Si el fondo se ve negro o no se ve, pon `gdi=1` en `projectK Fondo.cfg`: usa el modo de antes
   (pintar con GDI), que funciona en todos lados pero gasta un poco más de CPU.
+- **Tu propio ícono** junto al reloj: guarda un `icono.ico` o `icono.png` en `%APPDATA%\projectK\`
+  (no se pierde al reinstalar), o pon `icono=C:\ruta\a\tu\icono.png` en `projectK Fondo.cfg`.
+  Si no hay ninguno, usa el círculo de colores de fábrica.
 
 ## Archivos
 

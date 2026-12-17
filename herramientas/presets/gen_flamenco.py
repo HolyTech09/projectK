@@ -457,7 +457,7 @@ def fractal_de_soleares():
     """
     p.olas.append(Ola(samples=240, aditiva=True, grueso=True, por_punto="""
     t = sample*6.2832;
-    rr = 0.08 + 0.05*q1 + value1*0.04;
+    rr = 0.15 + 0.06*q1 + value1*0.05;
     x = 0.5 + rr*cos(t)*q19*1.6;
     y = 0.5 + rr*sin(t*2)*q19*1.6;
     r = 1; g = 0.15 + 0.5*q3; b = 0.08; a = 1;
@@ -466,7 +466,7 @@ def fractal_de_soleares():
     k = int(sample*12);
     u = sample*12 - k;
     an = k*0.5236 + q4;
-    rr = u*0.3*q13;
+    rr = u*0.45*q13;
     x = 0.5 + rr*cos(an)*q19;
     y = 0.5 + rr*sin(an)*q19;
     r = 1; g = 0.8; b = 0.45; a = q13;
@@ -488,13 +488,13 @@ def fractal_de_soleares():
     float3 c = tex2D(sampler_main, u1).xyz*m1*float3(1.0, 0.5, 0.45);
     c = max(c, tex2D(sampler_main, u2).xyz*m2*float3(1.0, 0.85, 0.6));
     c = max(c, tex2D(sampler_main, u3).xyz*m3*float3(1.0, 0.95, 0.9));
-    ret = c*0.993 - 0.002;
+    ret = c*0.996 - 0.001;
 }"""
     p.comp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz*1.2 + GetBlur1(uv)*0.9 + GetBlur2(uv)*float3(0.5, 0.06, 0.04);
     c = float3(c.r, c.g*0.7, c.b*0.55) + float3(0.05, 0.0, 0.0);
-""" + final(1.7) + "\n}"
+""" + final(2.4) + "\n}"
     return p
 
 

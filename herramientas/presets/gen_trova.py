@@ -366,18 +366,18 @@ def recursion_callada():
     gi = gi + (0.004 + 0.02*q2)*dt;
     {acota("gi", DOSPI*10)}
     q4 = gi;
-    zoom = 0.975 - 0.015*q1;
+    zoom = 0.985 - 0.015*q1;
     rot = 0.02 + 0.04*q2;
     """
     p.figuras.append(Figura(lados=6, aditiva=True, a=0.0, a2=0.0, borde_a=0.9,
                             borde_r=0.95, borde_g=0.86, borde_b=0.64, por_cuadro="""
-    rad = 0.75 + 0.1*q1;
+    rad = 1.0 + 0.1*q1;
     ang = q4;
     border_a = 0.6 + 0.4*min(q20, 1);
     """))
     p.figuras.append(Figura(lados=3, aditiva=True, a=0.0, a2=0.0, borde_a=0.9,
                             borde_r=0.7, borde_g=0.45, borde_b=0.22, por_cuadro="""
-    rad = 0.62 + 0.08*q1;
+    rad = 0.85 + 0.08*q1;
     ang = -q4*1.4;
     border_a = 0.5 + 0.5*min(q20, 1);
     """))
@@ -393,13 +393,13 @@ def recursion_callada():
 {
     float3 c = tex2D(sampler_main, uv).xyz;
     c = float3(c.r*0.95, c.g*0.96, c.b*0.985 + c.r*0.03);
-    ret = c*0.995 - 0.002;
+    ret = c*0.998;
 }"""
     p.comp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*0.25;
     c += float3(0.035, 0.024, 0.016);
-""" + final(1.3) + "\n}"
+""" + final(2.0) + "\n}"
     return p
 
 

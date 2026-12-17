@@ -413,15 +413,15 @@ def estratos_en_bucle():
     zoom = 1.0;
     """
     p.pixel = """
-    sy = 1.012 + 0.02*q1 + 0.01*q7;
-    dx = 0.004*sin(y*12 + q4)*(0.5 + q2) + 0.012*q10*q12*abs(y - 0.5);
+    sy = 1.018 + 0.02*q1 + 0.01*q7;
+    dx = 0.008*sin(y*12 + q4)*(0.5 + q2) + 0.012*q10*q12*abs(y - 0.5);
     sx = 1.0 - 0.004*q7;
     """
     p.olas.append(Ola(samples=320, aditiva=True, grueso=True, smoothing=0.5, por_punto="""
     x = sample;
-    y = 0.5 + value1*(0.06 + 0.06*q1)*q19 + 0.01*sin(sample*25 + q4*3);
+    y = 0.5 + value1*(0.16 + 0.08*q1)*q19 + 0.01*sin(sample*25 + q4*3);
     t = 0.5 + 0.5*sin(sample*6.2832 + q11*6.2832);
-    r = 0.55 + 0.4*t; g = 0.4 + 0.25*t + 0.1*q3; b = 0.12 + 0.05*t; a = 0.7 + 0.3*q1;
+    r = 0.55 + 0.4*t; g = 0.4 + 0.25*t + 0.1*q3; b = 0.12 + 0.05*t; a = 0.9;
     """))
     p.olas.append(Ola(samples=200, aditiva=True, grueso=False, puntos=True, por_punto="""
     x = sample;
@@ -433,16 +433,16 @@ def estratos_en_bucle():
     float3 c = tex2D(sampler_main, uv).xyz;
     float2 n = uv_orig*texsize.xy*texsize_noise_lq.zw*0.5 + rand_frame.xy;
     c += (tex2D(sampler_noise_lq, n).xyz - 0.5)*0.012;
-    ret = c*float3(0.985, 0.965, 0.92) - 0.003;
+    ret = c*float3(0.99, 0.975, 0.94) - 0.002;
 }"""
     p.comp = """shader_body
 {
     float2 m = float2(0.5 - abs(uv.x - 0.5), uv.y);
     float2 m2 = float2(0.5 + abs(uv.x - 0.5), uv.y);
     float3 c = max(tex2D(sampler_main, m).xyz, tex2D(sampler_main, m2).xyz);
-    c += GetBlur1(m)*float3(0.2, 0.14, 0.05);
+    c += GetBlur1(m)*float3(0.5, 0.35, 0.12) + GetBlur2(m)*float3(0.2, 0.12, 0.05);
     c += float3(0.035, 0.02, 0.008);
-""" + final(1.3) + "\n}"
+""" + final(1.5, 0.5) + "\n}"
     return p
 
 

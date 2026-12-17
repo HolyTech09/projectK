@@ -331,26 +331,26 @@ def polvo_en_deriva():
     rot = 0.008*(0.5 + q2)*sin(rad*4 - q5*0.5);
     """
     for i, fase in enumerate((0.0, 2.1)):
-        p.olas.append(Ola(samples=420, puntos=True, grueso=True, aditiva=True, smoothing=0.0,
+        p.olas.append(Ola(samples=700, puntos=True, grueso=True, aditiva=True, smoothing=0.0,
                           por_punto=f"""
-    n = sample*420;
+    n = sample*700;
     an = n*2.39996 + q5*{0.4 + i*0.3} + {fase};
     u = n*0.61803 - int(n*0.61803);
-    rr = 0.5*sqrt(u)*q11 + 0.01*value1;
+    rr = 0.62*sqrt(u)*q11 + 0.01*value1;
     x = 0.5 + rr*cos(an)*q19*1.5*q18;
     y = 0.5 + rr*sin(an)*q19;
     {tono("", f"abs(q7 - {i}*0.8 - u*0.3)")}
-    a = 0.1 + 0.16*q1 + 0.2*q3*u;
+    a = 0.3 + 0.25*q1 + 0.25*q3*u;
     """))
     p.warp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    ret = saturate(c*0.965 - 0.005);
+    ret = saturate(c*0.975 - 0.003);
 }"""
     p.comp = """shader_body
 {""" + PAL + """
-    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*0.3 + navy*0.6;
-""" + final(1.25) + "\n}"
+    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*0.8 + GetBlur2(uv)*0.4 + navy*0.8;
+""" + final(1.4, 0.6) + "\n}"
     return p
 
 

@@ -281,19 +281,19 @@ def anillos_girantes():
     p.figuras.append(Figura(lados=6, instancias=12, aditiva=True, rad=0.06, a=0.6, a2=0.0,
                             borde_a=0.8, por_cuadro="""
     an = instance/num_inst*6.2832 + q4;
-    x = 0.5 + 0.28*cos(an)*q8;
-    y = 0.5 + 0.28*sin(an)*q9;
-    rad = 0.04 + 0.03*q1;
+    x = 0.5 + 0.34*cos(an)*q8;
+    y = 0.5 + 0.34*sin(an)*q9;
+    rad = 0.07 + 0.04*q1;
     ang = -q4*2;
-    r = 1; g = 0.1 + 0.5*(instance % 2); b = 0.55 - 0.45*(instance % 2); a = 0.5;
+    r = 1; g = 0.1 + 0.5*(instance % 2); b = 0.55 - 0.45*(instance % 2); a = 0.7;
     r2 = 0.5; g2 = 0.0; b2 = 0.3; a2 = 0.0;
     border_r = 1; border_g = 0.85; border_b = 0.3; border_a = 0.4 + 0.6*min(q3, 1);
     """))
     p.figuras.append(Figura(lados=5, instancias=8, aditiva=True, rad=0.04, por_cuadro="""
     an = instance/num_inst*6.2832 - q4*1.5;
-    x = 0.5 + 0.14*cos(an)*q8;
-    y = 0.5 + 0.14*sin(an)*q9;
-    rad = 0.03 + 0.02*q2;
+    x = 0.5 + 0.2*cos(an)*q8;
+    y = 0.5 + 0.2*sin(an)*q9;
+    rad = 0.05 + 0.03*q2;
     ang = q4*3;
     r = 0.0; g = 0.8; b = 0.6; a = 0.6;
     r2 = 0.0; g2 = 0.3; b2 = 0.3; a2 = 0.0;
@@ -302,13 +302,13 @@ def anillos_girantes():
     p.warp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    ret = c*float3(0.96, 0.92, 0.95) - 0.008;
+    ret = c*float3(0.965, 0.93, 0.955) - 0.007;
 }"""
     p.comp = """shader_body
 {
-    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*0.4;
+    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*0.5;
     c += float3(0.02, 0.005, 0.015);
-""" + final(1.3) + "\n}"
+""" + final(1.5) + "\n}"
     return p
 
 

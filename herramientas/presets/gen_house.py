@@ -115,9 +115,9 @@ def ondas_expansivas():
     zoom > 1 lo empuja hacia afuera y cada golpe deja una onda concentrica que se expande.
     El color alterna azul / rosa / azul / calido en el compas; el contratiempo pone chispas."""
     p = nuevo("Ondas Expansivas")
-    p.base.update(decay=0.96, wave_alpha=0.0)
+    p.base.update(decay=0.97, wave_alpha=0.0)
     p.frame = ritmo() + """
-    zoom = 1.035 + 0.05*q1;
+    zoom = 1.045 + 0.05*q1;
     rot = 0.004*sin(time*0.21);
     q4 = if(equal(q6, 3), 2, q6 % 2);
     """
@@ -127,15 +127,15 @@ def ondas_expansivas():
     """
     p.olas.append(Ola(samples=360, aditiva=True, grueso=True, smoothing=0.4, por_punto="""
     t = sample*6.2832;
-    rr = 0.05 + 0.04*q7 + 0.012*value1;
+    rr = 0.1 + 0.07*q7 + 0.02*value1;
     x = 0.5 + rr*cos(t)*q19;
     y = 0.5 + rr*sin(t)*q19;
     """ + color("", "q4") + """
-    a = 0.12 + 0.88*q7*q7*q7;
+    a = 0.5 + 0.5*q7;
     """))
     p.olas.append(Ola(samples=120, aditiva=True, grueso=False, puntos=True, smoothing=0.0, por_punto="""
     t = sample*6.2832 + q5;
-    rr = 0.12 + 0.06*sin(t*5 + q5*2) + 0.03*value2;
+    rr = 0.22 + 0.1*sin(t*5 + q5*2) + 0.04*value2;
     x = 0.5 + rr*cos(t)*q19;
     y = 0.5 + rr*sin(t)*q19;
     r = 1; g = 0.86; b = 0.66;
@@ -144,13 +144,13 @@ def ondas_expansivas():
     p.warp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    ret = c*float3(0.95, 0.93, 0.97) - 0.004;
+    ret = c*float3(0.96, 0.95, 0.97) - 0.003;
 }"""
     p.comp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
     c += GetBlur1(uv)*float3(0.1, 0.12, 0.2);
-""" + final(1.8) + "\n}"
+""" + final(2.0) + "\n}"
     return p
 
 

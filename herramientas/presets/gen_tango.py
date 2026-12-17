@@ -377,30 +377,30 @@ def vetas_de_bandoneon():
     sx = 1 - 0.02*q12;
     sy = 1 + 0.02*q12;
     """
-    p.olas.append(Ola(samples=240, aditiva=True, grueso=True, puntos=True, por_punto="""
+    p.olas.append(Ola(samples=480, aditiva=True, grueso=True, puntos=True, por_punto="""
     x = rand(1000)*0.001;
     y = 0.5 + (sample - 0.5)*0.9 + value1*0.03;
     r = 1; g = 0.15 + 0.5*q3; b = 0.1 + 0.45*q3;
-    a = 0.4 + 0.6*min(q1 + q13*0.5, 1);
+    a = 0.7 + 0.3*min(q1 + q13*0.5, 1);
     """))
     p.olas.append(Ola(samples=300, aditiva=True, grueso=False, smoothing=0.3, por_punto="""
     x = sample;
-    y = 0.5 + value1*0.12*(1 + q12) + 0.08*sin(sample*12 + q4*3);
-    r = 0.9; g = 0.8; b = 0.66; a = 0.25 + 0.5*q13;
+    y = 0.5 + value1*0.2*(1 + q12) + 0.18*sin(sample*6 + q4*3);
+    r = 0.9; g = 0.8; b = 0.66; a = 0.5 + 0.5*q13;
     """))
     p.warp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
     c += (c - GetBlur2(uv))*0.05;
     c = saturate(c);
-    ret = c*0.97 - 0.005;
+    ret = c*0.975 - 0.004;
 }"""
     p.comp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    float l = saturate(dot(c, float3(0.5, 0.3, 0.2))*2.2);
+    float l = saturate(dot(c, float3(0.5, 0.3, 0.2))*2.4);
     c = """ + RAMPA + """ + GetBlur1(uv)*float3(0.25, 0.02, 0.02);
-""" + final(1.4) + "\n}"
+""" + final(1.6) + "\n}"
     return p
 
 

@@ -330,15 +330,15 @@ def ondas_de_bajo():
     """
     p.olas.append(Ola(samples=256, aditiva=True, grueso=True, smoothing=0.3, por_punto="""
     t = sample*6.2832;
-    rr = 0.06 + 0.04*q1 + value1*0.03;
+    rr = 0.16 + 0.07*q1 + value1*0.05;
     x = 0.5 + rr*cos(t*3 + q4)*cos(t)*q19*2;
     y = 0.5 + rr*cos(t*3 + q4)*sin(t)*q19*2;
-    r = 1; g = 0.7; b = 0.2 + 0.4*q3; a = 0.8;
+    r = 1; g = 0.7; b = 0.2 + 0.4*q3; a = 1.0;
     """))
     p.warp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    ret = c*float3(0.9, 0.96, 0.9) - 0.01;
+    ret = c*float3(0.95, 0.98, 0.95) - 0.005;
 }"""
     # cuatro frentes de onda: el ultimo golpe y sus ecos, cada uno mas lejos y mas tenue
     p.comp = """shader_body
@@ -352,9 +352,9 @@ def ondas_de_bajo():
             + 0.2*pow(saturate(1.0 - abs(r - t*0.2)*12.0), 3.0);
     e *= saturate(1.2 - t);
     float fondo = 0.5 + 0.5*sin(r*30.0 - q4*3.0);
-    float3 c = float3(1.0, 0.6, 0.1)*e*0.8 + float3(0.0, 0.18, 0.07)*fondo*(0.4 + 0.4*q2);
-    c += tex2D(sampler_main, uv).xyz + GetBlur1(uv)*float3(0.1, 0.3, 0.1);
-""" + final(1.3) + "\n}"
+    float3 c = float3(1.0, 0.6, 0.1)*e*0.8 + float3(0.0, 0.3, 0.12)*fondo*(0.5 + 0.4*q2);
+    c += tex2D(sampler_main, uv).xyz + GetBlur1(uv)*float3(0.4, 0.6, 0.3) + GetBlur2(uv)*float3(0.2, 0.3, 0.1);
+""" + final(1.6, 0.3) + "\n}"
     return p
 
 

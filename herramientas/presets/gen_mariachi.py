@@ -275,15 +275,15 @@ def interferencia_de_plata():
     """
     p.olas.append(Ola(samples=200, aditiva=True, grueso=True, por_punto="""
     t = sample*6.2832;
-    rr = 0.05 + 0.04*q1;
-    x = 0.5 + rr*cos(t)*q19;
-    y = 0.5 + rr*sin(t)*q19;
-    r = 1; g = 0.75; b = 0.3; a = 0.5;
+    rr = 0.12 + 0.06*q1 + 0.03*value1;
+    x = 0.5 + rr*cos(t)*q19*1.6;
+    y = 0.5 + rr*sin(t)*q19*1.6;
+    r = 1; g = 0.75; b = 0.3; a = 0.85;
     """))
     p.warp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    ret = c*0.85 - 0.02;
+    ret = c*0.93 - 0.008;
 }"""
     p.comp = """shader_body
 {
@@ -298,11 +298,11 @@ def interferencia_de_plata():
     float suma = saturate(m);
     float resta = saturate(-m);
     float env = 0.5 + 0.5*sin(length(d)*6.0 - q4*0.5);
-    float3 c = float3(0.85, 0.88, 0.95)*pow(suma, 3.0)*(0.25 + 0.4*q3);
-    c += float3(1.0, 0.68, 0.2)*pow(suma, 1.5)*env*(0.3 + 0.4*q1);
-    c += float3(0.6, 0.02, 0.06)*resta*(1.0 - env)*0.6;
+    float3 c = float3(0.85, 0.88, 0.95)*pow(suma, 3.0)*(0.5 + 0.4*q3);
+    c += float3(1.0, 0.68, 0.2)*pow(suma, 1.5)*env*(0.6 + 0.4*q1);
+    c += float3(0.6, 0.02, 0.06)*resta*(1.0 - env)*1.0;
     c += tex2D(sampler_main, uv).xyz;
-""" + final(1.3) + "\n}"
+""" + final(1.8) + "\n}"
     return p
 
 

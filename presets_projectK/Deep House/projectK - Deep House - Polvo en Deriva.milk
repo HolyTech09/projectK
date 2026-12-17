@@ -73,7 +73,7 @@ b2x=1.000000
 b3x=1.000000
 b1ed=0.250000
 wavecode_0_enabled=1
-wavecode_0_samples=420
+wavecode_0_samples=700
 wavecode_0_sep=0
 wavecode_0_bSpectrum=0
 wavecode_0_bUseDots=1
@@ -85,16 +85,16 @@ wavecode_0_r=1.000000
 wavecode_0_g=1.000000
 wavecode_0_b=1.000000
 wavecode_0_a=1.000000
-wave_0_per_point1=n = sample*420;
+wave_0_per_point1=n = sample*700;
 wave_0_per_point2=an = n*2.39996 + q5*0.4 + 0.0;
 wave_0_per_point3=u = n*0.61803 - int(n*0.61803);
-wave_0_per_point4=rr = 0.5*sqrt(u)*q11 + 0.01*value1;
+wave_0_per_point4=rr = 0.62*sqrt(u)*q11 + 0.01*value1;
 wave_0_per_point5=x = 0.5 + rr*cos(an)*q19*1.5*q18;
 wave_0_per_point6=y = 0.5 + rr*sin(an)*q19;
 wave_0_per_point7=mz = abs(q7 - 0*0.8 - u*0.3); r = 0.50 - 0.38*mz; g = 0.20 + 0.46*mz; b = 0.92 - 0.20*mz;
-wave_0_per_point8=a = 0.1 + 0.16*q1 + 0.2*q3*u;
+wave_0_per_point8=a = 0.3 + 0.25*q1 + 0.25*q3*u;
 wavecode_1_enabled=1
-wavecode_1_samples=420
+wavecode_1_samples=700
 wavecode_1_sep=0
 wavecode_1_bSpectrum=0
 wavecode_1_bUseDots=1
@@ -106,14 +106,14 @@ wavecode_1_r=1.000000
 wavecode_1_g=1.000000
 wavecode_1_b=1.000000
 wavecode_1_a=1.000000
-wave_1_per_point1=n = sample*420;
+wave_1_per_point1=n = sample*700;
 wave_1_per_point2=an = n*2.39996 + q5*0.7 + 2.1;
 wave_1_per_point3=u = n*0.61803 - int(n*0.61803);
-wave_1_per_point4=rr = 0.5*sqrt(u)*q11 + 0.01*value1;
+wave_1_per_point4=rr = 0.62*sqrt(u)*q11 + 0.01*value1;
 wave_1_per_point5=x = 0.5 + rr*cos(an)*q19*1.5*q18;
 wave_1_per_point6=y = 0.5 + rr*sin(an)*q19;
 wave_1_per_point7=mz = abs(q7 - 1*0.8 - u*0.3); r = 0.50 - 0.38*mz; g = 0.20 + 0.46*mz; b = 0.92 - 0.20*mz;
-wave_1_per_point8=a = 0.1 + 0.16*q1 + 0.2*q3*u;
+wave_1_per_point8=a = 0.3 + 0.25*q1 + 0.25*q3*u;
 wavecode_2_enabled=0
 wavecode_3_enabled=0
 shapecode_0_enabled=0
@@ -152,7 +152,7 @@ per_pixel_3=rot = 0.008*(0.5 + q2)*sin(rad*4 - q5*0.5);
 warp_1=`shader_body
 warp_2=`{
 warp_3=`    float3 c = tex2D(sampler_main, uv).xyz;
-warp_4=`    ret = saturate(c*0.965 - 0.005);
+warp_4=`    ret = saturate(c*0.975 - 0.003);
 warp_5=`}
 comp_1=`shader_body
 comp_2=`{
@@ -161,7 +161,7 @@ comp_4=`    float3 viol = float3(0.50, 0.20, 0.92);
 comp_5=`    float3 turq = float3(0.12, 0.66, 0.72);
 comp_6=`    float3 tinte = lerp(viol, turq, q7);
 comp_7=`
-comp_8=`    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*0.3 + navy*0.6;
-comp_9=`    c *= 0.860 + 0.350*q1;
-comp_10=`    ret = 1.0 - exp(-c*1.25);
+comp_8=`    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*0.8 + GetBlur2(uv)*0.4 + navy*0.8;
+comp_9=`    c *= 0.760 + 0.600*q1;
+comp_10=`    ret = 1.0 - exp(-c*1.4);
 comp_11=`}

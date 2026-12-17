@@ -460,26 +460,26 @@ def torbellino():
         dx = 0.004*sin(y*8 + q6) + 0.002*sin(y*17 - q5);
         dy = 0.004*cos(x*7 - q6) + 0.002*cos(x*15 + q5);
     """
-    p.figuras.append(Figura(lados=24, instancias=6, rad=0.05, a=0.8, a2=0.0, aditiva=False, por_cuadro=f"""
-        an = instance/6*6.2832 + q6;
-        dist = 0.12 + 0.28*(0.5 + 0.5*sin(q6*1.7 + instance*2));
+    p.figuras.append(Figura(lados=24, instancias=8, rad=0.05, a=0.8, a2=0.0, aditiva=False, por_cuadro=f"""
+        an = instance/8*6.2832 + q6;
+        dist = 0.1 + 0.34*(0.5 + 0.5*sin(q6*1.7 + instance*2));
         x = 0.5 + cos(an)*dist/q30;
         y = 0.5 + sin(an)*dist;
-        rad = 0.06 + 0.045*min(q1, 1.2);
-        {pal_eel('instance/6 + q7', sat=0.6)}
+        rad = 0.11 + 0.06*min(q1, 1.2);
+        {pal_eel('instance/8 + q7', sat=0.6)}
         r2 = r; g2 = g; b2 = b;
-        a = 0.45 + 0.45*min(q1, 1);
+        a = 0.7 + 0.3*min(q1, 1);
     """))
     p.warp = """shader_body
 {
-    ret = tex2D(sampler_main, uv).xyz*0.99 - 0.0015;
+    ret = tex2D(sampler_main, uv).xyz*0.992 - 0.001;
 }"""
     p.comp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
     float3 b = GetBlur1(uv);
     float borde = saturate(length(c - b)*3.0);
-    ret = c*(0.92 + borde*0.6) + GetBlur3(uv)*0.4 + float3(0.02, 0.012, 0.03);
+    ret = c*(1.1 + borde*0.8) + GetBlur2(uv)*0.4 + GetBlur3(uv)*0.5 + float3(0.04, 0.025, 0.06);
 }"""
     return p
 

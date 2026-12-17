@@ -87,26 +87,26 @@ wavecode_0_b=1.000000
 wavecode_0_a=1.000000
 wave_0_per_point1=x = (0.5 + ((0.04 + sample*0.92) - 0.5)*q31);
 wave_0_per_point2=y = (0.5 + ((0.5 + 0.28*sin(sample*5 + q11*2) + 0.12*value1) - 0.5)*q32);
-wave_0_per_point3=r = 1; g = 1; b = 1; a = 0.1 + 0.25*q2;
+wave_0_per_point3=r = 1; g = 1; b = 1; a = 0.25 + 0.3*q2;
 wavecode_1_enabled=0
 wavecode_2_enabled=0
 wavecode_3_enabled=0
 shapecode_0_enabled=1
 shapecode_0_sides=20
-shapecode_0_num_inst=3
+shapecode_0_num_inst=5
 shapecode_0_additive=1
 shapecode_0_thickOutline=0
 shapecode_0_textured=0
 shapecode_0_x=0.500000
 shapecode_0_y=0.500000
-shapecode_0_rad=0.030000
+shapecode_0_rad=0.050000
 shapecode_0_ang=0.000000
 shapecode_0_tex_ang=0.000000
 shapecode_0_tex_zoom=1.000000
 shapecode_0_r=1.000000
 shapecode_0_g=1.000000
 shapecode_0_b=1.000000
-shapecode_0_a=0.400000
+shapecode_0_a=0.600000
 shapecode_0_r2=0.000000
 shapecode_0_g2=0.000000
 shapecode_0_b2=0.000000
@@ -115,13 +115,13 @@ shapecode_0_border_r=1.000000
 shapecode_0_border_g=1.000000
 shapecode_0_border_b=1.000000
 shapecode_0_border_a=0.000000
-shape_0_per_frame1=an = instance*2.0944 + q11*0.3;
+shape_0_per_frame1=an = instance*1.2566 + q11*0.3;
 shape_0_per_frame2=dist = 0.24 + 0.12*sin(q11*0.5 + instance*1.7);
 shape_0_per_frame3=x = 0.5 + cos(an)*dist/q30*1.4;
 shape_0_per_frame4=y = 0.5 + sin(an)*dist;
-shape_0_per_frame5=rad = 0.035 + 0.035*min(q1, 1);
+shape_0_per_frame5=rad = 0.07 + 0.05*min(q1, 1);
 shape_0_per_frame6=r = 1; g = 1; b = 1; r2 = 1; g2 = 1; b2 = 1;
-shape_0_per_frame7=a = 0.42 + 0.3*min(q1, 1);
+shape_0_per_frame7=a = 0.6 + 0.3*min(q1, 1);
 shapecode_1_enabled=0
 shapecode_2_enabled=0
 shapecode_3_enabled=0
@@ -164,10 +164,10 @@ comp_7=`    float3 verde = float3(0.10, 0.42, 0.28);
 comp_8=`    float asp = texsize.x*texsize.w;
 comp_9=`    float l = dot(tex2D(sampler_main, uv).xyz, float3(0.33, 0.34, 0.33));
 comp_10=`    float lb = dot(GetBlur2(uv), float3(0.33, 0.34, 0.33));
-comp_11=`    float mcl = saturate(l*1.0 + lb*0.45);
+comp_11=`    float mcl = saturate(l*1.0 + lb*0.55);
 comp_12=`    float3 mc = lerp(float3(0.0, 0.0, 0.0), azul, smoothstep(0.0, 0.22, mcl));
 comp_13=`    mc = lerp(mc, cobre, smoothstep(0.22, 0.5, mcl));
 comp_14=`    mc = lerp(mc, ambar, smoothstep(0.5, 0.75, mcl));
 comp_15=`    mc = lerp(mc, crema, smoothstep(0.75, 1.0, mcl));
-comp_16=`    ret = mc*(0.9 + 0.3*q1) + azul*0.14 + verde*lb*0.25;
+comp_16=`    ret = mc*(0.9 + 0.3*q1) + azul*0.18 + verde*lb*0.3;
 comp_17=`}

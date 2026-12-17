@@ -313,13 +313,13 @@ def estatica_rasgada():
     q4 = gi;
     zoom = 1.0;
     """
-    p.olas.append(Ola(samples=200, aditiva=True, grueso=True, smoothing=0.0, por_punto="""
+    p.olas.append(Ola(samples=300, aditiva=True, grueso=True, smoothing=0.0, por_punto="""
     x = sample;
-    y = 0.5 + value1*(0.25 + 0.2*q1) + 0.15*sin(sample*9 + q4);
+    y = 0.5 + value1*(0.35 + 0.25*q1) + 0.28*sin(sample*5 + q4);
     r = 1; g = 0.1; b = 0.55; a = 0.95;
     """))
     p.olas.append(Ola(samples=200, aditiva=True, grueso=False, smoothing=0.0, por_punto="""
-    x = 0.5 + value2*(0.15 + 0.15*q1)*q19 + 0.3*sin(sample*7 - q4)*q19;
+    x = 0.5 + value2*(0.25 + 0.2*q1)*q19 + 0.4*sin(sample*5 - q4)*q19;
     y = sample;
     r = 0.5; g = 1; b = 0.05; a = 0.85;
     """))
@@ -329,7 +329,7 @@ def estatica_rasgada():
     float n = tex2D(sampler_noise_lq, float2(banda*0.037 + q13, q13*0.5)).x - 0.5;
     float2 u = uv + float2(n*q14, 0.0);
     float3 c = tex2D(sampler_main, u).xyz;
-    ret = c*float3(0.93, 0.95, 0.9) - 0.012;
+    ret = c*float3(0.97, 0.98, 0.95) - 0.006;
 }"""
     p.comp = """shader_body
 {
@@ -339,7 +339,7 @@ def estatica_rasgada():
     c.g = tex2D(sampler_main, uv).y;
     c.b = tex2D(sampler_main, uv - float2(off, 0.0)).z;
     c += GetBlur1(uv)*float3(0.3, 0.25, 0.15);
-""" + final(1.35) + "\n}"
+""" + final(2.0) + "\n}"
     return p
 
 

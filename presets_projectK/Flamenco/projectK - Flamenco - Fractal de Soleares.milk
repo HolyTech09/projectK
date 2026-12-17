@@ -86,7 +86,7 @@ wavecode_0_g=1.000000
 wavecode_0_b=1.000000
 wavecode_0_a=1.000000
 wave_0_per_point1=t = sample*6.2832;
-wave_0_per_point2=rr = 0.08 + 0.05*q1 + value1*0.04;
+wave_0_per_point2=rr = 0.15 + 0.06*q1 + value1*0.05;
 wave_0_per_point3=x = 0.5 + rr*cos(t)*q19*1.6;
 wave_0_per_point4=y = 0.5 + rr*sin(t*2)*q19*1.6;
 wave_0_per_point5=r = 1; g = 0.15 + 0.5*q3; b = 0.08; a = 1;
@@ -106,7 +106,7 @@ wavecode_1_a=1.000000
 wave_1_per_point1=k = int(sample*12);
 wave_1_per_point2=u = sample*12 - k;
 wave_1_per_point3=an = k*0.5236 + q4;
-wave_1_per_point4=rr = u*0.3*q13;
+wave_1_per_point4=rr = u*0.45*q13;
 wave_1_per_point5=x = 0.5 + rr*cos(an)*q19;
 wave_1_per_point6=y = 0.5 + rr*sin(an)*q19;
 wave_1_per_point7=r = 1; g = 0.8; b = 0.45; a = q13;
@@ -177,12 +177,12 @@ warp_14=`    float m3 = step(abs(u3.x - 0.5), 0.49)*step(abs(u3.y - 0.5), 0.49);
 warp_15=`    float3 c = tex2D(sampler_main, u1).xyz*m1*float3(1.0, 0.5, 0.45);
 warp_16=`    c = max(c, tex2D(sampler_main, u2).xyz*m2*float3(1.0, 0.85, 0.6));
 warp_17=`    c = max(c, tex2D(sampler_main, u3).xyz*m3*float3(1.0, 0.95, 0.9));
-warp_18=`    ret = c*0.993 - 0.002;
+warp_18=`    ret = c*0.996 - 0.001;
 warp_19=`}
 comp_1=`shader_body
 comp_2=`{
 comp_3=`    float3 c = tex2D(sampler_main, uv).xyz*1.2 + GetBlur1(uv)*0.9 + GetBlur2(uv)*float3(0.5, 0.06, 0.04);
 comp_4=`    c = float3(c.r, c.g*0.7, c.b*0.55) + float3(0.05, 0.0, 0.0);
 comp_5=`    c *= 0.900 + 0.200*min(q1 + 0.5*q10, 1.0);
-comp_6=`    ret = 1.0 - exp(-c*1.7);
+comp_6=`    ret = 1.0 - exp(-c*2.4);
 comp_7=`}

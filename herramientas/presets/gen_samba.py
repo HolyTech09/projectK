@@ -345,21 +345,21 @@ def capas():
     t = sample*6.2832;
     px = 0.6*sin(t*{a1} + {fase}) + 0.4*sin(t*{a2} - {fase}*0.6);
     py = 0.6*sin(t*{b1} - {fase}*0.4) + 0.4*sin(t*{b2} + {fase});
-    s = ({0.30 - i*0.03:.2f} + 0.06*min({env}, 1) + 0.01*value1);
+    s = ({0.37 - i*0.03:.2f} + 0.06*min({env}, 1) + 0.01*value1);
     ca = cos({fase}*0.5); sa = sin({fase}*0.5);
     x = 0.5 + (px*ca - py*sa)*s*q19*q18*1.25;
     y = 0.5 + (px*sa + py*ca)*s*q19;
-    r = {r}; g = {g}; b = {b}; a = 0.25 + 0.5*min({env}, 1);
+    r = {r}; g = {g}; b = {b}; a = 0.5 + 0.5*min({env}, 1);
     """))
     p.warp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    ret = c*0.9 - 0.01;
+    ret = c*0.935 - 0.008;
 }"""
     p.comp = """shader_body
 {
-    float3 c = tex2D(sampler_main, uv).xyz*1.1 + GetBlur1(uv)*0.35;
-""" + final(1.5) + "\n}"
+    float3 c = tex2D(sampler_main, uv).xyz*1.1 + GetBlur1(uv)*0.4 + GetBlur2(uv)*0.2;
+""" + final(1.6) + "\n}"
     return p
 
 

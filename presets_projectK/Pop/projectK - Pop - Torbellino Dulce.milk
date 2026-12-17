@@ -78,7 +78,7 @@ wavecode_2_enabled=0
 wavecode_3_enabled=0
 shapecode_0_enabled=1
 shapecode_0_sides=24
-shapecode_0_num_inst=6
+shapecode_0_num_inst=8
 shapecode_0_additive=0
 shapecode_0_thickOutline=0
 shapecode_0_textured=0
@@ -100,19 +100,19 @@ shapecode_0_border_r=1.000000
 shapecode_0_border_g=1.000000
 shapecode_0_border_b=1.000000
 shapecode_0_border_a=0.000000
-shape_0_per_frame1=an = instance/6*6.2832 + q6;
-shape_0_per_frame2=dist = 0.12 + 0.28*(0.5 + 0.5*sin(q6*1.7 + instance*2));
+shape_0_per_frame1=an = instance/8*6.2832 + q6;
+shape_0_per_frame2=dist = 0.1 + 0.34*(0.5 + 0.5*sin(q6*1.7 + instance*2));
 shape_0_per_frame3=x = 0.5 + cos(an)*dist/q30;
 shape_0_per_frame4=y = 0.5 + sin(an)*dist;
-shape_0_per_frame5=rad = 0.06 + 0.045*min(q1, 1.2);
-shape_0_per_frame6=ph = (abs(instance/6 + q7) - int(abs(instance/6 + q7)))*4; pi0 = int(ph); pf = ph - pi0; pi1 = (pi0 + 1) % 4;
+shape_0_per_frame5=rad = 0.11 + 0.06*min(q1, 1.2);
+shape_0_per_frame6=ph = (abs(instance/8 + q7) - int(abs(instance/8 + q7)))*4; pi0 = int(ph); pf = ph - pi0; pi1 = (pi0 + 1) % 4;
 shape_0_per_frame7=r = if(equal(pi0,0),1.0,if(equal(pi0,1),0.25,if(equal(pi0,2),0.7,1.0)))*(1 - pf) + if(equal(pi1,0),1.0,if(equal(pi1,1),0.25,if(equal(pi1,2),0.7,1.0)))*pf;
 shape_0_per_frame8=g = if(equal(pi0,0),0.36,if(equal(pi0,1),0.95,if(equal(pi0,2),0.5,0.88)))*(1 - pf) + if(equal(pi1,0),0.36,if(equal(pi1,1),0.95,if(equal(pi1,2),0.5,0.88)))*pf;
 shape_0_per_frame9=b = if(equal(pi0,0),0.72,if(equal(pi0,1),0.88,if(equal(pi0,2),1.0,0.35)))*(1 - pf) + if(equal(pi1,0),0.72,if(equal(pi1,1),0.88,if(equal(pi1,2),1.0,0.35)))*pf;
 shape_0_per_frame10=pm = min(r, min(g, b))*0.6;
 shape_0_per_frame11=r = r - pm; g = g - pm; b = b - pm;
 shape_0_per_frame12=r2 = r; g2 = g; b2 = b;
-shape_0_per_frame13=a = 0.45 + 0.45*min(q1, 1);
+shape_0_per_frame13=a = 0.7 + 0.3*min(q1, 1);
 shapecode_1_enabled=0
 shapecode_2_enabled=0
 shapecode_3_enabled=0
@@ -135,12 +135,12 @@ per_pixel_3=dx = 0.004*sin(y*8 + q6) + 0.002*sin(y*17 - q5);
 per_pixel_4=dy = 0.004*cos(x*7 - q6) + 0.002*cos(x*15 + q5);
 warp_1=`shader_body
 warp_2=`{
-warp_3=`    ret = tex2D(sampler_main, uv).xyz*0.99 - 0.0015;
+warp_3=`    ret = tex2D(sampler_main, uv).xyz*0.992 - 0.001;
 warp_4=`}
 comp_1=`shader_body
 comp_2=`{
 comp_3=`    float3 c = tex2D(sampler_main, uv).xyz;
 comp_4=`    float3 b = GetBlur1(uv);
 comp_5=`    float borde = saturate(length(c - b)*3.0);
-comp_6=`    ret = c*(0.92 + borde*0.6) + GetBlur3(uv)*0.4 + float3(0.02, 0.012, 0.03);
+comp_6=`    ret = c*(1.1 + borde*0.8) + GetBlur2(uv)*0.4 + GetBlur3(uv)*0.5 + float3(0.04, 0.025, 0.06);
 comp_7=`}

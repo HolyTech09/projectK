@@ -279,19 +279,19 @@ def remolino():
     {acota("fl", DOSPI*10)}
     q4 = fl;
     q11 = 1 + 2*min(q1, 1);
-    zoom = 1.0 + 0.015*q1;
+    zoom = 1.012 + 0.02*q1;
     """
     p.pixel = """
     dx = (0.005*sin(y*6.0 + q4*1.2) + 0.003*sin(rad*12 - q4*2))*q11;
     dy = (0.005*cos(x*7.0 - q4) + 0.003*cos(ang*2 + q4))*q11;
     rot = 0.02*sin(rad*5 - q4)*(0.5 + q2)*q20;
     """
-    p.olas.append(Ola(samples=220, aditiva=True, grueso=True, puntos=True, por_punto="""
+    p.olas.append(Ola(samples=360, aditiva=True, grueso=True, puntos=True, por_punto="""
     t = sample*6.2832;
-    rr = 0.2 + 0.12*sin(t*3 + q4) + value1*0.1;
+    rr = 0.3 + 0.16*sin(t*3 + q4) + value1*0.12;
     x = 0.5 + rr*cos(t*2 + q4)*q19*1.6*q18;
     y = 0.5 + rr*sin(t*3 - q4)*q19;
-    r = 0.4 + 0.6*q3; g = 1; b = 0.2; a = 0.2 + 0.6*q1;
+    r = 0.4 + 0.6*q3; g = 1; b = 0.2; a = 0.45 + 0.55*q1;
     """))
     p.warp = """shader_body
 {
@@ -301,17 +301,17 @@ def remolino():
     c = saturate(c);
     float h = 0.5 + 0.5*sin(uv.x*11.0 + q4*2.0)*sin(uv.y*8.0 - q4);
     c += float3(0.006, 0.02, 0.008)*h*(0.6 + q1);
-    ret = c*0.965 - 0.006;
+    ret = c*0.972 - 0.004;
 }"""
     p.comp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    float l = saturate(dot(c, float3(0.3, 0.5, 0.2))*1.2);
+    float l = saturate(dot(c, float3(0.3, 0.5, 0.2))*1.4);
     float3 col = lerp(float3(0.25, 0.02, 0.4)*l*2.0, float3(0.2, 0.95, 0.25), saturate(l*2.0 - 0.4));
     col = lerp(col, float3(1.0, 0.85, 0.2), saturate(l*2.5 - 1.6));
     float banda = pow(abs(sin(l*8.0 + q4)), 8.0);
     c = col + float3(1.0, 0.45, 0.0)*banda*l*0.6;
-""" + final(1.3) + "\n}"
+""" + final(1.5) + "\n}"
     return p
 
 

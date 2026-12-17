@@ -238,13 +238,13 @@ def plasma_nocturno():
     p += 0.3*q2*float2(sin(p.y*2.0 + q15*2.0), cos(p.x*1.7 - q15*1.5));
     float v = sin(p.x*1.6 + q15*2.0) + sin(p.y*2.2 - q15*1.6)
             + sin((p.x - p.y)*1.4 + q15*1.2) + sin(length(p + float2(sin(q15), cos(q15*1.3)))*3.0 - q15*3.0);
-    float cresta = smoothstep(0.2, 2.4, v);
+    float cresta = smoothstep(-0.8, 1.8, v);
     float t = 0.5 + 0.5*sin(v*1.5 + q15);
-    float3 c = lerp(""" + MORADO + ", " + ROJO + """, t)*cresta*(0.7 + 0.8*q1);
+    float3 c = lerp(""" + MORADO + ", " + ROJO + """, t)*cresta*(1.3 + 0.8*q1);
     float lin = pow(abs(sin(v*5.0)), 40.0);
     c += """ + PLATA + """*lin*(0.03 + 0.6*q3 + 0.25*q17)*saturate(1.0 - cresta);
     c += tex2D(sampler_main, uv).xyz*0.25;
-""" + final(1.4) + "\n}"
+""" + final(1.6) + "\n}"
     return p
 
 

@@ -5,7 +5,7 @@ PSVERSION_COMP=2
 [preset00]
 fRating=3.000000
 fGammaAdj=1.000000
-fDecay=0.960000
+fDecay=0.965000
 fVideoEchoZoom=1.000000
 fVideoEchoAlpha=0.000000
 nVideoEchoOrientation=0
@@ -86,9 +86,9 @@ wavecode_0_g=1.000000
 wavecode_0_b=1.000000
 wavecode_0_a=1.000000
 wave_0_per_point1=t = sample*6.2832;
-wave_0_per_point2=rr = 0.12 + 0.1*sin(t*3 + q4*3) + value1*0.06 + 0.05*q1;
+wave_0_per_point2=rr = 0.26 + 0.16*sin(t*3 + q4*3) + value1*0.08 + 0.07*q1;
 wave_0_per_point3=x = 0.5 + rr*cos(t)*q19; y = 0.5 + rr*sin(t)*q19;
-wave_0_per_point4=r = 1; g = 0.25 + 0.5*sin(t*3)*sin(t*3); b = 0.12; a = 0.7;
+wave_0_per_point4=r = 1; g = 0.25 + 0.5*sin(t*3)*sin(t*3); b = 0.12; a = 0.95;
 wavecode_1_enabled=0
 wavecode_2_enabled=0
 wavecode_3_enabled=0
@@ -119,7 +119,7 @@ per_frame_20=q18 = min(max(0.5625/max(q19, 0.05), 0.8), 2.0);
 per_frame_21=gi = gi + (0.006 + 0.03*q2)*dt*q10;
 per_frame_22=gi = gi - int(gi/6.2832)*6.2832;
 per_frame_23=q4 = gi;
-per_frame_24=zoom = 1.015 + 0.05*q1;
+per_frame_24=zoom = 1.02 + 0.05*q1;
 per_frame_25=rot = 0.01 + 0.03*q2;
 warp_1=`shader_body
 warp_2=`{
@@ -134,7 +134,7 @@ comp_5=`    float a = atan2(d.y, d.x) + q4;
 comp_6=`    float g = 0.7854;
 comp_7=`    a = abs(a - g*floor(a/g) - g*0.5);
 comp_8=`    float2 m = 0.5 + float2(cos(a), sin(a))*r*aspect.yx;
-comp_9=`    float3 c = tex2D(sampler_main, m).xyz + GetBlur1(m)*float3(0.4, 0.15, 0.06) + GetBlur2(m)*float3(0.2, 0.03, 0.04);
-comp_10=`    c *= 0.910 + 0.180*min(q1, 1.0);
-comp_11=`    ret = 1.0 - exp(-c*1.5);
+comp_9=`    float3 c = tex2D(sampler_main, m).xyz + GetBlur1(m)*float3(0.8, 0.3, 0.1) + GetBlur2(m)*float3(0.5, 0.08, 0.1);
+comp_10=`    c *= 0.650 + 0.700*min(q1, 1.0);
+comp_11=`    ret = 1.0 - exp(-c*1.3);
 comp_12=`}

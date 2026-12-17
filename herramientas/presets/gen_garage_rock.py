@@ -415,7 +415,7 @@ def lissajous_estereo():
     p.pixel = "zoom = zoom + 0.015*sin(rad*14 - time*2)*q2;"
     xy = """
     t = sample*6.2832;
-    s = {s} + 0.08*q1;
+    s = {s}*1.35 + 0.1*q1;
     ca = cos({g} + time*0.2); sa = sin({g} + time*0.2);
     u = sin(t*{fx} + time*0.7)*s + value1*0.25;
     w = sin(t*{fy})*s + value2*0.25;
@@ -430,12 +430,12 @@ def lissajous_estereo():
     p.warp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    ret = c*float3(0.95, 0.88, 0.84) - 0.008;
+    ret = c*float3(0.975, 0.93, 0.9) - 0.005;
 }"""
     p.comp = """shader_body
 {
-    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*float3(0.35, 0.1, 0.06);
-""" + final(1.4) + "\n}"
+    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*float3(0.7, 0.2, 0.12) + GetBlur2(uv)*float3(0.4, 0.1, 0.06);
+""" + final(2.0) + "\n}"
     return p
 
 

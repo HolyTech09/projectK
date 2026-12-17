@@ -148,19 +148,19 @@ def tinta():
         {acum('q5', 'fa', '0.03 + 0.05*q3', 1.0)}
         {acum('q6', 'fb', '0.021 + 0.03*q1', 1.0)}
     """
-    p.figuras.append(Figura(lados=20, instancias=3, rad=0.03, a=0.4, a2=0.0, por_cuadro="""
-        an = instance*2.0944 + q11*0.3;
+    p.figuras.append(Figura(lados=20, instancias=5, rad=0.05, a=0.6, a2=0.0, por_cuadro="""
+        an = instance*1.2566 + q11*0.3;
         dist = 0.24 + 0.12*sin(q11*0.5 + instance*1.7);
         x = 0.5 + cos(an)*dist/q30*1.4;
         y = 0.5 + sin(an)*dist;
-        rad = 0.035 + 0.035*min(q1, 1);
+        rad = 0.07 + 0.05*min(q1, 1);
         r = 1; g = 1; b = 1; r2 = 1; g2 = 1; b2 = 1;
-        a = 0.42 + 0.3*min(q1, 1);
+        a = 0.6 + 0.3*min(q1, 1);
     """))
     p.olas.append(Ola(samples=200, smoothing=0.7, grueso=False, por_punto=f"""
         x = {wx('0.04 + sample*0.92')};
         y = {wy('0.5 + 0.28*sin(sample*5 + q11*2) + 0.12*value1')};
-        r = 1; g = 1; b = 1; a = 0.1 + 0.25*q2;
+        r = 1; g = 1; b = 1; a = 0.25 + 0.3*q2;
     """))
     p.warp = """shader_body
 {
@@ -183,8 +183,8 @@ def tinta():
 {PALETA_HLSL}
     float l = dot(tex2D(sampler_main, uv).xyz, float3(0.33, 0.34, 0.33));
     float lb = dot(GetBlur2(uv), float3(0.33, 0.34, 0.33));
-{mapa_hlsl('l*1.0 + lb*0.45')}
-    ret = mc*(0.9 + 0.3*q1) + azul*0.14 + verde*lb*0.25;
+{mapa_hlsl('l*1.0 + lb*0.55')}
+    ret = mc*(0.9 + 0.3*q1) + azul*0.18 + verde*lb*0.3;
 }}"""
     return p
 

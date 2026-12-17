@@ -73,7 +73,7 @@ b2x=1.000000
 b3x=1.000000
 b1ed=0.250000
 wavecode_0_enabled=1
-wavecode_0_samples=400
+wavecode_0_samples=700
 wavecode_0_sep=0
 wavecode_0_bSpectrum=0
 wavecode_0_bUseDots=1
@@ -85,11 +85,13 @@ wavecode_0_r=1.000000
 wavecode_0_g=1.000000
 wavecode_0_b=1.000000
 wavecode_0_a=1.000000
-wave_0_per_point1=x = rand(1000)*0.001;
-wave_0_per_point2=y = rand(1000)*0.001;
-wave_0_per_point3=k = rand(2);
-wave_0_per_point4=r = if(k, 1, 0.6); g = if(k, 0.62, 0.15) + 0.2*q3; b = if(k, 0.48, 1);
-wave_0_per_point5=a = 0.25 + 0.75*min(q1 + 0.3*q2, 1);
+wave_0_per_point1=an = rand(1000)*0.00628318;
+wave_0_per_point2=rr = 0.06 + rand(1000)*0.00042;
+wave_0_per_point3=x = 0.5 + rr*cos(an)*q8*1.6;
+wave_0_per_point4=y = 0.5 + rr*sin(an)*q9*1.6;
+wave_0_per_point5=k = rand(2);
+wave_0_per_point6=r = if(k, 1, 0.6); g = if(k, 0.62, 0.15) + 0.2*q3; b = if(k, 0.48, 1);
+wave_0_per_point7=a = 0.6 + 0.4*min(q1 + 0.3*q2, 1);
 wavecode_1_enabled=0
 wavecode_2_enabled=0
 wavecode_3_enabled=0
@@ -130,11 +132,11 @@ per_pixel_4=zoom = 0.988 - 0.025*q1;
 warp_1=`shader_body
 warp_2=`{
 warp_3=`    float3 c = tex2D(sampler_main, uv).xyz;
-warp_4=`    ret = c*float3(0.975, 0.93, 0.965) - 0.007;
+warp_4=`    ret = c*float3(0.985, 0.95, 0.975) - 0.004;
 warp_5=`}
 comp_1=`shader_body
 comp_2=`{
-comp_3=`    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*0.35 + GetBlur2(uv)*float3(0.2, 0.02, 0.15);
+comp_3=`    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*0.8 + GetBlur2(uv)*float3(0.5, 0.06, 0.35);
 comp_4=`    c = float3(c.r, c.g*0.8, c.b*0.95) + float3(0.05, 0.005, 0.035);
 comp_5=`    c *= 0.775 + 0.450*min(q1, 1.0);
 comp_6=`    ret = 1.0 - exp(-c*1.6);

@@ -73,7 +73,7 @@ b2x=1.000000
 b3x=1.000000
 b1ed=0.250000
 wavecode_0_enabled=1
-wavecode_0_samples=400
+wavecode_0_samples=800
 wavecode_0_sep=0
 wavecode_0_bSpectrum=0
 wavecode_0_bUseDots=1
@@ -88,11 +88,11 @@ wavecode_0_a=1.000000
 wave_0_per_point1=k = int(sample*5);
 wave_0_per_point2=u = sample*5 - k;
 wave_0_per_point3=an = k*1.2566 + q4;
-wave_0_per_point4=rr = 0.1 + u*0.5 + value1*0.02;
+wave_0_per_point4=rr = 0.06 + u*0.62 + value1*0.04;
 wave_0_per_point5=x = 0.5 + rr*cos(an)*q19*q18;
 wave_0_per_point6=y = 0.5 + rr*sin(an)*q19;
 wave_0_per_point7=r = if(k%2, 0.15, 0.8); g = if(k%2, 0.28, 0.45); b = if(k%2, 0.8, 0.1);
-wave_0_per_point8=a = 0.35 + 0.5*q1 + 0.2*q3;
+wave_0_per_point8=a = 0.6 + 0.4*q1 + 0.2*q3;
 wavecode_1_enabled=0
 wavecode_2_enabled=0
 wavecode_3_enabled=0
@@ -116,17 +116,17 @@ per_frame_13=fa = fa + (0.002 + 0.006*q2)*dt;
 per_frame_14=fa = fa - int(fa/62.832)*62.832;
 per_frame_15=q4 = fa;
 per_frame_16=zoom = 1.0;
-per_pixel_1=rot = (0.03 + 0.05*q2)*(1 - rad);
+per_pixel_1=rot = (0.04 + 0.06*q2)*(1 - rad);
 per_pixel_2=zoom = 0.995 - 0.03*q1 + 0.01*rad;
 warp_1=`shader_body
 warp_2=`{
 warp_3=`    float3 c = tex2D(sampler_main, uv).xyz;
-warp_4=`    ret = c*float3(0.965, 0.96, 0.98) - 0.004;
+warp_4=`    ret = c*float3(0.975, 0.97, 0.985) - 0.003;
 warp_5=`}
 comp_1=`shader_body
 comp_2=`{
-comp_3=`    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*0.35;
-comp_4=`    c += float3(0.03, 0.03, 0.035);
+comp_3=`    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*0.7 + GetBlur2(uv)*float3(0.3, 0.2, 0.4);
+comp_4=`    c += float3(0.06, 0.05, 0.08);
 comp_5=`    c *= 0.800 + 0.400*min(q1, 1.0);
-comp_6=`    ret = 1.0 - exp(-c*1.4);
+comp_6=`    ret = 1.0 - exp(-c*1.8);
 comp_7=`}

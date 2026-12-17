@@ -64,6 +64,12 @@ shader_body
 Loads without errors; with rhythm: image ≥ 25 % of the screen, brightness 0.06–0.75, burn-in ≤ 20 %,
 motion ≥ 0.004, **reaction ≥ 0.35**; in calm: image ≥ 15 %; render ≤ 4 ms at 320×180.
 
+That is the minimum for "not broken". For it to **look good** (above all as a wallpaper, where an
+almost black preset looks switched off) aim for: image ≥ 45 %, brightness ≥ 0.12, image in calm ≥ 35 %
+and motion ≥ 0.010. When a preset falls short, what usually works is bigger shapes and orbits,
+feedback (zoom/rot) that fades less so the trails fill the screen, and a bit more color gain in the
+comp, without turning into flat white blobs.
+
 ## Rules
 - Original work: you may study the format of the presets in
   `C:\Program Files\AIMP\Plugins\aimp_projectM\presets`, but do not copy their code.

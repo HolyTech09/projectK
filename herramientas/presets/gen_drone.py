@@ -323,29 +323,29 @@ def vortice_dormido():
     zoom = 1.0;
     """
     p.pixel = """
-    rot = (0.03 + 0.05*q2)*(1 - rad);
+    rot = (0.04 + 0.06*q2)*(1 - rad);
     zoom = 0.995 - 0.03*q1 + 0.01*rad;
     """
-    p.olas.append(Ola(samples=400, aditiva=True, grueso=True, puntos=True, por_punto="""
+    p.olas.append(Ola(samples=800, aditiva=True, grueso=True, puntos=True, por_punto="""
     k = int(sample*5);
     u = sample*5 - k;
     an = k*1.2566 + q4;
-    rr = 0.1 + u*0.5 + value1*0.02;
+    rr = 0.06 + u*0.62 + value1*0.04;
     x = 0.5 + rr*cos(an)*q19*q18;
     y = 0.5 + rr*sin(an)*q19;
     r = if(k%2, 0.15, 0.8); g = if(k%2, 0.28, 0.45); b = if(k%2, 0.8, 0.1);
-    a = 0.35 + 0.5*q1 + 0.2*q3;
+    a = 0.6 + 0.4*q1 + 0.2*q3;
     """))
     p.warp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    ret = c*float3(0.965, 0.96, 0.98) - 0.004;
+    ret = c*float3(0.975, 0.97, 0.985) - 0.003;
 }"""
     p.comp = """shader_body
 {
-    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*0.35;
-    c += float3(0.03, 0.03, 0.035);
-""" + final(1.4) + "\n}"
+    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*0.7 + GetBlur2(uv)*float3(0.3, 0.2, 0.4);
+    c += float3(0.06, 0.05, 0.08);
+""" + final(1.8) + "\n}"
     return p
 
 

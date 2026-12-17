@@ -327,21 +327,22 @@ def remolino_lento():
     """
     p.olas.append(Ola(samples=300, aditiva=True, grueso=True, smoothing=0.0, por_punto="""
     u = sample*2 - 1;
-    rr = u*0.5;
+    rr = u*0.7;
     x = 0.5 + rr*cos(q4)*q19*q18;
     y = 0.5 + rr*sin(q4)*q19*q18 + 0.01*value1;
-    r = if(above(u, 0), 1, q20); g = if(above(u, 0), 1, q21); b = if(above(u, 0), 1, q22);
+    r = if(above(u, 0), 1, q20); g = if(above(u, 0), 0.45, q21); b = if(above(u, 0), 0.95, q22);
     a = 0.7 + 0.3*q1;
     """))
     p.warp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    ret = c*0.975 - 0.007;
+    ret = c*0.982 - 0.005;
 }"""
     p.comp = """shader_body
 {
-    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*0.25;
-""" + final(1.3) + "\n}"
+    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*0.4 + GetBlur2(uv)*0.25;
+    c = c*float3(1.0, 0.62, 0.95);
+""" + final(1.35) + "\n}"
     return p
 
 

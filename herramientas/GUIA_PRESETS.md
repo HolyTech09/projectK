@@ -62,6 +62,12 @@ shader_body
 Carga sin errores; con ritmo: imagen ≥ 25 % de la pantalla, brillo 0.06–0.75, quemado ≤ 20 %,
 movimiento ≥ 0.004, **reacción ≥ 0.35**; en calma: imagen ≥ 15 %; render ≤ 4 ms a 320×180.
 
+Ese es el mínimo para no estar roto. Para que **se vea bien** (sobre todo como fondo de pantalla, donde
+un preset casi negro parece apagado) apunta a: imagen ≥ 45 %, brillo ≥ 0.12, imagen en calma ≥ 35 %
+y movimiento ≥ 0.010. Si un preset queda corto, lo que suele funcionar es agrandar las figuras y su
+órbita, que el feedback (zoom/rot) se desvanezca menos para que las estelas llenen la pantalla, y algo
+más de ganancia de color en el comp, sin llegar a manchas blancas planas.
+
 ## Reglas
 - Trabajo original: se puede estudiar el formato de los presets de
   `C:\Program Files\AIMP\Plugins\aimp_projectM\presets`, pero no copiar su código.

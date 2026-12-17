@@ -159,21 +159,23 @@ def remolino_aterciopelado():
     rot = q12*max(1.2 - d*1.6, 0.1);
     zoom = 0.988 - 0.025*q1;
     """
-    p.olas.append(Ola(samples=400, aditiva=True, grueso=True, puntos=True, por_punto="""
-    x = rand(1000)*0.001;
-    y = rand(1000)*0.001;
+    p.olas.append(Ola(samples=700, aditiva=True, grueso=True, puntos=True, por_punto="""
+    an = rand(1000)*0.00628318;
+    rr = 0.06 + rand(1000)*0.00042;
+    x = 0.5 + rr*cos(an)*q8*1.6;
+    y = 0.5 + rr*sin(an)*q9*1.6;
     k = rand(2);
     r = if(k, 1, 0.6); g = if(k, 0.62, 0.15) + 0.2*q3; b = if(k, 0.48, 1);
-    a = 0.25 + 0.75*min(q1 + 0.3*q2, 1);
+    a = 0.6 + 0.4*min(q1 + 0.3*q2, 1);
     """))
     p.warp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    ret = c*float3(0.975, 0.93, 0.965) - 0.007;
+    ret = c*float3(0.985, 0.95, 0.975) - 0.004;
 }"""
     p.comp = """shader_body
 {
-    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*0.35 + GetBlur2(uv)*float3(0.2, 0.02, 0.15);
+    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*0.8 + GetBlur2(uv)*float3(0.5, 0.06, 0.35);
     c = float3(c.r, c.g*0.8, c.b*0.95) + float3(0.05, 0.005, 0.035);
 """ + final(1.6, 0.45) + "\n}"
     return p

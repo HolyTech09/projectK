@@ -86,7 +86,7 @@ wavecode_0_g=1.000000
 wavecode_0_b=1.000000
 wavecode_0_a=1.000000
 wave_0_per_point1=t = sample*6.2832;
-wave_0_per_point2=s = 0.32 + 0.08*q1;
+wave_0_per_point2=s = 0.32*1.35 + 0.1*q1;
 wave_0_per_point3=ca = cos(0.0 + time*0.2); sa = sin(0.0 + time*0.2);
 wave_0_per_point4=u = sin(t*3 + time*0.7)*s + value1*0.25;
 wave_0_per_point5=w = sin(t*2)*s + value2*0.25;
@@ -107,7 +107,7 @@ wavecode_1_g=1.000000
 wavecode_1_b=1.000000
 wavecode_1_a=1.000000
 wave_1_per_point1=t = sample*6.2832;
-wave_1_per_point2=s = 0.2 + 0.08*q1;
+wave_1_per_point2=s = 0.2*1.35 + 0.1*q1;
 wave_1_per_point3=ca = cos(1.57 + time*0.2); sa = sin(1.57 + time*0.2);
 wave_1_per_point4=u = sin(t*5 + time*0.7)*s + value1*0.25;
 wave_1_per_point5=w = sin(t*4)*s + value2*0.25;
@@ -147,11 +147,11 @@ per_pixel_1=zoom = zoom + 0.015*sin(rad*14 - time*2)*q2;
 warp_1=`shader_body
 warp_2=`{
 warp_3=`    float3 c = tex2D(sampler_main, uv).xyz;
-warp_4=`    ret = c*float3(0.95, 0.88, 0.84) - 0.008;
+warp_4=`    ret = c*float3(0.975, 0.93, 0.9) - 0.005;
 warp_5=`}
 comp_1=`shader_body
 comp_2=`{
-comp_3=`    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*float3(0.35, 0.1, 0.06);
+comp_3=`    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*float3(0.7, 0.2, 0.12) + GetBlur2(uv)*float3(0.4, 0.1, 0.06);
 comp_4=`    c *= 0.900 + 0.200*min(q1, 1.0);
-comp_5=`    ret = 1.0 - exp(-c*1.4);
+comp_5=`    ret = 1.0 - exp(-c*2.0);
 comp_6=`}

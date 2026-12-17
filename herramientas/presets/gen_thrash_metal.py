@@ -348,8 +348,8 @@ def vortice_staccato():
     sent = if(below(q20 % 16, 8), 1, -1);
     orb = orb + (0.005 + 0.03*q21)*dt*sent;
     {acota("orb", DOSPI)}
-    q10 = 0.5 + 0.2*cos(orb)*q8;  q11 = 0.5 + 0.2*sin(orb)*q9;
-    q12 = 0.5 - 0.2*cos(orb)*q8;  q13 = 0.5 - 0.2*sin(orb)*q9;
+    q10 = 0.5 + 0.3*cos(orb)*q8;  q11 = 0.5 + 0.3*sin(orb)*q9;
+    q12 = 0.5 - 0.3*cos(orb)*q8;  q13 = 0.5 - 0.3*sin(orb)*q9;
     q14 = (0.004 + 0.008*q21 + 0.004*q1)*sent;
     zoom = 1.0;
     """
@@ -364,7 +364,7 @@ def vortice_staccato():
     k = int(sample*8);
     u = sample*8 - k;
     an = k*0.7854 + q4;
-    rr = 0.05 + u*0.4 + value1*0.02;
+    rr = 0.06 + u*0.62 + value1*0.03;
     x = 0.5 + rr*cos(an)*q19*1.7;
     y = 0.5 + rr*sin(an)*q19;
     r = 1; g = if(k % 2, 0.8, 0.1) + 0.15*q3; b = if(k % 2, 0.1, 0.03) + 0.4*q3;
@@ -373,15 +373,15 @@ def vortice_staccato():
     p.warp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    ret = c*float3(0.975, 0.94, 0.9) - 0.007;
+    ret = c*float3(0.988, 0.96, 0.93) - 0.004;
 }"""
     p.comp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
     float l = dot(c, float3(0.33, 0.33, 0.33));
     float3 pl = float3(0.75, 0.78, 0.85)*saturate(l*2.0 - 1.1);
-    c = c + pl + GetBlur1(uv)*float3(0.3, 0.12, 0.03);
-""" + final(1.5) + "\n}"
+    c = c + pl + GetBlur1(uv)*float3(0.6, 0.25, 0.06) + GetBlur2(uv)*float3(0.35, 0.1, 0.03);
+""" + final(2.1) + "\n}"
     return p
 
 

@@ -154,7 +154,7 @@ def caleido():
     p = nuevo("Caleidoscopio Necrotico")
     p.frame = ritmo() + "q10 = q5*0.6 + q4*0.4;"
     p.pixel = """
-    zoom = 1.01 + 0.035*q1;
+    zoom = 1.018 + 0.038*q1;
     rot = 0.006 + 0.01*q2;
     dx = 0.005*sin(y*11 + q4); dy = 0.005*sin(x*13 - q5*5);
     """
@@ -162,15 +162,15 @@ def caleido():
               k = 0.8 + 0.3*q1;
               x = 0.5 + {ax}*k*sin(s*{a} + q4)*q19;
               y = 0.5 + {ay}*k*sin(s*{b} + q5*2)*q19*1.78;
-              r = {r}; g = {g} + 0.25*q3; b = {bb}; a = 0.7;"""
+              r = {r}; g = {g} + 0.25*q3; b = {bb}; a = 0.9;"""
     p.olas.append(Ola(samples=400, smoothing=0.4, grueso=True,
-                      por_punto=liss.format(ax=0.22, ay=0.13, a=3, b=2, r=0.85, g=0.05, bb=0.04)))
+                      por_punto=liss.format(ax=0.34, ay=0.2, a=3, b=2, r=0.85, g=0.05, bb=0.04)))
     p.olas.append(Ola(samples=400, smoothing=0.4, grueso=False,
-                      por_punto=liss.format(ax=0.18, ay=0.1, a=5, b=4, r=0.05, g=0.35, bb=0.03)))
+                      por_punto=liss.format(ax=0.3, ay=0.17, a=5, b=4, r=0.05, g=0.35, bb=0.03)))
     p.warp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    ret = float3(c.r*0.93, c.g*0.88, c.b*0.8) - 0.006;
+    ret = float3(c.r*0.95, c.g*0.9, c.b*0.84) - 0.005;
 }"""
     p.comp = """shader_body
 {
@@ -182,7 +182,7 @@ def caleido():
     r = r*(1.0 + 0.04*sin(r*14.0 - q6*2.0));
     float2 m = 0.5 + float2(cos(a), sin(a))*r*aspect.yx;
     float3 c = tex2D(sampler_main, m).xyz;
-    float3 col = c*1.35 + GetBlur1(m).xyz*float3(0.8, 0.12, 0.06)*0.7 + GetBlur3(m).xyz*float3(0.4, 0.04, 0.03)*0.4;
+    float3 col = c*1.45 + GetBlur1(m).xyz*float3(0.8, 0.12, 0.06)*0.7 + GetBlur3(m).xyz*float3(0.4, 0.04, 0.03)*0.4;
     """ + PISO + "\n    " + TONO + """
 }"""
     return p
@@ -289,7 +289,7 @@ def fractal():
     p.frame = ritmo() + """
     q10 = -0.75 + 0.08*sin(q5*1.3) + 0.05*sin(q4*0.3);
     q11 = 0.16 + 0.06*cos(q5*0.9) + 0.03*q2;
-    q12 = 1.35 - 0.18*q1;
+    q12 = 1.0 - 0.12*q1;
     q13 = q5*0.4;
     """
     itera = """
@@ -307,8 +307,8 @@ def fractal():
     float2 cc = float2(q10, q11);
     float t = 10.0;
     float t2 = 10.0;""" + itera * 9 + """
-    float3 col = float3(0.7, 0.03, 0.02)*exp(-t*6.0)*(0.9 + 0.7*q1);
-    col += float3(0.22, 0.45, 0.05)*exp(-t2*18.0)*(0.7 + 0.5*q2);
+    float3 col = float3(0.7, 0.03, 0.02)*exp(-t*2.6)*(0.9 + 0.7*q1);
+    col += float3(0.22, 0.45, 0.05)*exp(-t2*8.0)*(0.7 + 0.5*q2);
     col += float3(0.5, 0.7, 0.3)*exp(-t*40.0)*q3*0.6;
     """ + PISO + "\n    " + TONO + """
 }"""

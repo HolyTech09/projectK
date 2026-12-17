@@ -174,13 +174,13 @@ def tunel_de_imitacion():
     zoom = 1.0;
     """
     p.pixel = """
-    zoom = 1.03 + 0.06*q1 - 0.025*rad;
+    zoom = 1.04 + 0.06*q1 - 0.025*rad;
     rot = (0.03 + 0.06*q2)*sin(q4)*(1 - rad);
     """
     # anillo central que cambia de color con el compas (1-2-3-4) y nace mas grande con el golpe
     p.olas.append(Ola(samples=300, aditiva=True, grueso=True, smoothing=0.2, por_punto="""
     t = sample*6.2832;
-    rr = 0.05 + 0.05*q7 + 0.01*value1 + 0.006*sin(t*12 + q4*4);
+    rr = 0.14 + 0.08*q7 + 0.02*value1 + 0.006*sin(t*12 + q4*4);
     x = 0.5 + rr*cos(t)*q19;
     y = 0.5 + rr*sin(t)*q19;
     r = if(equal(q10,0), 1, if(equal(q10,2), 0.6, 0.9));
@@ -191,7 +191,7 @@ def tunel_de_imitacion():
     # ornamento fino: chispas sobre el anillo con los agudos
     p.olas.append(Ola(samples=64, aditiva=True, grueso=False, puntos=True, por_punto="""
     t = sample*6.2832 + q4*2;
-    rr = 0.09 + 0.02*sin(sample*40);
+    rr = 0.24 + 0.03*sin(sample*40);
     x = 0.5 + rr*cos(t)*q19;
     y = 0.5 + rr*sin(t)*q19;
     r = 1; g = 0.95; b = 0.8; a = min(q3*1.2, 1);
@@ -199,13 +199,13 @@ def tunel_de_imitacion():
     p.warp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    ret = c*float3(0.97, 0.955, 0.94) - 0.007;
+    ret = c*float3(0.985, 0.97, 0.955) - 0.004;
 }"""
     p.comp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*float3(0.2, 0.15, 0.08);
     c += float3(0.006, 0.02, 0.012);
-""" + final(1.3) + "\n}"
+""" + final(1.9) + "\n}"
     return p
 
 
@@ -335,7 +335,7 @@ def filigrana_de_flujo():
     fl = fl + (0.005 + 0.025*q2 + 0.03*q3)*dt;
     {acota("fl", DOSPI*10)}
     q4 = fl;
-    q5 = 0.005 + 0.005*q3 + 0.004*q1;
+    q5 = 0.008 + 0.006*q3 + 0.005*q1;
     zoom = 1.0;
     """
     p.pixel = """
@@ -344,22 +344,22 @@ def filigrana_de_flujo():
     dx = q5*(sin(a1)*cos(b1) + 0.4*cos(y*12 + q4*1.5));
     dy = q5*(-cos(a1)*sin(b1) + 0.4*sin(x*10 - q4));
     """
-    p.olas.append(Ola(samples=420, aditiva=True, grueso=False, puntos=True, por_punto="""
+    p.olas.append(Ola(samples=512, aditiva=True, grueso=True, puntos=True, por_punto="""
     x = rand(1000)*0.001;
     y = rand(1000)*0.001;
     r = 1; g = 0.8 + 0.15*q3; b = 0.5 + 0.3*q3;
-    a = 0.4 + 0.4*min(q1, 1);
+    a = 0.7 + 0.3*min(q1, 1);
     """))
     p.warp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    ret = c*float3(0.982, 0.975, 0.965) - 0.0045;
+    ret = c*float3(0.982, 0.976, 0.968) - 0.004;
 }"""
     # rampa: verde oscuro -> oro viejo -> marfil
     p.comp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    float l = saturate(dot(c, float3(0.4, 0.4, 0.2))*1.6);
+    float l = saturate(dot(c, float3(0.4, 0.4, 0.2))*1.8);
     float3 col = lerp(float3(0.02, 0.2, 0.1)*l*3.0, float3(0.85, 0.62, 0.22), saturate(l*2.0 - 0.3));
     col = lerp(col, float3(1.0, 0.95, 0.82), saturate(l*2.0 - 1.3));
     c = col + GetBlur1(uv)*float3(0.3, 0.05, 0.08);

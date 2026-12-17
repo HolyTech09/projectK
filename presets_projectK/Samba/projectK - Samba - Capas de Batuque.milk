@@ -88,11 +88,11 @@ wavecode_0_a=1.000000
 wave_0_per_point1=t = sample*6.2832;
 wave_0_per_point2=px = 0.6*sin(t*3 + q4) + 0.4*sin(t*5 - q4*0.6);
 wave_0_per_point3=py = 0.6*sin(t*2 - q4*0.4) + 0.4*sin(t*4 + q4);
-wave_0_per_point4=s = (0.30 + 0.06*min(q1, 1) + 0.01*value1);
+wave_0_per_point4=s = (0.37 + 0.06*min(q1, 1) + 0.01*value1);
 wave_0_per_point5=ca = cos(q4*0.5); sa = sin(q4*0.5);
 wave_0_per_point6=x = 0.5 + (px*ca - py*sa)*s*q19*q18*1.25;
 wave_0_per_point7=y = 0.5 + (px*sa + py*ca)*s*q19;
-wave_0_per_point8=r = 0.05; g = 0.9; b = 0.3; a = 0.25 + 0.5*min(q1, 1);
+wave_0_per_point8=r = 0.05; g = 0.9; b = 0.3; a = 0.5 + 0.5*min(q1, 1);
 wavecode_1_enabled=1
 wavecode_1_samples=400
 wavecode_1_sep=0
@@ -109,11 +109,11 @@ wavecode_1_a=1.000000
 wave_1_per_point1=t = sample*6.2832;
 wave_1_per_point2=px = 0.6*sin(t*2 + q5) + 0.4*sin(t*7 - q5*0.6);
 wave_1_per_point3=py = 0.6*sin(t*3 - q5*0.4) + 0.4*sin(t*5 + q5);
-wave_1_per_point4=s = (0.27 + 0.06*min(q2, 1) + 0.01*value1);
+wave_1_per_point4=s = (0.34 + 0.06*min(q2, 1) + 0.01*value1);
 wave_1_per_point5=ca = cos(q5*0.5); sa = sin(q5*0.5);
 wave_1_per_point6=x = 0.5 + (px*ca - py*sa)*s*q19*q18*1.25;
 wave_1_per_point7=y = 0.5 + (px*sa + py*ca)*s*q19;
-wave_1_per_point8=r = 1; g = 0.82; b = 0; a = 0.25 + 0.5*min(q2, 1);
+wave_1_per_point8=r = 1; g = 0.82; b = 0; a = 0.5 + 0.5*min(q2, 1);
 wavecode_2_enabled=1
 wavecode_2_samples=400
 wavecode_2_sep=0
@@ -130,11 +130,11 @@ wavecode_2_a=1.000000
 wave_2_per_point1=t = sample*6.2832;
 wave_2_per_point2=px = 0.6*sin(t*5 + q13) + 0.4*sin(t*3 - q13*0.6);
 wave_2_per_point3=py = 0.6*sin(t*4 - q13*0.4) + 0.4*sin(t*7 + q13);
-wave_2_per_point4=s = (0.24 + 0.06*min(q3, 1) + 0.01*value1);
+wave_2_per_point4=s = (0.31 + 0.06*min(q3, 1) + 0.01*value1);
 wave_2_per_point5=ca = cos(q13*0.5); sa = sin(q13*0.5);
 wave_2_per_point6=x = 0.5 + (px*ca - py*sa)*s*q19*q18*1.25;
 wave_2_per_point7=y = 0.5 + (px*sa + py*ca)*s*q19;
-wave_2_per_point8=r = 0.1; g = 0.3; b = 1; a = 0.25 + 0.5*min(q3, 1);
+wave_2_per_point8=r = 0.1; g = 0.3; b = 1; a = 0.5 + 0.5*min(q3, 1);
 wavecode_3_enabled=1
 wavecode_3_samples=400
 wavecode_3_sep=0
@@ -151,11 +151,11 @@ wavecode_3_a=1.000000
 wave_3_per_point1=t = sample*6.2832;
 wave_3_per_point2=px = 0.6*sin(t*4 + q14) + 0.4*sin(t*2 - q14*0.6);
 wave_3_per_point3=py = 0.6*sin(t*5 - q14*0.4) + 0.4*sin(t*3 + q14);
-wave_3_per_point4=s = (0.21 + 0.06*min(q11, 1) + 0.01*value1);
+wave_3_per_point4=s = (0.28 + 0.06*min(q11, 1) + 0.01*value1);
 wave_3_per_point5=ca = cos(q14*0.5); sa = sin(q14*0.5);
 wave_3_per_point6=x = 0.5 + (px*ca - py*sa)*s*q19*q18*1.25;
 wave_3_per_point7=y = 0.5 + (px*sa + py*ca)*s*q19;
-wave_3_per_point8=r = 1; g = 0.05; b = 0.65; a = 0.25 + 0.5*min(q11, 1);
+wave_3_per_point8=r = 1; g = 0.05; b = 0.65; a = 0.5 + 0.5*min(q11, 1);
 shapecode_0_enabled=0
 shapecode_1_enabled=0
 shapecode_2_enabled=0
@@ -194,11 +194,11 @@ per_pixel_2=rot = 0.015*q12;
 warp_1=`shader_body
 warp_2=`{
 warp_3=`    float3 c = tex2D(sampler_main, uv).xyz;
-warp_4=`    ret = c*0.9 - 0.01;
+warp_4=`    ret = c*0.935 - 0.008;
 warp_5=`}
 comp_1=`shader_body
 comp_2=`{
-comp_3=`    float3 c = tex2D(sampler_main, uv).xyz*1.1 + GetBlur1(uv)*0.35;
+comp_3=`    float3 c = tex2D(sampler_main, uv).xyz*1.1 + GetBlur1(uv)*0.4 + GetBlur2(uv)*0.2;
 comp_4=`    c *= 0.910 + 0.180*min(q1 + q11*0.5, 1.0);
-comp_5=`    ret = 1.0 - exp(-c*1.5);
+comp_5=`    ret = 1.0 - exp(-c*1.6);
 comp_6=`}

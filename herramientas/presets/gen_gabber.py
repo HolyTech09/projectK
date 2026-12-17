@@ -116,7 +116,7 @@ def onda_choque():
     p.olas.append(Ola(samples=400, espectro=True, aditiva=True, grueso=True, smoothing=0.1,
                       por_punto="""
     t = sample*6.2832;
-    rr = 0.07 + 0.06*q1 + 0.05*value1*(0.4 + q1) + 0.012*sin(t*13 + q4*5);
+    rr = 0.16 + 0.1*q1 + 0.08*value1*(0.4 + q1) + 0.02*sin(t*13 + q4*5);
     x = 0.5 + rr*cos(t + q4)*q19;
     y = 0.5 + rr*sin(t + q4)*q19;
     am = equal(q6 % 2, 0);
@@ -126,20 +126,20 @@ def onda_choque():
     p.olas.append(Ola(samples=200, puntos=True, aditiva=True, grueso=False, smoothing=0.0,
                       por_punto="""
     t = sample*6.2832*3 + q4*2;
-    rr = 0.02 + sample*0.4;
+    rr = 0.02 + sample*0.6;
     x = 0.5 + rr*cos(t)*q19*q18 + q10*0.02;
     y = 0.5 + rr*sin(t)*q19;
-    r = 1; g = 0.9; b = 0.2; a = 0.6*q3;
+    r = 1; g = 0.9; b = 0.2; a = 0.2 + 0.8*q3;
     """))
     p.warp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    ret = c*""" + APAGADO + """ - 0.012;
+    ret = c*""" + APAGADO + """ - 0.005;
 }"""
     p.comp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*float3(0.35, 0.12, 0.0);
-""" + final(1.5) + "\n}"
+""" + final(2.2) + "\n}"
     return p
 
 

@@ -367,34 +367,34 @@ def facetas_radiales():
     """
     p.figuras.append(Figura(lados=4, instancias=8, aditiva=True, por_cuadro="""
     an = instance/num_inst*6.2832 + q4;
-    dd = 0.22 + 0.05*q1;
+    dd = 0.3 + 0.06*q1;
     x = 0.5 + dd*cos(an)*q8;
     y = 0.5 + dd*sin(an)*q9;
     sides = 3 + q10;
-    rad = 0.05 + 0.04*q1;
+    rad = 0.09 + 0.05*q1;
     ang = an + q4;
-    r = 1; g = 0.35; b = 0.72; a = 0.5;
+    r = 1; g = 0.35; b = 0.72; a = 0.7;
     r2 = 0.65; g2 = 0.45; b2 = 1; a2 = 0.1;
     border_r = 0.85; border_g = 0.9; border_b = 1; border_a = 0.4 + 0.6*q3;
     """))
     p.figuras.append(Figura(lados=6, instancias=1, aditiva=True, por_cuadro="""
     x = 0.5; y = 0.5;
-    rad = 0.06 + 0.05*q1;
+    rad = 0.13 + 0.06*q1;
     ang = -q4*2;
-    r = 0.6; g = 0.85; b = 1; a = 0.6;
+    r = 0.6; g = 0.85; b = 1; a = 0.75;
     r2 = 0.9; g2 = 0.9; b2 = 1; a2 = 0;
     border_a = 0;
     """))
     p.warp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    ret = c*float3(0.94, 0.92, 0.97) - 0.01;
+    ret = c*float3(0.955, 0.93, 0.965) - 0.008;
 }"""
     p.comp = """shader_body
 {
-    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*float3(0.25, 0.2, 0.35);
+    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*float3(0.3, 0.24, 0.42);
     c += float3(0.02, 0.01, 0.03);
-""" + final(1.2) + "\n}"
+""" + final(1.4) + "\n}"
     return p
 
 

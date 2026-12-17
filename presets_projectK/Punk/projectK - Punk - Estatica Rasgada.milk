@@ -73,7 +73,7 @@ b2x=1.000000
 b3x=1.000000
 b1ed=0.250000
 wavecode_0_enabled=1
-wavecode_0_samples=200
+wavecode_0_samples=300
 wavecode_0_sep=0
 wavecode_0_bSpectrum=0
 wavecode_0_bUseDots=0
@@ -86,7 +86,7 @@ wavecode_0_g=1.000000
 wavecode_0_b=1.000000
 wavecode_0_a=1.000000
 wave_0_per_point1=x = sample;
-wave_0_per_point2=y = 0.5 + value1*(0.25 + 0.2*q1) + 0.15*sin(sample*9 + q4);
+wave_0_per_point2=y = 0.5 + value1*(0.35 + 0.25*q1) + 0.28*sin(sample*5 + q4);
 wave_0_per_point3=r = 1; g = 0.1; b = 0.55; a = 0.95;
 wavecode_1_enabled=1
 wavecode_1_samples=200
@@ -101,7 +101,7 @@ wavecode_1_r=1.000000
 wavecode_1_g=1.000000
 wavecode_1_b=1.000000
 wavecode_1_a=1.000000
-wave_1_per_point1=x = 0.5 + value2*(0.15 + 0.15*q1)*q19 + 0.3*sin(sample*7 - q4)*q19;
+wave_1_per_point1=x = 0.5 + value2*(0.25 + 0.2*q1)*q19 + 0.4*sin(sample*5 - q4)*q19;
 wave_1_per_point2=y = sample;
 wave_1_per_point3=r = 0.5; g = 1; b = 0.05; a = 0.85;
 wavecode_2_enabled=0
@@ -146,7 +146,7 @@ warp_3=`    float banda = floor(uv.y*q12);
 warp_4=`    float n = tex2D(sampler_noise_lq, float2(banda*0.037 + q13, q13*0.5)).x - 0.5;
 warp_5=`    float2 u = uv + float2(n*q14, 0.0);
 warp_6=`    float3 c = tex2D(sampler_main, u).xyz;
-warp_7=`    ret = c*float3(0.93, 0.95, 0.9) - 0.012;
+warp_7=`    ret = c*float3(0.97, 0.98, 0.95) - 0.006;
 warp_8=`}
 comp_1=`shader_body
 comp_2=`{
@@ -157,5 +157,5 @@ comp_6=`    c.g = tex2D(sampler_main, uv).y;
 comp_7=`    c.b = tex2D(sampler_main, uv - float2(off, 0.0)).z;
 comp_8=`    c += GetBlur1(uv)*float3(0.3, 0.25, 0.15);
 comp_9=`    c *= 0.900 + 0.200*min(q1, 1.0);
-comp_10=`    ret = 1.0 - exp(-c*1.35);
+comp_10=`    ret = 1.0 - exp(-c*2.0);
 comp_11=`}

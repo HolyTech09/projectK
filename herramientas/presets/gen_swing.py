@@ -184,19 +184,19 @@ def moire_largo_corto():
 
 def caleidoscopio_swing():
     p = nuevo("Caleidoscopio Swing")
-    p.base.update(decay=0.96, wave_alpha=0.0)
+    p.base.update(decay=0.965, wave_alpha=0.0)
     p.frame = ritmo() + f"""
     gi = gi + (0.006 + 0.03*q2)*dt*q10;
     {acota("gi", DOSPI)}
     q4 = gi;
-    zoom = 1.015 + 0.05*q1;
+    zoom = 1.02 + 0.05*q1;
     rot = 0.01 + 0.03*q2;
     """
     p.olas.append(Ola(samples=300, grueso=True, smoothing=0.3, por_punto="""
     t = sample*6.2832;
-    rr = 0.12 + 0.1*sin(t*3 + q4*3) + value1*0.06 + 0.05*q1;
+    rr = 0.26 + 0.16*sin(t*3 + q4*3) + value1*0.08 + 0.07*q1;
     x = 0.5 + rr*cos(t)*q19; y = 0.5 + rr*sin(t)*q19;
-    r = 1; g = 0.25 + 0.5*sin(t*3)*sin(t*3); b = 0.12; a = 0.7;
+    r = 1; g = 0.25 + 0.5*sin(t*3)*sin(t*3); b = 0.12; a = 0.95;
     """))
     p.warp = WARP_BASE.format(r=0.96, g=0.88, b=0.84, k=0.007)
     p.comp = """shader_body
@@ -207,8 +207,8 @@ def caleidoscopio_swing():
     float g = 0.7854;
     a = abs(a - g*floor(a/g) - g*0.5);
     float2 m = 0.5 + float2(cos(a), sin(a))*r*aspect.yx;
-    float3 c = tex2D(sampler_main, m).xyz + GetBlur1(m)*float3(0.4, 0.15, 0.06) + GetBlur2(m)*float3(0.2, 0.03, 0.04);
-""" + final(1.5) + "\n}"
+    float3 c = tex2D(sampler_main, m).xyz + GetBlur1(m)*float3(0.8, 0.3, 0.1) + GetBlur2(m)*float3(0.5, 0.08, 0.1);
+""" + final(1.3, 0.7) + "\n}"
     return p
 
 

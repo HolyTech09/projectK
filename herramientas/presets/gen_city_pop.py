@@ -75,7 +75,7 @@ def nuevo(titulo):
 # ---------------------------------------------------------------------------
 def espejo_de_neon():
     p = nuevo("Espejo de Neon")
-    p.base.update(decay=0.9, wave_alpha=0.0)
+    p.base.update(decay=0.94, wave_alpha=0.0)
     p.frame = ritmo() + f"""
     fa = fa + (0.005 + 0.03*q2)*dt;
     {acota("fa", DOSPI*10)}
@@ -87,7 +87,7 @@ def espejo_de_neon():
     """
     curva = """
     t = sample*6.2832;
-    rr = (0.18 + 0.08*sin(t*{k} + q4) + 0.06*q1 + value1*0.04);
+    rr = (0.3 + 0.1*sin(t*{k} + q4) + 0.08*q1 + value1*0.05);
     x = 0.5 + rr*cos(t + q5)*q19*1.4;
     y = 0.5 + rr*sin(t*{m} - q4)*q19;
     r = {r}; g = {g} + 0.3*q3; b = {b};
@@ -100,7 +100,7 @@ def espejo_de_neon():
     p.warp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    ret = c*float3(0.9, 0.86, 0.95) - 0.012;
+    ret = c*float3(0.95, 0.91, 0.97) - 0.005;
 }"""
     p.comp = """shader_body
 {
@@ -110,15 +110,15 @@ def espejo_de_neon():
     float s = 1.0472;
     float a2 = abs(an - s*floor(an/s + 0.5));
     float2 m = 0.5 + float2(cos(a2), sin(a2))*r*aspect.yx;
-    float3 c = tex2D(sampler_main, m).xyz + GetBlur1(m)*float3(0.35, 0.15, 0.45);
-    c += float3(0.0, 0.01, 0.05);
-""" + final(1.3) + "\n}"
+    float3 c = tex2D(sampler_main, m).xyz + GetBlur1(m)*float3(0.8, 0.3, 0.9) + GetBlur2(m)*float3(0.3, 0.2, 0.5);
+    c += float3(0.01, 0.02, 0.08);
+""" + final(1.6, 0.3) + "\n}"
     return p
 
 
 def tunel_de_medianoche():
     p = nuevo("Tunel de Medianoche")
-    p.base.update(decay=0.95, wave_alpha=0.0)
+    p.base.update(decay=0.96, wave_alpha=0.0)
     p.frame = ritmo() + f"""
     fa = fa + (0.004 + 0.02*q2)*dt;
     {acota("fa", DOSPI*10)}
@@ -131,29 +131,29 @@ def tunel_de_medianoche():
     """
     p.olas.append(Ola(samples=256, aditiva=True, grueso=True, smoothing=0.5, por_punto="""
     t = sample*6.2832;
-    rr = 0.05 + 0.02*q1 + value1*0.015;
+    rr = 0.14 + 0.05*q1 + value1*0.04;
     x = 0.5 + rr*cos(t)*q19*1.3;
     y = 0.5 + rr*sin(t)*q19;
     k = 0.5 + 0.5*sin(q4*3);
     r = 1; g = 0.15 + 0.4*k; b = 0.6 - 0.45*k; a = 0.7 + 0.3*q1;
     """))
-    p.olas.append(Ola(samples=128, aditiva=True, grueso=False, puntos=True, por_punto="""
+    p.olas.append(Ola(samples=256, aditiva=True, grueso=False, puntos=True, por_punto="""
     t = sample*6.2832;
-    rr = 0.1 + rand(100)*0.003;
+    rr = 0.24 + rand(100)*0.004;
     x = 0.5 + rr*cos(t*7 + q4*4)*q19;
     y = 0.5 + rr*sin(t*7 + q4*4)*q19;
-    r = 0.6; g = 0.8; b = 1; a = q3;
+    r = 0.6; g = 0.8; b = 1; a = 0.4 + 0.6*q3;
     """))
     p.warp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz;
-    ret = c*float3(0.96, 0.9, 0.97) - 0.008;
+    ret = c*float3(0.975, 0.93, 0.98) - 0.004;
 }"""
     p.comp = """shader_body
 {
-    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*float3(0.2, 0.1, 0.3);
-    c += float3(0.0, 0.01, 0.06);
-""" + final(1.3) + "\n}"
+    float3 c = tex2D(sampler_main, uv).xyz + GetBlur1(uv)*float3(0.5, 0.25, 0.6) + GetBlur2(uv)*float3(0.2, 0.1, 0.4);
+    c += float3(0.01, 0.02, 0.1);
+""" + final(1.6, 0.3) + "\n}"
     return p
 
 

@@ -432,10 +432,10 @@ def fractal_de_martillo():
     """
     p.olas.append(Ola(samples=240, aditiva=True, grueso=True, smoothing=0.3, por_punto="""
     t = sample*6.2832;
-    rr = 0.08 + 0.06*q1 + 0.06*value1;
+    rr = 0.17 + 0.08*q1 + 0.08*value1;
     x = 0.5 + rr*cos(t + q10)*q19*2;
     y = 0.5 + rr*sin(t + q10)*q19*2;
-    r = 1; g = 0.6 + 0.35*min(q1, 1); b = 0.35 + 0.4*min(q1, 1); a = 0.5 + 0.5*min(q1, 1);
+    r = 1; g = 0.6 + 0.35*min(q1, 1); b = 0.35 + 0.4*min(q1, 1); a = 0.8 + 0.2*min(q1, 1);
     """))
     p.warp = """shader_body
 {
@@ -460,13 +460,13 @@ def fractal_de_martillo():
     c = max(c, tex2D(sampler_main, u2).xyz*m2*float3(1.0, 0.35, 0.2));
     c = max(c, tex2D(sampler_main, u3).xyz*m3*float3(1.0, 0.85, 0.7));
     c = max(c, tex2D(sampler_main, u4).xyz*m4*float3(1.0, 0.5, 0.3));
-    ret = c*0.99 - 0.003;
+    ret = c*0.995 - 0.001;
 }"""
     p.comp = """shader_body
 {
     float3 c = tex2D(sampler_main, uv).xyz*1.5 + GetBlur1(uv)*1.1 + GetBlur2(uv)*float3(0.7, 0.15, 0.03);
     c = float3(c.r, c.g*(0.6 + 0.4*min(q1, 1.0)), c.b*0.5);
-""" + final(2.4, 0.8) + "\n}"
+""" + final(2.9, 0.8) + "\n}"
     return p
 
 

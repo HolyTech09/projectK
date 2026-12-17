@@ -93,26 +93,26 @@ per_frame_9=q1 = eb; q2 = em; q3 = et; q4 = fase; q5 = lenta; q6 = emp; q7 = niv
 per_frame_10=q8 = min(1/max(aspecty, 0.1), 1);
 per_frame_11=q9 = min(1/max(aspectx, 0.1), 1);
 per_frame_12=q19 = q8*q9;
-per_frame_13=q10 = 0.06 + 0.035*q1 + 0.01*q7;
+per_frame_13=q10 = 0.085 + 0.04*q1 + 0.015*q7;
 per_pixel_1=zoom = 0.995 + 0.02*q1; rot = 0.004*sin(q4*0.5);
 warp_1=`shader_body
 warp_2=`{
 warp_3=`    float2 p = (uv - 0.5)/aspect.yx;
 warp_4=`    p += 0.045*float2(sin(p.y*7.0 + q4), cos(p.x*6.0 - q5*3.0));
 warp_5=`    float f = 0.0;
-warp_6=`    float2 c0 = float2(0.55*sin(q5*0.9 + q4*0.3 + 0.0), 0.3*cos(q5*1.3 - q4*0.2 + 0.0*1.3));
+warp_6=`    float2 c0 = float2(0.6*sin(q5*0.9*1.6 + q4*0.4 + 0.0), 0.36*cos(q5*1.3*1.6 - q4*0.3 + 0.0*1.3));
 warp_7=`    float2 e0 = p - c0;
 warp_8=`    f += q10*q10/(dot(e0, e0) + 0.0005);
-warp_9=`    float2 c1 = float2(0.55*sin(q5*1.1 + q4*0.3 + 1.7), 0.3*cos(q5*0.7 - q4*0.2 + 1.7*1.3));
+warp_9=`    float2 c1 = float2(0.6*sin(q5*1.1*1.6 + q4*0.4 + 1.7), 0.36*cos(q5*0.7*1.6 - q4*0.3 + 1.7*1.3));
 warp_10=`    float2 e1 = p - c1;
 warp_11=`    f += q10*q10/(dot(e1, e1) + 0.0005);
-warp_12=`    float2 c2 = float2(0.55*sin(q5*0.6 + q4*0.3 + 3.1), 0.3*cos(q5*1.0 - q4*0.2 + 3.1*1.3));
+warp_12=`    float2 c2 = float2(0.6*sin(q5*0.6*1.6 + q4*0.4 + 3.1), 0.36*cos(q5*1.0*1.6 - q4*0.3 + 3.1*1.3));
 warp_13=`    float2 e2 = p - c2;
 warp_14=`    f += q10*q10/(dot(e2, e2) + 0.0005);
-warp_15=`    float2 c3 = float2(0.55*sin(q5*1.4 + q4*0.3 + 4.4), 0.3*cos(q5*0.9 - q4*0.2 + 4.4*1.3));
+warp_15=`    float2 c3 = float2(0.6*sin(q5*1.4*1.6 + q4*0.4 + 4.4), 0.36*cos(q5*0.9*1.6 - q4*0.3 + 4.4*1.3));
 warp_16=`    float2 e3 = p - c3;
 warp_17=`    f += q10*q10/(dot(e3, e3) + 0.0005);
-warp_18=`    float2 c4 = float2(0.55*sin(q5*0.8 + q4*0.3 + 5.5), 0.3*cos(q5*1.6 - q4*0.2 + 5.5*1.3));
+warp_18=`    float2 c4 = float2(0.6*sin(q5*0.8*1.6 + q4*0.4 + 5.5), 0.36*cos(q5*1.6*1.6 - q4*0.3 + 5.5*1.3));
 warp_19=`    float2 e4 = p - c4;
 warp_20=`    f += q10*q10/(dot(e4, e4) + 0.0005);
 warp_21=`    float borde = exp(-(f - 1.0)*(f - 1.0)*10.0);

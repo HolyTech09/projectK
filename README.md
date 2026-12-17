@@ -181,10 +181,15 @@ se generan los presets.
 
 ## Compilar e instalar
 
+**Sin compilar:** baja el `.zip` de la página de [Releases](https://github.com/HolyTech09/projectK/releases),
+descomprímelo y abre `Instalar.bat`.
+
 1. `obtener_dependencias.ps1`: descarga projectM 4.1.8 (y le aplica el parche) y GLEW 2.2.0 en
    `deps\`. El AIMP SDK se descarga a mano de aimp.ru y se descomprime en `deps\aimp_sdk`.
 2. `compilar.bat` (requiere VS 2022 Build Tools con C++, CMake y Ninja).
 3. `Instalar.bat` (pide permisos de administrador, cierra y vuelve a abrir AIMP).
+4. Para un release: `powershell -File herramientas\empaquetar.ps1 [-Version 1.0.0]` arma
+   `build\projectK-<versión>.zip` con lo ya compilado, listo para subir.
 
 Pruebas sin abrir AIMP: `build\simulador.exe <dll> <carpeta_perfil> <carpeta_salida> [opciones]`.
 Opciones: `--bpm N` (bombo y hi-hat a ese tempo), `--tono` (tono fijo), `--volumen V`,

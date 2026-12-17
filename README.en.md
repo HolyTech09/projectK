@@ -185,11 +185,16 @@ generated.
 
 ## Build and install
 
+**Without building:** download the `.zip` from the [Releases](https://github.com/HolyTech09/projectK/releases)
+page, unzip it and open `Instalar.bat`.
+
 1. `obtener_dependencias.ps1`: downloads projectM 4.1.8 (and applies the patch) and GLEW 2.2.0
    into `deps\`. The AIMP SDK must be downloaded manually from aimp.ru and extracted to
    `deps\aimp_sdk`.
 2. `compilar.bat` (requires VS 2022 Build Tools with C++, CMake and Ninja).
 3. `Instalar.bat` (asks for administrator rights, closes and reopens AIMP).
+4. For a release: `powershell -File herramientas\empaquetar.ps1 [-Version 1.0.0]` builds
+   `build\projectK-<version>.zip` from what is already compiled, ready to upload.
 
 Testing without AIMP: `build\simulador.exe <dll> <profile_folder> <output_folder> [options]`.
 Options: `--bpm N` (kick and hi-hat at that tempo), `--tono` (steady tone), `--volumen V`,

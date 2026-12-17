@@ -83,13 +83,13 @@ PISO = "col += float3(0.018, 0.004, 0.004);"
 def coagulos():
     p = nuevo("Coagulos en Fusion")
     p.frame = ritmo() + """
-    q10 = 0.06 + 0.035*q1 + 0.01*q7;
+    q10 = 0.085 + 0.04*q1 + 0.015*q7;
     """
     blobs = ""
     for i, (a, b, ph) in enumerate([(0.9, 1.3, 0.0), (1.1, 0.7, 1.7), (0.6, 1.0, 3.1),
                                     (1.4, 0.9, 4.4), (0.8, 1.6, 5.5)]):
         blobs += f"""
-    float2 c{i} = float2(0.55*sin(q5*{a} + q4*0.3 + {ph}), 0.3*cos(q5*{b} - q4*0.2 + {ph}*1.3));
+    float2 c{i} = float2(0.6*sin(q5*{a}*1.6 + q4*0.4 + {ph}), 0.36*cos(q5*{b}*1.6 - q4*0.3 + {ph}*1.3));
     float2 e{i} = p - c{i};
     f += q10*q10/(dot(e{i}, e{i}) + 0.0005);"""
     p.pixel = "zoom = 0.995 + 0.02*q1; rot = 0.004*sin(q4*0.5);"
@@ -322,17 +322,17 @@ def enjambre():
     p = nuevo("Enjambre Gangrenoso")
     p.frame = ritmo()
     p.pixel = """
-    zoom = 1.03 + 0.04*q1 - 0.02*rad;
-    rot = 0.012*sin(q4*0.5) + 0.01*q2;
-    dx = 0.003*sin(y*12 + q5*4); dy = 0.003*cos(x*10 - q5*3);
+    zoom = 1.045 + 0.05*q1 - 0.02*rad;
+    rot = 0.025*sin(q4*0.5) + 0.02*q2;
+    dx = 0.006*sin(y*12 + q5*4); dy = 0.006*cos(x*10 - q5*3);
     """
     p.figuras.append(Figura(lados=24, instancias=48, rad=0.02, aditiva=True,
                             r=0.9, g=0.08, b=0.04, a=0.9, r2=0.25, g2=0.45, b2=0.05, a2=0.3,
                             por_cuadro="""s = instance/num_inst*6.2832;
-                                          rr = 0.2 + 0.06*sin(s*5 + q4*1.5) + 0.04*sin(s*3 - q5*4) + 0.04*q1;
+                                          rr = 0.24 + 0.09*sin(s*5 + q4*1.5) + 0.06*sin(s*3 - q5*4) + 0.05*q1;
                                           x = 0.5 + rr*cos(s + q5)*q8;
                                           y = 0.5 + rr*sin(s + q5)*q9;
-                                          rad = 0.012 + 0.012*q1 + 0.006*sin(s*7 + q4);
+                                          rad = 0.02 + 0.016*q1 + 0.008*sin(s*7 + q4);
                                           g = 0.08 + 0.35*q3*abs(sin(s*11));"""))
     p.warp = """shader_body
 {

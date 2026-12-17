@@ -351,10 +351,10 @@ def pulso_de_ceniza():
     p.pixel = "zoom = zoom + 0.01*sin(ang*6 + q4*3)*rad;"
     p.figuras.append(Figura(lados=6, instancias=12, aditiva=True, rad=0.03, por_cuadro="""
     an = instance/num_inst*6.2832 + q4*2;
-    rr = 0.08 + 0.06*q7 + 0.02*q1;
+    rr = 0.13 + 0.08*q7 + 0.04*q1;
     x = 0.5 + rr*cos(an)*q8;
     y = 0.5 + rr*sin(an)*q9;
-    rad = 0.012 + 0.02*q1;
+    rad = 0.025 + 0.03*q1;
     ang = q4*3;
     r = if(instance % 2, 0.55, 0.1); g = if(instance % 2, 0.1, 0.9); b = if(instance % 2, 1, 0.6);
     a = 0.5 + 0.5*min(q7 + q1, 1);

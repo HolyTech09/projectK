@@ -64,6 +64,10 @@ Whole library: `prueba_letras.exe --lote <in.tsv> <out.tsv> [cache]` (input: pat
 album, seconds, tab-separated UTF-8); the last output column says which search step and which
 group of copies won (`diagnostico_letra()`).
 
+Release zip: `powershell -File herramientas\empaquetar.ps1 [-Version x.y.z]` ->
+`build\projectK-<version>.zip` (same layout `instalar.ps1` expects: `build\Release\*.dll/.exe`,
+cfgs, READMEs, `presets_projectK`). Publishing a GitHub release is public: ask first.
+
 Installing (`instalar.ps1` / `Instalar.bat`) **closes and reopens the user's AIMP** and writes to
 `C:\Program Files\AIMP\Plugins`. Ask the user before running it. After installing, check
 `%APPDATA%\AIMP\aimp_projectK\bitacora.txt` for "Presets cargados" and no errors.

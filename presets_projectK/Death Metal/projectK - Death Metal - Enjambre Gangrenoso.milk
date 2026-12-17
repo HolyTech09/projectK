@@ -101,10 +101,10 @@ shapecode_0_border_g=1.000000
 shapecode_0_border_b=1.000000
 shapecode_0_border_a=0.000000
 shape_0_per_frame1=s = instance/num_inst*6.2832;
-shape_0_per_frame2=rr = 0.2 + 0.06*sin(s*5 + q4*1.5) + 0.04*sin(s*3 - q5*4) + 0.04*q1;
+shape_0_per_frame2=rr = 0.24 + 0.09*sin(s*5 + q4*1.5) + 0.06*sin(s*3 - q5*4) + 0.05*q1;
 shape_0_per_frame3=x = 0.5 + rr*cos(s + q5)*q8;
 shape_0_per_frame4=y = 0.5 + rr*sin(s + q5)*q9;
-shape_0_per_frame5=rad = 0.012 + 0.012*q1 + 0.006*sin(s*7 + q4);
+shape_0_per_frame5=rad = 0.02 + 0.016*q1 + 0.008*sin(s*7 + q4);
 shape_0_per_frame6=g = 0.08 + 0.35*q3*abs(sin(s*11));
 shapecode_1_enabled=0
 shapecode_2_enabled=0
@@ -122,9 +122,9 @@ per_frame_9=q1 = eb; q2 = em; q3 = et; q4 = fase; q5 = lenta; q6 = emp; q7 = niv
 per_frame_10=q8 = min(1/max(aspecty, 0.1), 1);
 per_frame_11=q9 = min(1/max(aspectx, 0.1), 1);
 per_frame_12=q19 = q8*q9;
-per_pixel_1=zoom = 1.03 + 0.04*q1 - 0.02*rad;
-per_pixel_2=rot = 0.012*sin(q4*0.5) + 0.01*q2;
-per_pixel_3=dx = 0.003*sin(y*12 + q5*4); dy = 0.003*cos(x*10 - q5*3);
+per_pixel_1=zoom = 1.045 + 0.05*q1 - 0.02*rad;
+per_pixel_2=rot = 0.025*sin(q4*0.5) + 0.02*q2;
+per_pixel_3=dx = 0.006*sin(y*12 + q5*4); dy = 0.006*cos(x*10 - q5*3);
 warp_1=`shader_body
 warp_2=`{
 warp_3=`    float3 c = tex2D(sampler_main, uv).xyz;

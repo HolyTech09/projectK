@@ -15,6 +15,9 @@
 #include <mmdeviceapi.h>
 #include <audioclient.h>
 #include <timeapi.h>
+#include <d3d11.h>
+#include <dxgi1_2.h>
+#include <dcomp.h>
 #include <GL/glew.h>
 #include <GL/wglew.h>
 #include <projectM-4/projectM.h>
@@ -249,7 +252,12 @@ private:
     static void al_cambiar(bool, unsigned int indice, void* datos) {
         Render* r = (Render*)datos;
         char* item = projectm_playlist_item(r->pl_, indice);
-        if (item) { r->preset_ = item; projectm_playlist_free_string(item); }
+        if (item) {
+            r->preset_ = item;
+            projectm_playlist_free_string(item);
+            size_t b = r->preset_.find_last_of("\\/");
+            bitacora("Efecto: %s", r->preset_.substr(b == std::string::npos ? 0 : b + 1).c_str());
+        }
     }
 
     bool iniciar_projectm() {
@@ -323,13 +331,31 @@ private:
             max_h = std::max<int>(max_h, r.bottom - r.top);
         }
         bitacora("Monitores: %d; ventana del fondo %dx%d", (int)monitores_.size(), ww_, wh_);
-        // Salida: del tamaño de la ventana del escritorio (todos los monitores juntos).
-        glBindRenderbuffer(GL_RENDERBUFFER, rbo_salida_);
-        glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA8, std::max(1, ww_), std::max(1, wh_));
-        glBindFramebuffer(GL_FRAMEBUFFER, fbo_salida_);
-        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, rbo_salida_);
-        glBindFramebuffer(GL_FRAMEBUFFER, 0);
-        px_.assign((size_t)std::max(1, ww_) * std::max(1, wh_) * 4, 0);
+        // Mismo tamaño que antes (p. ej. al volver de una pausa): la salida sirve tal cual.
+        // Rehacerla aquí hacía parpadear el fondo cada vez que regresaba.
+        bool mismo = ww_ == salida_w_ && wh_ == salida_h_ && (gpu_ || pbo_[0]);
+        salida_w_ = ww_;
+        salida_h_ = wh_;
+        if (!mismo) {
+            // Salida: del tamaño de la ventana del escritorio (todos los monitores juntos).
+            glBindRenderbuffer(GL_RENDERBUFFER, rbo_salida_);
+            glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA8, std::max(1, ww_), std::max(1, wh_));
+            glBindFramebuffer(GL_FRAMEBUFFER, fbo_salida_);
+            glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, rbo_salida_);
+            glBindFramebuffer(GL_FRAMEBUFFER, 0);
+            // Dos buffers de lectura (PBO) que se turnan: mientras la tarjeta copia el cuadro nuevo a
+            // uno, el otro (el cuadro anterior) ya está listo para pintarse. Así el CPU no espera a la GPU.
+            if (!pbo_[0]) glGenBuffers(2, pbo_);
+            for (GLuint b : pbo_) {
+                glBindBuffer(GL_PIXEL_PACK_BUFFER, b);
+                glBufferData(GL_PIXEL_PACK_BUFFER, (GLsizeiptr)std::max(1, ww_) * std::max(1, wh_) * 4, nullptr, GL_STREAM_READ);
+        }
+        glBindBuffer(GL_PIXEL_PACK_BUFFER, 0);
+        pbo_lleno_[0] = pbo_lleno_[1] = false;
+        // Salida por la GPU (si se puede): se rehace con el tamaño nuevo.
+        soltar_gpu();
+        if (!gpu_fallo_) iniciar_gpu();
+        }
         pantallas_.clear();
         // Lienzo interno: alto = max_resolution (720 si no se dice), con la forma del monitor más grande.
         int alto = g_aj.max_resolution > 0 ? g_aj.max_resolution : 720;
@@ -348,7 +374,129 @@ private:
         }
     }
 
+    // ---- Salida por la GPU ------------------------------------------------------------------
+    // DirectComposition + D3D11: OpenGL escribe el cuadro directo en una textura de D3D
+    // (WGL_NV_DX_interop, lo tienen NVIDIA, AMD e Intel) y DirectComposition la pone en la ventana
+    // del escritorio. Sin copiar al CPU ni pintar con GDI. Si algo falla, se usa GDI.
+    template <class T> static void soltar(T*& p) { if (p) { p->Release(); p = nullptr; } }
+
+    void soltar_gpu() {
+        if (interop_) {
+            if (interop_tex_) wglDXUnregisterObjectNV(interop_, interop_tex_);
+            wglDXCloseDeviceNV(interop_);
+        }
+        interop_ = interop_tex_ = nullptr;
+        if (fbo_gpu_) glDeleteFramebuffers(1, &fbo_gpu_);
+        if (gl_tex_) glDeleteTextures(1, &gl_tex_);
+        fbo_gpu_ = gl_tex_ = 0;
+        if (dtarget_) dtarget_->SetRoot(nullptr);
+        if (dcomp_) dcomp_->Commit();
+        soltar(dvisual_); soltar(dtarget_); soltar(dcomp_); soltar(tex_); soltar(cadena_); soltar(d3c_); soltar(d3d_);
+        gpu_ = false;
+    }
+
+    bool fallo_gpu(const char* paso, HRESULT hr) {
+        bitacora("GPU: falló %s (0x%08lX); se pinta con GDI", paso, (unsigned long)hr);
+        soltar_gpu();
+        gpu_fallo_ = true;
+        return false;
+    }
+
+    bool iniciar_gpu() {
+        if (g_aj.gdi) { bitacora("Salida con GDI (gdi=1 en el .cfg)"); gpu_fallo_ = true; return false; }
+        if (!WGLEW_NV_DX_interop || !wglDXOpenDeviceNV) return fallo_gpu("WGL_NV_DX_interop (el driver no lo tiene)", 0);
+        HRESULT hr = D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr, D3D11_CREATE_DEVICE_BGRA_SUPPORT,
+                                       nullptr, 0, D3D11_SDK_VERSION, &d3d_, nullptr, &d3c_);
+        if (FAILED(hr)) return fallo_gpu("D3D11CreateDevice", hr);
+        IDXGIDevice* dx = nullptr;
+        IDXGIAdapter* ad = nullptr;
+        IDXGIFactory2* fa = nullptr;
+        hr = d3d_->QueryInterface(IID_PPV_ARGS(&dx));
+        if (SUCCEEDED(hr)) hr = dx->GetAdapter(&ad);
+        if (SUCCEEDED(hr)) hr = ad->GetParent(IID_PPV_ARGS(&fa));
+        if (SUCCEEDED(hr)) {
+            DXGI_SWAP_CHAIN_DESC1 sd{};
+            sd.Width = (UINT)std::max(1, ww_);
+            sd.Height = (UINT)std::max(1, wh_);
+            sd.Format = DXGI_FORMAT_B8G8R8A8_UNORM;
+            sd.SampleDesc.Count = 1;
+            sd.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
+            sd.BufferCount = 2;
+            sd.SwapEffect = DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL;
+            sd.AlphaMode = DXGI_ALPHA_MODE_IGNORE;
+            hr = fa->CreateSwapChainForComposition(d3d_, &sd, nullptr, &cadena_);
+        }
+        const char* paso = "la cadena de DXGI";
+        if (SUCCEEDED(hr)) { paso = "DCompositionCreateDevice"; hr = DCompositionCreateDevice(dx, IID_PPV_ARGS(&dcomp_)); }
+        soltar(fa); soltar(ad); soltar(dx);
+        if (FAILED(hr)) return fallo_gpu(paso, hr);
+        hr = dcomp_->CreateTargetForHwnd(hwnd_, TRUE, &dtarget_);
+        if (FAILED(hr)) return fallo_gpu("CreateTargetForHwnd", hr);
+        if (FAILED(hr = dcomp_->CreateVisual(&dvisual_))) return fallo_gpu("CreateVisual", hr);
+        if (FAILED(hr = dvisual_->SetContent(cadena_))) return fallo_gpu("SetContent", hr);
+        if (FAILED(hr = dtarget_->SetRoot(dvisual_))) return fallo_gpu("SetRoot", hr);
+        if (FAILED(hr = dcomp_->Commit())) return fallo_gpu("Commit", hr);
+        D3D11_TEXTURE2D_DESC td{};
+        td.Width = (UINT)std::max(1, ww_);
+        td.Height = (UINT)std::max(1, wh_);
+        td.MipLevels = td.ArraySize = 1;
+        td.Format = DXGI_FORMAT_B8G8R8A8_UNORM;
+        td.SampleDesc.Count = 1;
+        td.Usage = D3D11_USAGE_DEFAULT;
+        td.BindFlags = D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE;
+        if (FAILED(hr = d3d_->CreateTexture2D(&td, nullptr, &tex_))) return fallo_gpu("CreateTexture2D", hr);
+        interop_ = wglDXOpenDeviceNV(d3d_);
+        if (!interop_) return fallo_gpu("wglDXOpenDeviceNV", (HRESULT)GetLastError());
+        glGenTextures(1, &gl_tex_);
+        interop_tex_ = wglDXRegisterObjectNV(interop_, tex_, gl_tex_, GL_TEXTURE_2D, WGL_ACCESS_WRITE_DISCARD_NV);
+        if (!interop_tex_) return fallo_gpu("wglDXRegisterObjectNV", (HRESULT)GetLastError());
+        glGenFramebuffers(1, &fbo_gpu_);
+        if (!wglDXLockObjectsNV(interop_, 1, &interop_tex_)) return fallo_gpu("wglDXLockObjectsNV", (HRESULT)GetLastError());
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo_gpu_);
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, gl_tex_, 0);
+        GLenum st = glCheckFramebufferStatus(GL_FRAMEBUFFER);
+        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        wglDXUnlockObjectsNV(interop_, 1, &interop_tex_);
+        if (st != GL_FRAMEBUFFER_COMPLETE) return fallo_gpu("el framebuffer de la textura compartida", (HRESULT)st);
+        gpu_ = true;
+        bitacora("Salida por la GPU (DirectComposition), sin GDI: %dx%d", ww_, wh_);
+        return true;
+    }
+
+    // Copia el lienzo a cada monitor dentro de la textura compartida y la presenta.
+    bool presentar_gpu() {
+        if (!wglDXLockObjectsNV(interop_, 1, &interop_tex_)) return fallo_gpu("wglDXLockObjectsNV", (HRESULT)GetLastError());
+        glBindFramebuffer(GL_READ_FRAMEBUFFER, fbo_);
+        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, fbo_gpu_);
+        glViewport(0, 0, ww_, wh_);
+        glClearColor(0, 0, 0, 1);
+        glClear(GL_COLOR_BUFFER_BIT);
+        for (const Rect& m : monitores_) {
+            int mw = m.x1 - m.x0, mh = m.y1 - m.y0;
+            if (mw <= 0 || mh <= 0) continue;
+            int sw = lw_, sh = lh_;
+            if ((double)lw_ / lh_ > (double)mw / mh) sw = (int)std::lround((double)lh_ * mw / mh);
+            else sh = (int)std::lround((double)lw_ * mh / mw);
+            int sx = (lw_ - sw) / 2, sy = (lh_ - sh) / 2;
+            // La fila 0 de la textura de D3D es la de arriba de la pantalla: se voltea en Y.
+            glBlitFramebuffer(sx, sy, sx + sw, sy + sh, m.x0, m.y1, m.x1, m.y0, GL_COLOR_BUFFER_BIT, GL_LINEAR);
+        }
+        glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
+        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+        wglDXUnlockObjectsNV(interop_, 1, &interop_tex_);
+        ID3D11Texture2D* bb = nullptr;
+        HRESULT hr = cadena_->GetBuffer(0, IID_PPV_ARGS(&bb));
+        if (FAILED(hr)) return fallo_gpu("GetBuffer", hr);
+        d3c_->CopyResource(bb, tex_);
+        bb->Release();
+        hr = cadena_->Present(0, 0);
+        if (FAILED(hr)) return fallo_gpu("Present", hr);
+        return true;
+    }
+
     void copiar_a_monitores() {
+        if (gpu_ && presentar_gpu()) return;
+        if (gpu_fallo_ && !aviso_gdi_) { aviso_gdi_ = true; relayout = true; return; }   // rehacer la salida GDI
         glBindFramebuffer(GL_READ_FRAMEBUFFER, fbo_);
         glBindFramebuffer(GL_DRAW_FRAMEBUFFER, fbo_salida_);
         glViewport(0, 0, ww_, wh_);
@@ -365,16 +513,32 @@ private:
             // OpenGL cuenta Y desde abajo.
             glBlitFramebuffer(sx, sy, sx + sw, sy + sh, m.x0, wh_ - m.y1, m.x1, wh_ - m.y0, GL_COLOR_BUFFER_BIT, GL_LINEAR);
         }
-        // Leer el cuadro y pasarlo a la ventana del escritorio.
+        // Alfa a 255 (en una ventana layered, GDI respeta el canal alfa de algunos efectos). Se hace
+        // en la GPU: borrar solo el canal alfa.
+        glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_TRUE);
+        glClearColor(0, 0, 0, 1);
+        glClear(GL_COLOR_BUFFER_BIT);
+        glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+        // Pedir la copia del cuadro nuevo al buffer actual (no espera) y pintar el del cuadro anterior.
         glBindFramebuffer(GL_READ_FRAMEBUFFER, fbo_salida_);
         glReadBuffer(GL_COLOR_ATTACHMENT0);
         glPixelStorei(GL_PACK_ALIGNMENT, 4);
-        glReadPixels(0, 0, ww_, wh_, GL_BGRA, GL_UNSIGNED_BYTE, px_.data());
+        glBindBuffer(GL_PIXEL_PACK_BUFFER, pbo_[pbo_i_]);
+        glReadPixels(0, 0, ww_, wh_, GL_BGRA, GL_UNSIGNED_BYTE, nullptr);
+        pbo_lleno_[pbo_i_] = true;
+        glFlush();
         glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
         glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
-        // Alfa a 255: en una ventana layered, GDI respeta el canal alfa de algunos efectos.
-        uint32_t* p = (uint32_t*)px_.data();
-        for (size_t i = 0, n = (size_t)ww_ * wh_; i < n; i++) p[i] |= 0xFF000000u;
+        pbo_i_ ^= 1;
+        if (!pbo_lleno_[pbo_i_]) { glBindBuffer(GL_PIXEL_PACK_BUFFER, 0); return; }   // primer cuadro
+        glBindBuffer(GL_PIXEL_PACK_BUFFER, pbo_[pbo_i_]);
+        const void* px = glMapBuffer(GL_PIXEL_PACK_BUFFER, GL_READ_ONLY);
+        if (px) pintar(px);
+        glUnmapBuffer(GL_PIXEL_PACK_BUFFER);
+        glBindBuffer(GL_PIXEL_PACK_BUFFER, 0);
+    }
+
+    void pintar(const void* px) {
         BITMAPINFO bi{};
         bi.bmiHeader.biSize = sizeof bi.bmiHeader;
         bi.bmiHeader.biWidth = ww_;
@@ -382,17 +546,19 @@ private:
         bi.bmiHeader.biPlanes = 1;
         bi.bmiHeader.biBitCount = 32;
         bi.bmiHeader.biCompression = BI_RGB;
-        guardar_captura_diagnostico(bi);
+        guardar_captura_diagnostico(bi, px);
+        double t0 = ms_ahora();
         HDC d = GetDC(hwnd_);
         if (d) {
-            SetDIBitsToDevice(d, 0, 0, ww_, wh_, 0, 0, 0, wh_, px_.data(), &bi, DIB_RGB_COLORS);
+            SetDIBitsToDevice(d, 0, 0, ww_, wh_, 0, 0, 0, wh_, px, &bi, DIB_RGB_COLORS);
             ReleaseDC(hwnd_, d);
         }
+        t_pintar_ = ms_ahora() - t0;
     }
 
     // Diagnóstico: PROJECTK_FONDO_CAPTURA=<ruta> guarda los cuadros 150, 300, 450 y 600 (cada ~5 s)
     // como <ruta>_1.bmp ... _4.bmp, tal como se mandan al escritorio. Sirve para revisar sin ver la pantalla.
-    void guardar_captura_diagnostico(const BITMAPINFO& bi) {
+    void guardar_captura_diagnostico(const BITMAPINFO& bi, const void* px) {
         if (++cuadros_ % 150 != 0 || cuadros_ > 600) return;
         wchar_t base[MAX_PATH] = {};
         if (!GetEnvironmentVariableW(L"PROJECTK_FONDO_CAPTURA", base, MAX_PATH)) return;
@@ -403,10 +569,11 @@ private:
         BITMAPFILEHEADER fh{};
         fh.bfType = 0x4D42;
         fh.bfOffBits = sizeof fh + sizeof bi.bmiHeader;
-        fh.bfSize = fh.bfOffBits + (DWORD)px_.size();
+        DWORD tam = (DWORD)ww_ * wh_ * 4;
+        fh.bfSize = fh.bfOffBits + tam;
         fwrite(&fh, sizeof fh, 1, f);
         fwrite(&bi.bmiHeader, sizeof bi.bmiHeader, 1, f);
-        fwrite(px_.data(), 1, px_.size(), f);
+        fwrite(px, 1, tam, f);
         fclose(f);
         bitacora("Captura de diagnóstico guardada (%s)", preset_.c_str());
     }
@@ -428,12 +595,29 @@ private:
             auto f = [&] { projectm_playlist_play_next(pl_, false); };
             if (!proteger(f, &codigo)) { fallo(codigo, "al cambiar de efecto"); return; }
         }
+        double ta = ms_ahora();
         auto audio = [&] { dar_audio(); };
         if (!proteger(audio, &codigo)) { fallo(codigo, "al pasar el audio"); return; }
+        t_audio_ += ms_ahora() - ta;
         projectm_target_fbo = fbo_;
         auto dibujar = [&] { projectm_opengl_render_frame(pm_); };
+        double t0 = ms_ahora();
         if (!proteger(dibujar, &codigo)) { fallo(codigo, "al dibujar"); return; }
+        double t1 = ms_ahora();
         copiar_a_monitores();
+        double t2 = ms_ahora();
+        // Diagnóstico de tiempos: cada 300 cuadros, en la bitácora (solo con PROJECTK_FONDO_TIEMPOS).
+        static const bool medir = GetEnvironmentVariableW(L"PROJECTK_FONDO_TIEMPOS", nullptr, 0) > 0;
+        if (medir) {
+            t_dibujo_ += t1 - t0; t_copia_ += t2 - t1; t_pintar_acum_ += t_pintar_; n_medidos_++;
+            if (n_medidos_ == 300) {
+                double ahora = ms_ahora();
+                bitacora("Tiempos por cuadro: audio %.2f ms, projectM %.2f ms, copiar+pintar %.2f ms (GDI %.2f ms); %.1f cuadros/s",
+                         t_audio_ / 300, t_dibujo_ / 300, t_copia_ / 300, t_pintar_acum_ / 300, 300000.0 / (ahora - t_inicio_));
+                t_inicio_ = ahora;
+                t_audio_ = t_dibujo_ = t_copia_ = t_pintar_acum_ = 0; n_medidos_ = 0;
+            }
+        }
     }
 
     // Un crash en un preset: se anota y se salta a otro. Si truena demasiado, se detiene.
@@ -485,6 +669,7 @@ private:
             if (pm_) projectm_destroy(pm_);
         };
         proteger(limpiar, &codigo);
+        soltar_gpu();
         wglMakeCurrent(nullptr, nullptr);
         if (rc_) wglDeleteContext(rc_);
         ReleaseDC(oculta_, dc_);
@@ -496,7 +681,28 @@ private:
     HWND oculta_ = nullptr;   // ventana oculta de este hilo, solo para el contexto OpenGL
     HDC dc_ = nullptr;
     GLuint fbo_salida_ = 0, rbo_salida_ = 0;
-    std::vector<unsigned char> px_;
+    static double ms_ahora() {
+        LARGE_INTEGER f, t;
+        QueryPerformanceFrequency(&f);
+        QueryPerformanceCounter(&t);
+        return t.QuadPart * 1000.0 / f.QuadPart;
+    }
+    double t_audio_ = 0, t_inicio_ = 0, t_dibujo_ = 0, t_copia_ = 0, t_pintar_ = 0, t_pintar_acum_ = 0;
+    int n_medidos_ = 0;
+    ID3D11Device* d3d_ = nullptr;
+    ID3D11DeviceContext* d3c_ = nullptr;
+    IDXGISwapChain1* cadena_ = nullptr;
+    IDCompositionDevice* dcomp_ = nullptr;
+    IDCompositionTarget* dtarget_ = nullptr;
+    IDCompositionVisual* dvisual_ = nullptr;
+    ID3D11Texture2D* tex_ = nullptr;
+    HANDLE interop_ = nullptr, interop_tex_ = nullptr;
+    GLuint gl_tex_ = 0, fbo_gpu_ = 0;
+    bool gpu_ = false, gpu_fallo_ = false, aviso_gdi_ = false;
+    int salida_w_ = 0, salida_h_ = 0;
+    GLuint pbo_[2] = {};
+    bool pbo_lleno_[2] = {};
+    int pbo_i_ = 0;
     int cuadros_ = 0;
     HGLRC rc_ = nullptr;
     GLuint fbo_ = 0, rbo_ = 0;
@@ -600,11 +806,15 @@ static bool arrancar_fondo() {
 // exclusivos, presentaciones) y si la ventana activa tapa su monitor entero (videos de YouTube,
 // juegos en ventana sin bordes).
 // ---------------------------------------------------------------------------
-static bool hay_pantalla_completa() {
+// motivo: qué la causó (para la bitácora).
+static bool hay_pantalla_completa(std::wstring& motivo) {
     QUERY_USER_NOTIFICATION_STATE st{};
     if (SUCCEEDED(SHQueryUserNotificationState(&st)) &&
-        (st == QUNS_RUNNING_D3D_FULL_SCREEN || st == QUNS_BUSY || st == QUNS_PRESENTATION_MODE))
+        (st == QUNS_RUNNING_D3D_FULL_SCREEN || st == QUNS_BUSY || st == QUNS_PRESENTATION_MODE)) {
+        motivo = st == QUNS_RUNNING_D3D_FULL_SCREEN ? L"juego o video en pantalla completa (D3D)"
+               : st == QUNS_BUSY ? L"Windows dice \"ocupado\" (app en pantalla completa)" : L"modo presentación";
         return true;
+    }
     HWND fg = GetForegroundWindow();
     if (!fg || fg == g_control || IsIconic(fg)) return false;
     wchar_t clase[64] = {};
@@ -616,8 +826,29 @@ static bool hay_pantalla_completa() {
     if (!GetWindowRect(fg, &w)) return false;
     MONITORINFO mi{sizeof mi};
     if (!GetMonitorInfoW(MonitorFromWindow(fg, MONITOR_DEFAULTTONEAREST), &mi)) return false;
-    return w.left <= mi.rcMonitor.left && w.top <= mi.rcMonitor.top && w.right >= mi.rcMonitor.right &&
-           w.bottom >= mi.rcMonitor.bottom;
+    bool cubre = w.left <= mi.rcMonitor.left && w.top <= mi.rcMonitor.top && w.right >= mi.rcMonitor.right &&
+                 w.bottom >= mi.rcMonitor.bottom;
+    if (cubre) {
+        wchar_t titulo[128] = {}, exe[MAX_PATH] = {};
+        GetWindowTextW(fg, titulo, 128);
+        DWORD pid = 0;
+        GetWindowThreadProcessId(fg, &pid);
+        if (HANDLE h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid)) {
+            DWORD n = MAX_PATH;
+            QueryFullProcessImageNameW(h, 0, exe, &n);
+            CloseHandle(h);
+        }
+        const wchar_t* base = wcsrchr(exe, L'\\');
+        // Capas transparentes del propio Windows que cubren la pantalla sin taparla: el control
+        // multimedia que sale al cambiar de canción (XamlExplorerHostIslandWindow de explorer),
+        // Alt+Tab, el menú Inicio, la búsqueda. No son juegos ni videos.
+        static const wchar_t* shell[] = {L"explorer.exe", L"ShellExperienceHost.exe", L"StartMenuExperienceHost.exe",
+                                         L"SearchHost.exe", L"SearchApp.exe", L"ShellHost.exe"};
+        for (const wchar_t* x : shell)
+            if (!_wcsicmp(base ? base + 1 : exe, x)) return false;
+        motivo = std::wstring(L"ventana que cubre el monitor: ") + (base ? base + 1 : exe) + L", clase " + clase + L", \"" + titulo + L"\"";
+    }
+    return cubre;
 }
 
 // ---------------------------------------------------------------------------
@@ -749,7 +980,9 @@ static LRESULT CALLBACK proc_control(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_TIMER:
         if (w == TIMER_REVISAR) {
             if (g_render) {
-                bool pc = hay_pantalla_completa();
+                std::wstring motivo;
+                bool pc = hay_pantalla_completa(motivo);
+                if (pc && !g_render->pausado_pantalla) bitacora("Pausa por: %s", a_utf8(motivo).c_str());
                 if (pc != g_render->pausado_pantalla) g_render->pausado_pantalla = pc;
             }
             // Si explorer cambió el WorkerW (por ejemplo, al cambiar la imagen de fondo), volver a montarse.

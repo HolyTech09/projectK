@@ -66,6 +66,7 @@ Ajustes Ajustes::leer(const std::wstring& archivo) {
         else if (k == "hardcut")              a.hardcut = d != 0;
         else if (k == "shuffle")              a.shuffle = d != 0;
         else if (k == "fps_max")              a.fps_max = std::max(0, (int)d);
+        else if (k == "gdi")                  a.gdi = d != 0;
         else if (k == "max_crashes")          a.max_crashes = std::max(1, (int)d);
         else if (k == "audio_delay_ms")       a.audio_delay_ms = std::clamp((int)d, 0, 400);
         else if (k == "debug_audio")          a.debug_audio = std::clamp((int)d, 0, 2);

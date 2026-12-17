@@ -15,6 +15,7 @@
 #include <mmdeviceapi.h>
 #include <audioclient.h>
 #include <timeapi.h>
+#include <dwmapi.h>
 #include <d3d11.h>
 #include <dxgi1_2.h>
 #include <dcomp.h>
@@ -86,9 +87,14 @@ public:
         return n;
     }
     void vaciar() { std::lock_guard<std::mutex> g(m_); anillo_.clear(); }
+    // Milisegundos desde el último sonido audible (para bajar los cuadros por segundo en silencio).
+    ULONGLONG ms_sin_sonido() const { return GetTickCount64() - ultimo_sonido_; }
 
 private:
     void meter(const float* lr, size_t cuadros) {
+        float pico = 0;
+        for (size_t i = 0; i < cuadros * 2; i++) pico = std::max(pico, std::fabs(lr[i]));
+        if (pico > 0.002f) ultimo_sonido_ = GetTickCount64();
         std::lock_guard<std::mutex> g(m_);
         anillo_.insert(anillo_.end(), lr, lr + cuadros * 2);
         const size_t max = 48000 * 2;   // ~1 s: si el render se atrasa, se tira lo viejo
@@ -183,6 +189,7 @@ private:
 
     std::thread hilo_;
     std::atomic<bool> salir_{false};
+    std::atomic<ULONGLONG> ultimo_sonido_{0};
     std::mutex m_;
     std::vector<float> anillo_;
 };
@@ -642,12 +649,15 @@ private:
         LARGE_INTEGER fq, t0;
         QueryPerformanceFrequency(&fq);
         QueryPerformanceCounter(&t0);
+        // Sin sonido por más de 5 s: 10 cuadros por segundo (los efectos se mueven lento igual).
+        const double periodo_callado = 1000.0 / std::min(10, fps());
+        bool callado = false;
         double siguiente_ms = 0;
         bool estaba_pausado = false;
         while (!salir) {
             bool pausa = pausado_usuario || pausado_pantalla || rendido_;
             if (pausa) {
-                if (!estaba_pausado) bitacora(rendido_ ? "Detenido" : pausado_pantalla ? "Pausa: pantalla completa" : "Pausa del usuario");
+                if (!estaba_pausado) bitacora(rendido_ ? "Detenido" : pausado_pantalla ? "Pausa: no se ve el escritorio" : "Pausa del usuario");
                 estaba_pausado = true;
                 g_audio.vaciar();   // al volver, nada de sonido viejo
                 Sleep(200);
@@ -655,11 +665,16 @@ private:
             }
             if (estaba_pausado) { bitacora("Sigue"); estaba_pausado = false; relayout = true; }
             un_cuadro();
+            bool callado_ahora = g_audio.ms_sin_sonido() > 5000;
+            if (callado_ahora != callado) {
+                callado = callado_ahora;
+                bitacora(callado ? "Sin sonido: %d cuadros/s" : "Con sonido: %d cuadros/s", callado ? std::min(10, fps()) : fps());
+            }
             // Ritmo fijo: dormir hasta el siguiente cuadro.
             LARGE_INTEGER t;
             QueryPerformanceCounter(&t);
             double ahora = (t.QuadPart - t0.QuadPart) * 1000.0 / fq.QuadPart;
-            siguiente_ms = std::max(siguiente_ms + periodo, ahora);
+            siguiente_ms = std::max(siguiente_ms + (callado ? periodo_callado : periodo), ahora);
             double falta = siguiente_ms - ahora;
             if (falta > 1) Sleep((DWORD)falta);
         }
@@ -806,6 +821,55 @@ static bool arrancar_fondo() {
 // exclusivos, presentaciones) y si la ventana activa tapa su monitor entero (videos de YouTube,
 // juegos en ventana sin bordes).
 // ---------------------------------------------------------------------------
+// Nombre del .exe dueño de una ventana ("explorer.exe").
+static std::wstring exe_de(HWND h) {
+    wchar_t exe[MAX_PATH] = {};
+    DWORD pid = 0;
+    GetWindowThreadProcessId(h, &pid);
+    if (HANDLE p = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid)) {
+        DWORD n = MAX_PATH;
+        QueryFullProcessImageNameW(p, 0, exe, &n);
+        CloseHandle(p);
+    }
+    const wchar_t* base = wcsrchr(exe, L'\\');
+    return base ? base + 1 : exe;
+}
+
+// Capas transparentes del propio Windows que cubren la pantalla sin taparla: el control
+// multimedia que sale al cambiar de canción (XamlExplorerHostIslandWindow de explorer),
+// Alt+Tab, el menú Inicio, la búsqueda. No son juegos ni videos.
+static bool es_del_shell(const std::wstring& exe) {
+    static const wchar_t* shell[] = {L"explorer.exe", L"ShellExperienceHost.exe", L"StartMenuExperienceHost.exe",
+                                     L"SearchHost.exe", L"SearchApp.exe", L"ShellHost.exe"};
+    for (const wchar_t* x : shell)
+        if (!_wcsicmp(exe.c_str(), x)) return true;
+    return false;
+}
+
+// ¿Todos los monitores están tapados por ventanas maximizadas? Entonces nadie ve el fondo.
+static bool escritorio_tapado(std::wstring& motivo) {
+    struct Datos { std::vector<HMONITOR> tapados; std::wstring quien; } d;
+    EnumWindows([](HWND h, LPARAM p) -> BOOL {
+        Datos& d = *(Datos*)p;
+        if (!IsWindowVisible(h) || IsIconic(h) || !IsZoomed(h) || h == g_control) return TRUE;
+        BOOL oculta = FALSE;   // ventanas "camufladas" (en otro escritorio virtual, apps suspendidas)
+        if (SUCCEEDED(DwmGetWindowAttribute(h, DWMWA_CLOAKED, &oculta, sizeof oculta)) && oculta) return TRUE;
+        std::wstring exe = exe_de(h);
+        if (es_del_shell(exe)) return TRUE;
+        HMONITOR m = MonitorFromWindow(h, MONITOR_DEFAULTTONULL);
+        if (m && std::find(d.tapados.begin(), d.tapados.end(), m) == d.tapados.end()) {
+            d.tapados.push_back(m);
+            if (!d.quien.empty()) d.quien += L", ";
+            d.quien += exe;
+        }
+        return TRUE;
+    }, (LPARAM)&d);
+    int monitores = GetSystemMetrics(SM_CMONITORS);
+    if ((int)d.tapados.size() < std::max(1, monitores)) return false;
+    motivo = L"ventanas maximizadas tapan el escritorio (" + d.quien + L")";
+    return true;
+}
+
 // motivo: qué la causó (para la bitácora).
 static bool hay_pantalla_completa(std::wstring& motivo) {
     QUERY_USER_NOTIFICATION_STATE st{};
@@ -829,24 +893,11 @@ static bool hay_pantalla_completa(std::wstring& motivo) {
     bool cubre = w.left <= mi.rcMonitor.left && w.top <= mi.rcMonitor.top && w.right >= mi.rcMonitor.right &&
                  w.bottom >= mi.rcMonitor.bottom;
     if (cubre) {
-        wchar_t titulo[128] = {}, exe[MAX_PATH] = {};
+        wchar_t titulo[128] = {};
         GetWindowTextW(fg, titulo, 128);
-        DWORD pid = 0;
-        GetWindowThreadProcessId(fg, &pid);
-        if (HANDLE h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid)) {
-            DWORD n = MAX_PATH;
-            QueryFullProcessImageNameW(h, 0, exe, &n);
-            CloseHandle(h);
-        }
-        const wchar_t* base = wcsrchr(exe, L'\\');
-        // Capas transparentes del propio Windows que cubren la pantalla sin taparla: el control
-        // multimedia que sale al cambiar de canción (XamlExplorerHostIslandWindow de explorer),
-        // Alt+Tab, el menú Inicio, la búsqueda. No son juegos ni videos.
-        static const wchar_t* shell[] = {L"explorer.exe", L"ShellExperienceHost.exe", L"StartMenuExperienceHost.exe",
-                                         L"SearchHost.exe", L"SearchApp.exe", L"ShellHost.exe"};
-        for (const wchar_t* x : shell)
-            if (!_wcsicmp(base ? base + 1 : exe, x)) return false;
-        motivo = std::wstring(L"ventana que cubre el monitor: ") + (base ? base + 1 : exe) + L", clase " + clase + L", \"" + titulo + L"\"";
+        std::wstring exe = exe_de(fg);
+        if (es_del_shell(exe)) return false;
+        motivo = L"ventana que cubre el monitor: " + exe + L", clase " + clase + L", \"" + titulo + L"\"";
     }
     return cubre;
 }
@@ -981,7 +1032,7 @@ static LRESULT CALLBACK proc_control(HWND h, UINT m, WPARAM w, LPARAM l) {
         if (w == TIMER_REVISAR) {
             if (g_render) {
                 std::wstring motivo;
-                bool pc = hay_pantalla_completa(motivo);
+                bool pc = hay_pantalla_completa(motivo) || escritorio_tapado(motivo);
                 if (pc && !g_render->pausado_pantalla) bitacora("Pausa por: %s", a_utf8(motivo).c_str());
                 if (pc != g_render->pausado_pantalla) g_render->pausado_pantalla = pc;
             }

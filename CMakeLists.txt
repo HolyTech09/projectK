@@ -71,7 +71,7 @@ target_compile_definitions(projectK_Fondo PRIVATE UNICODE _UNICODE NOMINMAX WIN3
 target_compile_options(projectK_Fondo PRIVATE /utf-8 /W3)
 target_link_libraries(projectK_Fondo PRIVATE
     libprojectM::playlist libprojectM::projectM
-    GLEW::glew_s OpenGL::GL gdi32 user32 shell32 ole32 winmm advapi32 d3d11 dxgi dcomp)
+    GLEW::glew_s OpenGL::GL gdi32 user32 shell32 ole32 winmm advapi32 d3d11 dxgi dcomp dwmapi)
 
 # Prueba de la búsqueda de letras (LRCLIB + caché) sin AIMP.
 add_executable(prueba_letras test/prueba_letras.cpp src/letras_red.cpp src/ajustes.cpp)

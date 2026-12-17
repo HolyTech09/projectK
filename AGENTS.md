@@ -59,6 +59,9 @@ python herramientas\validar.py presets_projectK\Salsa  # preset metrics + thumbn
 
 Lyrics without AIMP: `build\prueba_letras.exe "<artist>" "<title>" <seconds> ["<file>"] [cache]`
 (build it with `cmake --build build --target prueba_letras`).
+Whole library: `prueba_letras.exe --lote <in.tsv> <out.tsv> [cache]` (input: path, artist, title,
+album, seconds, tab-separated UTF-8); the last output column says which search step and which
+group of copies won (`diagnostico_letra()`).
 
 Installing (`instalar.ps1` / `Instalar.bat`) **closes and reopens the user's AIMP** and writes to
 `C:\Program Files\AIMP\Plugins`. Ask the user before running it. After installing, check

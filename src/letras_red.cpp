@@ -291,6 +291,8 @@ std::vector<double> huella(const std::string& lrc) {
 // que difieren uno o dos segundos, y a veces con la duración de otra versión (salsa vs. balada).
 // Se agrupan las copias casi idénticas y gana el grupo cuya duración típica cuadra con la canción;
 // dentro de él, la copia con más gemelas: así una copia mal sincronizada no pasa.
+thread_local std::string t_diag;   // ver diagnostico_letra()
+
 const Valor* elegir(const Valor& lista, double duracion, double tolerancia) {
     std::vector<const Valor*> sincs;
     std::vector<std::vector<double>> huellas;
@@ -341,14 +343,23 @@ const Valor* elegir(const Valor& lista, double duracion, double tolerancia) {
         // a menos de 1 s de la mejor, la que tiene más gemelas; empate: duración propia más parecida.
         double mejor_fam = *std::min_element(dif_familia.begin(), dif_familia.end());
         const Valor* mejor = nullptr;
+        size_t im = 0;
         double mejor_puntos = 1e18;
         for (size_t i = 0; i < sincs.size(); i++) {
             if (dif_familia[i] > mejor_fam + 1.0) continue;
             double puntos = -100.0 * votos[i] + (duracion > 0 ? std::fabs(sincs[i]->numero("duration") - duracion) : 0);
-            if (puntos < mejor_puntos) { mejor_puntos = puntos; mejor = sincs[i]; }
+            if (puntos < mejor_puntos) { mejor_puntos = puntos; mejor = sincs[i]; im = i; }
         }
+        // Diagnóstico: la otra familia más cercana (con tiempos distintos a la elegida).
+        double otra = -1;
+        for (size_t i = 0; i < sincs.size(); i++)
+            if (!parecidas(huellas[i], huellas[im]) && (otra < 0 || dif_familia[i] < otra)) otra = dif_familia[i];
+        char b[160];
+        sprintf_s(b, "copias=%zu gemelas=%d dif_familia=%.1f otra_familia=%.1f", sincs.size(), votos[im], dif_familia[im], otra);
+        t_diag += b;
         return mejor;
     }
+    t_diag += sincs.size() == 1 ? "copias=1" : "copias=0";
     const Valor* mejor = nullptr;
     double mejor_puntos = 1e18;
     for (const Valor& v : lista.lista) {
@@ -446,6 +457,7 @@ void adivinar_de_archivo(const std::wstring& archivo, std::wstring& artista, std
 
 Letra buscar_letra(const Cancion& c, const std::wstring& carpeta_cache, bool ignorar_cache, bool solo_cache) {
     Letra l;
+    t_diag.clear();
     std::wstring artista = recortar(c.artista), titulo = recortar(c.titulo);
     // Etiquetas malas: sin título, o título que es el nombre del archivo ("Pista 01", "Track 5").
     std::wstring art_arch, tit_arch;
@@ -480,6 +492,7 @@ Letra buscar_letra(const Cancion& c, const std::wstring& carpeta_cache, bool ign
         Valor v;
         if (obtener("/api/search?track_name=" + codificar_url(titulo) + "&artist_name=" + codificar_url(artista), v) &&
             v.tipo == Valor::LISTA) {
+            t_diag = "paso=1 ";
             const Valor* m = elegir(v, c.duracion, 5);
             if (m && convertir(*m, l, cache)) return l;
         }
@@ -491,6 +504,7 @@ Letra buscar_letra(const Cancion& c, const std::wstring& carpeta_cache, bool ign
         if (!c.album.empty()) ruta += "&album_name=" + codificar_url(c.album);
         if (c.duracion > 0) ruta += "&duration=" + std::to_string((int)std::lround(c.duracion));
         Valor v;
+        t_diag = "paso=2 exacta";
         if (obtener(ruta, v) && v.tipo == Valor::OBJETO && convertir(v, l, cache)) return l;
     }
     // 3) Búsquedas, cada vez más sueltas. La duración decide entre los resultados: así una canción
@@ -514,9 +528,11 @@ Letra buscar_letra(const Cancion& c, const std::wstring& carpeta_cache, bool ign
             if (sin_red && !hubo_red) break;   // sin internet: no tiene caso seguir
             continue;
         }
+        t_diag = "paso=3 suelta " + std::to_string(&in - intentos.data() + 1) + " ";
         const Valor* m = elegir(v, c.duracion, in.tolerancia);
         if (m && convertir(*m, l, cache)) return l;
     }
+    t_diag.clear();
     if (!hubo_red) { l.tipo = Letra::SIN_RED; return l; }
     l.tipo = Letra::NO_HAY;
     escribir_cache(cache, "nohay", "");
@@ -540,3 +556,5 @@ std::wstring letra_como_texto(const Letra& l) {
     }
     return t;
 }
+
+std::string diagnostico_letra() { return t_diag; }

@@ -26,6 +26,10 @@ Letra buscar_letra(const Cancion& c, const std::wstring& carpeta_cache, bool ign
 // La letra en formato LRC ("[mm:ss.xx]texto") o texto simple si no tiene tiempos.
 std::wstring letra_como_texto(const Letra& l);
 
+// Por qué se eligió la última letra en este hilo (paso de búsqueda y grupos de copias).
+// Solo para diagnóstico (prueba_letras --lote).
+std::string diagnostico_letra();
+
 // "[01:23.45]texto" -> (83.45, "texto"), ordenadas. Varias etiquetas por línea y [offset:] incluidos.
 std::vector<std::pair<double, std::wstring>> leer_lrc(const std::string& utf8);
 
